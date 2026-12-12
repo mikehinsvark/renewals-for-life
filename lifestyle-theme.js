@@ -49,6 +49,18 @@
     if (page === 'blueprint') setTimeout(mount, 1200);
     else mount();
   }
+  // The image-rich home document is large. Make its viewing control available
+  // during parsing, rather than waiting for every original script to load.
+  // Blueprint retains its hydration-safe delayed sibling insertion.
+  if (page !== 'blueprint') {
+    if (document.body) mount();
+    else {
+      var bodyObserver = new MutationObserver(function () {
+        if (document.body) { bodyObserver.disconnect(); mount(); }
+      });
+      bodyObserver.observe(root, { childList: true });
+    }
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready, { once: true });
   else ready();
 }());
