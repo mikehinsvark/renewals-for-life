@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script src="/lifestyle-theme.js?v=20261212b"></script>
+<script src="/lifestyle-theme.js?v=20261212c"></script>
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=5.0,user-scalable=yes,viewport-fit=cover">
@@ -781,7 +781,10 @@ a.vl:hover{border-color:var(--tl);background:rgba(0,201,184,.05)}
 <link rel="icon" type="image/svg+xml" sizes="any" href="assets/dbr-shield-favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/dbr-shield-apple-touch.png">
 <link rel="stylesheet" href="hero-carousel.css">
-<link rel="stylesheet" href="/lifestyle-theme.css">
+<link rel="stylesheet" href="/lifestyle-theme.css?v=20261212c">
+
+<link rel="stylesheet" href="/dbr-ecosystem/dbr-ecosystem.css?v=20261212c">
+<script defer src="/dbr-ecosystem/dbr-ecosystem.js?v=20261212c"></script>
 </head>
 <body>
 <div class="outer"><div class="page">
@@ -1777,7 +1780,8 @@ function renderRoadTrip(){
 </script>
 
   <!-- DBR FOOTER / MATCHES THE BLUEPRINT SYSTEM -->
-  <footer class="dbr-footer" id="dbr-footer">
+  <div data-dbr-ecosystem></div>
+<footer class="dbr-footer" id="dbr-footer">
     <div class="dbr-footer-inner">
       <div class="dbr-footer-brand-row">
         <a class="dbr-footer-brand-lockup" href="#dream" onclick="selectRailTab('dream');return false;" aria-label="Renewals for Lifestyle home">

@@ -29,6 +29,16 @@
   window.addEventListener('pageshow', function (event) { if (event.persisted) apply(read()); });
   function mount() {
     if (document.getElementById('lifestyle-viewing')) return;
+    if (page === 'blueprint' && !document.querySelector('[data-dbr-ecosystem]')) {
+      // The compiled Blueprint hydrates the document. Keep the new footer outside
+      // its main tree, just like the independent viewing control, after first commit.
+      var footerMount = document.createElement('div');
+      footerMount.setAttribute('data-dbr-ecosystem', '');
+      var main = document.querySelector('body > main');
+      if (main) main.insertAdjacentElement('afterend', footerMount);
+      else document.body.appendChild(footerMount);
+      if (window.DBRFooter) window.DBRFooter.mount(footerMount);
+    }
     var strip = document.createElement('div');
     strip.id = 'lifestyle-viewing';
     strip.setAttribute('role', 'group');
