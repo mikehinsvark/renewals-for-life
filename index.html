@@ -17,746 +17,13 @@
   --br:rgba(0,201,184,.22);--br2:rgba(0,201,184,.09);
   --tx:#E2EEF5;--mt:#6A8FA8;--cr:#F0E8D5;
 }
-html,body{background:var(--n1);color:var(--tx);font-family:"Jost",sans-serif;min-height:100vh}
-body{background:linear-gradient(160deg,#010810 0%,#041220 50%,#050D1A 100%) fixed}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-  background-image:radial-gradient(ellipse 70% 35% at 50% 0%,rgba(0,201,184,.055) 0%,transparent 60%),
-    repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(0,201,184,.022) 39px,rgba(0,201,184,.022) 40px),
-    repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(0,201,184,.022) 39px,rgba(0,201,184,.022) 40px)}
-.outer{background:rgba(2,10,22,.55);min-height:100vh}
-.page{width:min(1280px,calc(100% - 48px));max-width:none;margin:0 auto;position:relative;z-index:1;box-shadow:0 0 0 1px rgba(0,201,184,.08),0 0 60px rgba(0,0,0,.6);overflow:hidden}
-
-/* HEADER */
-.hdr{background:rgba(2,11,24,.97);border-bottom:1px solid var(--br);padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;position:relative}
-.hdr::after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--teal) 30%,var(--teal) 70%,transparent)}
-.logo-main{font-family:"Cormorant Garamond",serif;font-size:1.4rem;color:var(--teal);letter-spacing:.07em}
-.logo-sub{font-size:.57rem;letter-spacing:.28em;color:var(--mt);text-transform:uppercase;margin-top:2px}
-.hdr-q{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:.88rem;color:var(--mt);text-align:right;line-height:1.6}
-.hdr-q span{color:var(--teal)}
-
-.site-brand-lockup{display:flex;align-items:center;gap:.72rem;min-width:0}.site-brand-logo{width:42px;height:42px;flex:0 0 auto;object-fit:contain;display:block;filter:drop-shadow(0 0 12px rgba(0,201,184,.28))}.site-brand-copy{min-width:0}
-
-/* NAV */
-.nav{background:rgba(4,18,32,.98);border-bottom:1px solid var(--br2);display:flex;overflow-x:auto;position:sticky;top:0;z-index:100;scrollbar-width:none}
-.nav::-webkit-scrollbar{display:none}
-.nb{padding:.75rem 1rem;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;cursor:pointer;color:var(--mt);background:none;border:none;border-bottom:2px solid transparent;white-space:nowrap;transition:color .2s;font-family:"Jost",sans-serif}
-.nb:hover{color:var(--tx)}
-.nb.active{color:var(--teal);border-bottom-color:var(--teal)}
-
-/* BANNER — NO WHITE LINE */
-.ban{width:100%;height:210px;overflow:hidden;position:relative;display:block;background:#010810;font-size:0;line-height:0}
-.ban img{width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block;vertical-align:top;transition:transform 7s ease}
-.ban:hover img{transform:scale(1.03)}
-.ban-ov{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(2,11,24,.05),rgba(2,11,24,.58))}
-
-/* SECTION COLLAGE — shown at TOP of each tab */
-.collage{width:100%;overflow:hidden;position:relative;background:#000;font-size:0;cursor:pointer}
-.collage img{width:100%;display:block;transition:transform 5s ease}
-.collage:hover img{transform:scale(1.02)}
-.collage-label{position:absolute;bottom:0;left:0;right:0;padding:.55rem 1rem;background:linear-gradient(transparent,rgba(2,11,24,.8));font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--teal)}
-
-/* CITY LAYOUT */
-.city-layout{display:grid;grid-template-columns:175px 1fr;min-height:560px}
-.city-nav-col{background:rgba(2,11,24,.8);border-right:1px solid var(--br2);overflow-y:auto}
-.cbtn{display:flex;flex-direction:column;gap:3px;padding:.75rem 1rem;cursor:pointer;border-left:3px solid transparent;transition:all .2s;border-bottom:1px solid var(--br2)}
-.cbtn:hover{background:rgba(0,201,184,.04)}
-.cbtn.active{background:rgba(0,201,184,.08);border-left-color:var(--teal)}
-.cbn{font-family:"Cormorant Garamond",serif;font-size:.98rem;color:var(--tx)}
-.cbtn.active .cbn{color:var(--teal)}
-.cbs{font-size:.57rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mt)}
-.cbt{font-size:.56rem;color:var(--td);margin-top:1px}
-
-/* CITY DETAIL */
-.city-panel{overflow-y:auto;max-height:calc(100vh - 120px);background:#010810}
-.city-body{padding:1.3rem 1.5rem}
-.cname{font-family:"Cormorant Garamond",serif;font-size:1.85rem;color:var(--cr);line-height:1;margin-bottom:.2rem}
-.ctag{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:.9rem;color:var(--teal);margin-bottom:.65rem}
-.cdesc{font-size:.82rem;color:var(--mt);line-height:1.75;max-width:540px;margin-bottom:1.1rem}
-.srow{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem;margin-bottom:1.2rem}
-.sbox{background:rgba(0,201,184,.05);border:1px solid var(--br);border-radius:6px;padding:.6rem;text-align:center}
-.sval{font-family:"Cormorant Garamond",serif;font-size:1.6rem;color:var(--teal);line-height:1}
-.slbl{font-size:.53rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mt);margin-top:3px}
-
-/* INNER TABS */
-.itabs{display:flex;border-bottom:1px solid var(--br2);margin-bottom:1rem;overflow-x:auto;scrollbar-width:none}
-.itabs::-webkit-scrollbar{display:none}
-.itb{padding:.5rem .85rem;font-size:.6rem;letter-spacing:.13em;text-transform:uppercase;cursor:pointer;color:var(--mt);border-bottom:2px solid transparent;white-space:nowrap;background:none;border-top:none;border-left:none;border-right:none;transition:all .2s;font-family:"Jost",sans-serif}
-.itb.active{color:var(--teal);border-bottom-color:var(--teal)}
-
-/* SPOT GRID WITH PHOTO CARDS */
-.rg{margin-bottom:1.2rem}
-.rl{font-size:.55rem;letter-spacing:.17em;text-transform:uppercase;color:var(--td);padding-bottom:.32rem;border-bottom:1px solid var(--br2);margin-bottom:.55rem}
-.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.38rem}
-
-/* Photo card - shows image if available */
-.pc{background:rgba(0,201,184,.04);border:1px solid var(--br2);border-radius:6px;overflow:hidden;transition:all .2s;cursor:default}
-.pc:hover{border-color:var(--tl);background:rgba(0,201,184,.08)}
-.pc.star{border-color:rgba(0,201,184,.28)}
-.pc.lnk{cursor:pointer}
-.pc.lnk:hover{border-color:var(--teal);transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,201,184,.15)}
-.pc-img{width:100%;height:70px;object-fit:cover;display:block}
-.pc-img.hidden{display:none}
-.pc-txt{padding:.38rem .5rem;font-size:.7rem;color:var(--mt);line-height:1.3;display:flex;align-items:center;justify-content:space-between}
-.pc-txt .star-icon{color:var(--teal);font-size:.6rem;margin-left:3px}
-
-/* MIKE TIP */
-.mhtip{background:rgba(0,201,184,.05);border:1px solid var(--br);border-radius:7px;padding:.85rem 1rem;margin-top:1rem;display:flex;gap:.7rem;align-items:flex-start}
-.av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#007A72,#00C9B8);display:flex;align-items:center;justify-content:center;font-family:"Cormorant Garamond",serif;font-size:.82rem;color:#020B18;flex-shrink:0;font-weight:600}
-.tlbl{font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:.28rem}
-.ttxt{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:.9rem;color:var(--mt);line-height:1.65}
-
-/* SECTION PAGES */
-.sw{padding:1.3rem 1.6rem}
-.st{font-family:"Cormorant Garamond",serif;font-size:1.6rem;color:var(--cr);margin-bottom:.25rem}
-.ss{font-size:.78rem;color:var(--mt);margin-bottom:1rem;line-height:1.6}
-.prow{display:flex;align-items:center;gap:.85rem;padding:.7rem .95rem;background:rgba(0,201,184,.04);border:1px solid var(--br);border-radius:7px;margin-bottom:1.2rem}
-.plbl{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mt);min-width:125px}
-.pt{flex:1;height:4px;background:var(--n4);border-radius:2px;overflow:hidden}
-.pf{height:100%;background:linear-gradient(90deg,#007A72,#00C9B8);border-radius:2px;transition:width .5s}
-.pv{font-size:.7rem;font-weight:500;color:var(--teal);min-width:42px;text-align:right}
-
-/* BUCKET CARDS */
-.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:.75rem}
-.card{background:rgba(4,17,30,.92);border:1px solid var(--br2);border-radius:8px;overflow:hidden;cursor:pointer;transition:all .22s;position:relative}
-.card:hover{border-color:var(--tl);transform:translateY(-2px);box-shadow:0 6px 24px rgba(0,201,184,.1)}
-.card.done{border-color:rgba(0,201,184,.48)}
-.ci{height:115px;overflow:hidden;position:relative;background:var(--n3);font-size:0}
-.ci img{width:100%;height:100%;object-fit:cover;transition:transform 4s ease;display:block;vertical-align:bottom}
-.card:hover .ci img{transform:scale(1.07)}
-.cio{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 35%,rgba(2,11,24,.62))}
-.cnum{position:absolute;bottom:.38rem;right:.6rem;font-family:"Cormorant Garamond",serif;font-size:1.45rem;color:rgba(255,255,255,.17);line-height:1}
-.ck{position:absolute;top:.5rem;left:.5rem;width:19px;height:19px;border-radius:50%;border:1.5px solid rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center;font-size:.55rem;color:transparent;transition:all .2s;z-index:2}
-.card.done .ck{background:var(--teal);border-color:var(--teal);color:#020B18}
-.cb{padding:.75rem}
-.crg{font-size:.55rem;letter-spacing:.13em;text-transform:uppercase;color:var(--td);margin-bottom:.26rem}
-.cn{font-family:"Cormorant Garamond",serif;font-size:.97rem;color:var(--tx);line-height:1.25;margin-bottom:.28rem}
-.card.done .cn{color:var(--teal)}
-.cw{font-size:.69rem;color:var(--mt);line-height:1.5}
-.ce{background:rgba(0,201,184,.04);padding:.42rem .6rem;margin:.48rem -.75rem -.75rem;border-top:1px solid var(--br2);font-size:.63rem;color:var(--mt);line-height:1.5}
-.ce strong{color:var(--td)}
-.pill{font-size:.55rem;padding:2px 5px;border-radius:3px;background:rgba(0,201,184,.06);border:1px solid var(--br);color:var(--mt);margin-right:.28rem;margin-top:.28rem;display:inline-block}
-
-/* LIVE TO 100 */
-.lw{padding:1.4rem 1.6rem}
-.lt{font-family:"Cormorant Garamond",serif;font-size:1.85rem;color:var(--cr);margin-bottom:.4rem}
-.ls{font-size:.82rem;color:var(--mt);line-height:1.75;max-width:540px;margin-bottom:1.4rem}
-.lsec{font-family:"Cormorant Garamond",serif;font-size:1.15rem;color:var(--teal);margin:1.4rem 0 .7rem;padding-bottom:.38rem;border-bottom:1px solid var(--br)}
-.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:.72rem;margin-bottom:1.2rem}
-.pl{background:rgba(4,17,30,.9);border:1px solid var(--br2);border-radius:7px;overflow:hidden;transition:border-color .2s}
-.pl:hover{border-color:var(--br)}
-.pl-img{width:100%;height:80px;object-fit:cover;display:block;font-size:0}
-.pl-body{padding:.75rem}
-.pi{font-size:1rem;margin-bottom:.32rem}
-.pn{font-size:.75rem;font-weight:500;color:var(--tx);margin-bottom:.25rem}
-.pst{font-size:.65rem;color:var(--teal);font-style:italic;margin-bottom:.35rem}
-.pd{font-size:.67rem;color:var(--mt);line-height:1.55}
-table.st2{width:100%;border-collapse:collapse;margin-bottom:1.2rem;font-size:.76rem}
-table.st2 th{background:rgba(0,201,184,.07);color:var(--teal);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;padding:.55rem .8rem;text-align:left;border-bottom:1px solid var(--br)}
-table.st2 td{padding:.52rem .8rem;border-bottom:1px solid var(--br2);color:var(--mt)}
-table.st2 tr:hover td{background:rgba(0,201,184,.04);color:var(--tx)}
-.yrs{color:var(--teal);font-weight:600;font-family:"Cormorant Garamond",serif;font-size:.92rem}
-.rg2{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.7rem;margin-bottom:1.4rem}
-a.rc{background:rgba(4,17,30,.9);border:1px solid var(--br2);border-radius:7px;padding:.9rem;text-decoration:none;transition:all .2s;display:block}
-a.rc:hover{border-color:var(--tl);background:rgba(0,201,184,.05)}
-.ri{font-size:1rem;margin-bottom:.35rem}
-.rtt{font-size:.75rem;font-weight:500;color:var(--tx);margin-bottom:.2rem;line-height:1.3}
-.rd{font-size:.66rem;color:var(--mt);line-height:1.5}
-.rl2{font-size:.6rem;color:var(--teal);margin-top:.35rem}
-.vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:.7rem;margin-bottom:1.2rem}
-a.vl{background:rgba(4,17,30,.9);border:1px solid var(--br2);border-radius:7px;padding:.85rem;text-decoration:none;display:flex;align-items:flex-start;gap:.55rem;transition:all .2s}
-a.vl:hover{border-color:var(--tl);background:rgba(0,201,184,.05)}
-.vp{font-size:1.1rem;flex-shrink:0;margin-top:1px}
-.vtit{font-size:.71rem;color:var(--tx);line-height:1.4}
-.vsub{font-size:.63rem;color:var(--mt);margin-top:.2rem}
-.bridge{background:rgba(0,201,184,.05);border:1px solid var(--br);border-radius:7px;padding:1.15rem;position:relative;overflow:hidden;margin-top:1.2rem}
-.bridge::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--teal),transparent)}
-.btit{font-family:"Cormorant Garamond",serif;font-size:1.15rem;color:var(--teal);margin-bottom:.6rem}
-.btxt{font-size:.81rem;color:var(--mt);line-height:1.75}
-.btxt strong{color:var(--tx);font-weight:500}
-
+/* Road photography sources: https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=80 https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=90 */
 /* LIGHTBOX */
 .lb{position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:9999;display:flex;align-items:center;justify-content:center;cursor:zoom-out;padding:20px}
-.lb img{max-width:100%;max-height:90vh;border-radius:8px;box-shadow:0 0 60px rgba(0,201,184,.2)}
-.road-hero{position:relative;min-height:430px;padding:3rem 2rem;display:flex;align-items:center;background:linear-gradient(90deg,rgba(1,8,16,.94),rgba(1,8,16,.55)),url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=80") center/cover no-repeat;border-bottom:1px solid var(--br2)}.road-hero .content{max-width:650px}.route-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:.45rem;margin-top:1rem}.route-stop{background:rgba(0,201,184,.05);border:1px solid var(--br2);border-radius:7px;padding:.7rem;text-align:center;color:var(--mt);font-size:.67rem}.video-card{background:rgba(4,17,30,.92);border:1px solid var(--br);border-radius:10px;overflow:hidden;margin-top:1rem}.video-frame{aspect-ratio:16/9;width:100%;border:0;display:block}.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.62rem}.tool{padding:.8rem;border-radius:8px;background:rgba(0,201,184,.04);border:1px solid var(--br2);transition:.2s;text-decoration:none;color:inherit;display:block}.tool:hover{border-color:var(--tl);transform:translateY(-2px)}.tool strong{display:block;color:var(--teal);font-size:.75rem;margin-bottom:.18rem}.tool span{font-size:.65rem;color:var(--mt)}
-    :root {
-      --bg: #030406;
-      --card: rgba(255,255,255,0.07);
-      --line: rgba(255,255,255,0.15);
-      --cyan: #00f5ff;
-      --green: #39ff88;
-      --red: #ffc857;
-      --gold: #ffc857;
-      --text: #f5f7fb;
-      --muted: #aab3c5;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(circle at 20% 10%, rgba(0,245,255,.18), transparent 28%),
-        radial-gradient(circle at 80% 15%, rgba(255,200,87,.13), transparent 30%),
-        radial-gradient(circle at 50% 100%, rgba(57,255,136,.12), transparent 30%),
-        var(--bg);
-      overflow-x: hidden;
-      padding: 28px 0;
-    }
-    .page-shell {
-      width: min(1240px, calc(100% - 44px));
-      margin: 0 auto;
-      overflow: hidden;
-      border-radius: 34px;
-      border: 1px solid rgba(255,255,255,.14);
-      background: rgba(0,0,0,.28);
-      box-shadow: 0 0 70px rgba(0,245,255,.10);
-    }
-    a { color: inherit; text-decoration: none; }
-    .wrap { width: min(1180px, calc(100% - 36px)); margin: 0 auto; }
-    .top-banner {
-      width: 100%;
-      height: 360px;
-      background:
-        linear-gradient(to bottom, rgba(0,0,0,.02), rgba(0,0,0,.45)),
-        url('road-trip-banner.png') center/cover no-repeat;
-      position: relative;
-      border-bottom: 1px solid rgba(255,255,255,.12);
-      box-shadow: inset 0 -70px 70px rgba(0,0,0,.42), 0 0 55px rgba(0,245,255,.12);
-    }
-
-    .top-banner span {
-      position: absolute;
-      bottom: 18px;
-      right: 28px;
-      color: white;
-      letter-spacing: 5px;
-      font-size: 22px;
-      opacity: .88;
-      text-transform: lowercase;
-    }
-    .hero {
-      min-height: 68vh;
-      position: relative;
-      display: flex;
-      align-items: center;
-      padding: 54px 0;
-      background: linear-gradient(90deg, rgba(0,0,0,.90), rgba(0,0,0,.28)), url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=90') center/cover no-repeat;
-    }
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to bottom, transparent 65%, var(--bg) 100%);
-      pointer-events: none;
-    }
-    .hero-content { position: relative; z-index: 2; max-width: 780px; }
-    .eyebrow {
-      display: inline-flex;
-      gap: 10px;
-      align-items: center;
-      padding: 9px 14px;
-      border: 1px solid rgba(0,245,255,.45);
-      border-radius: 999px;
-      background: rgba(0,245,255,.08);
-      color: var(--cyan);
-      font-size: 13px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      box-shadow: 0 0 24px rgba(0,245,255,.18);
-    }
-    h1 {
-      font-size: clamp(42px, 7vw, 88px);
-      line-height: .95;
-      margin: 22px 0 18px;
-      letter-spacing: -3px;
-      text-shadow: 0 0 35px rgba(0,0,0,.8);
-    }
-    .gradient-text {
-      background: linear-gradient(90deg, #fff, var(--cyan), var(--green));
-      -webkit-background-clip: text;
-      color: transparent;
-    }
-    .subhead {
-      max-width: 720px;
-      font-size: clamp(18px, 2.2vw, 25px);
-      color: #e9edf7;
-      line-height: 1.45;
-      text-shadow: 0 0 18px rgba(0,0,0,.85);
-    }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 15px 22px;
-      border-radius: 14px;
-      font-weight: 800;
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,.08);
-      backdrop-filter: blur(10px);
-      transition: .2s ease;
-      cursor: pointer;
-    }
-    .btn-primary {
-      color: #001014;
-      background: linear-gradient(90deg, var(--cyan), var(--green));
-      box-shadow: 0 0 30px rgba(0,245,255,.35);
-      border: 0;
-    }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 0 26px rgba(0,245,255,.20); }
-    section { padding: 76px 0; }
-    .section-title { font-size: clamp(32px, 4vw, 54px); margin: 0 0 14px; letter-spacing: -1px; }
-    .section-copy { color: var(--muted); font-size: 18px; line-height: 1.55; max-width: 800px; }
-    .video-card, .card, .lead-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 26px;
-      overflow: hidden;
-      box-shadow: 0 0 40px rgba(0,0,0,.28);
-      backdrop-filter: blur(14px);
-    }
-    .video-top {
-      display: flex;
-      justify-content: space-between;
-      gap: 18px;
-      align-items: center;
-      padding: 20px 24px;
-      border-bottom: 1px solid var(--line);
-    }
-    .video-title { font-weight: 900; font-size: 20px; }
-    .pill { color: var(--green); font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; }
-    .video-frame { aspect-ratio: 16/9; width: 100%; display: block; border: 0; }
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 32px; }
-    .card { padding: 24px; transition: .22s ease; }
-    .card:hover { transform: translateY(-5px); border-color: rgba(0,245,255,.45); }
-    .card h3 { margin: 0 0 10px; font-size: 23px; }
-    .card p { margin: 0; color: var(--muted); line-height: 1.5; }
-    .destinations { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 30px; }
-    .destination {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 1;
-    border-radius: 12px;
-    overflow: hidden;
-    background-size: cover;
-    background-position: center;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    cursor: pointer;
-    transition: transform 0.3s ease, filter 0.3s ease;
-}
-
-.destination:hover {
-    transform: scale(1.05);
-    filter: brightness(1.1);
-}
-
-.destination span {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
-    color: white;
-    padding: 20px;
-    font-weight: bold;
-    font-size: 1.1rem;
-    text-align: center;
-    width: 100%;
-}
-    .destination::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(0,0,0,.82), rgba(0,0,0,.08) 65%);
-      z-index: 1;
-    }
-    .destination img {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      top: 0;
-      left: 0;
-      filter: brightness(.82) saturate(1.15);
-      transition: transform .45s ease, filter .45s ease;
-    }
-    .destination span {
-      position: relative;
-      z-index: 2;
-      padding: 14px;
-      font-weight: 900;
-      width: 100%;
-      text-shadow: 0 2px 16px rgba(0,0,0,.9);
-    }
-    .destination small {
-      display: block;
-      margin-top: 5px;
-      color: rgba(255,255,255,.76);
-      font-weight: 600;
-      font-size: 12px;
-    }
-    .destination:hover img { transform: scale(1.12); filter: brightness(1) saturate(1.35); }
-    .destination:hover { border-color: rgba(0,245,255,.6); box-shadow: 0 0 28px rgba(0,245,255,.16); }
-    .destination.mountain:hover { box-shadow: 0 0 34px rgba(0,245,255,.28); }
-    .destination.desert:hover { box-shadow: 0 0 34px rgba(255,200,87,.28); border-color: rgba(255,200,87,.55); }
-    .destination.ocean:hover { box-shadow: 0 0 34px rgba(57,255,136,.25); border-color: rgba(57,255,136,.55); }
-    .destination.forest:hover { box-shadow: 0 0 34px rgba(57,255,136,.22); border-color: rgba(57,255,136,.45); }
-    .parallax-lite {
-      transform: translateY(0);
-      animation: floatIn 900ms ease both;
-      will-change: transform;
-    }
-    .destination:nth-child(odd) img { transform: scale(1.04); }
-    .destination:nth-child(even) img { transform: scale(1.02); }
-    .destination:hover img { transform: scale(1.14) translateY(-4px); }
-    @keyframes floatIn {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 30px; }
-    .tool {
-      padding: 18px;
-      border-radius: 18px;
-      background: rgba(255,255,255,.06);
-      border: 1px solid rgba(255,255,255,.12);
-      color: var(--muted);
-      transition: .2s ease;
-    }
-    .tool:hover { transform: translateY(-4px); border-color: rgba(57,255,136,.42); }
-    .feature-image {
-      margin: 0 0 26px;
-      border-radius: 28px;
-      overflow: hidden;
-      border: 1px solid rgba(0,245,255,.28);
-      box-shadow: 0 0 50px rgba(0,245,255,.12);
-      background: rgba(255,255,255,.05);
-    }
-    .feature-image img { width: 100%; display: block; aspect-ratio: 2 / 1; object-fit: cover; object-position: center; }
-    .van-link-card, .map-card {
-      margin-top: 22px;
-      padding: 24px;
-      border-radius: 26px;
-      border: 1px solid rgba(255,255,255,.14);
-      background: linear-gradient(135deg, rgba(0,245,255,.10), rgba(57,255,136,.06), rgba(255,200,87,.08));
-      box-shadow: 0 0 42px rgba(0,0,0,.28);
-    }
-    .map-preview {
-      display: block;
-      width: 100%;
-      min-height: 300px;
-      border-radius: 22px;
-      margin-top: 18px;
-      position: relative;
-      overflow: hidden;
-      border: 1px solid rgba(0,245,255,.25);
-      background:
-        radial-gradient(circle at 20% 35%, rgba(0,245,255,.45) 0 3px, transparent 4px),
-        radial-gradient(circle at 36% 58%, rgba(57,255,136,.45) 0 3px, transparent 4px),
-        radial-gradient(circle at 52% 42%, rgba(255,200,87,.55) 0 3px, transparent 4px),
-        radial-gradient(circle at 70% 62%, rgba(0,245,255,.45) 0 3px, transparent 4px),
-        linear-gradient(135deg, rgba(0,50,70,.85), rgba(3,4,6,.94));
-    }
-    .map-preview::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(26deg, transparent 47%, rgba(0,245,255,.35) 48%, rgba(0,245,255,.35) 49%, transparent 50%),
-        linear-gradient(142deg, transparent 48%, rgba(57,255,136,.25) 49%, rgba(57,255,136,.25) 50%, transparent 51%);
-      opacity: .7;
-    }
-    .map-preview-content {
-      position: absolute;
-      left: 24px;
-      right: 24px;
-      bottom: 24px;
-      z-index: 2;
-      max-width: 720px;
-    }
-    .tool strong { display: block; color: var(--text); margin-bottom: 6px; }
-    .lead-card { padding: 28px; margin-top: 30px; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; margin-top: 18px; }
-    input {
-      width: 100%;
-      padding: 15px 16px;
-      border-radius: 14px;
-      border: 1px solid rgba(255,255,255,.18);
-      background: rgba(0,0,0,.35);
-      color: white;
-      font-size: 16px;
-      outline: none;
-    }
-    input:focus { border-color: var(--cyan); box-shadow: 0 0 20px rgba(0,245,255,.14); }
-    .freedom-strip {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 12px;
-      margin-top: 30px;
-    }
-    .freedom-item {
-      padding: 18px 12px;
-      border-radius: 18px;
-      text-align: center;
-      background: rgba(255,255,255,.06);
-      border: 1px solid rgba(255,255,255,.12);
-    }
-    .freedom-item b { display: block; margin-top: 8px; font-size: 14px; }
-    .closing {
-      text-align: center;
-      padding: 90px 20px;
-      border-radius: 34px;
-      background: linear-gradient(135deg, rgba(0,245,255,.16), rgba(57,255,136,.10), rgba(255,200,87,.10));
-      border: 1px solid var(--line);
-    }
-    .closing h2 { font-size: clamp(34px, 5vw, 64px); margin: 0 0 18px; }
-    footer { padding: 34px 0 48px; color: var(--muted); text-align: center; }
-    .modal {
-      position: fixed;
-      inset: 0;
-      display: none;
-      place-items: center;
-      padding: 24px;
-      background: rgba(0,0,0,.76);
-      z-index: 50;
-    }
-    .modal:target { display: grid; }
-    .modal-box {
-      width: min(720px, 100%);
-      background: #070a0f;
-      border: 1px solid rgba(0,245,255,.28);
-      border-radius: 28px;
-      overflow: hidden;
-      box-shadow: 0 0 60px rgba(0,245,255,.16);
-    }
-    .modal-box img { width: 100%; height: 290px; object-fit: cover; display: block; }
-    .modal-content { padding: 24px; }
-    .modal-content p { color: var(--muted); line-height: 1.55; }
-    /* TABLET & MEDIUM SCREENS */
-    @media (max-width: 980px) {
-      .grid, .tools { grid-template-columns: 1fr 1fr; }
-      .destinations { grid-template-columns: 1fr 1fr 1fr; }
-      .freedom-strip { grid-template-columns: repeat(3, 1fr); }
-      .form-row { grid-template-columns: 1fr; }
-      .page { width:100%; max-width:100%; }
-      .hdr { padding: 0.8rem 1rem; }
-      .logo-main { font-size: 1.1rem; }
-      .logo-sub { font-size: 0.5rem; }
-      .hdr-q { font-size: 0.75rem; }
-      .nav { overflow-x: auto; }
-      .nb { padding: 0.6rem 0.8rem; font-size: 0.5rem; }
-      .city-layout { grid-template-columns: 120px 1fr; }
-      .city-nav-col { min-width: 120px; }
-      .cg { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 0.6rem; }
-      .pg { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.6rem; }
-      .rg2 { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0.6rem; }
-      .vg { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 0.6rem; }
-      .srow { grid-template-columns: repeat(2, 1fr); gap: 0.3rem; }
-      .sbox { padding: 0.5rem; }
-      .sval { font-size: 1.3rem; }
-      .slbl { font-size: 0.5rem; }
-      .route-strip { grid-template-columns: repeat(4, 1fr); gap: 0.3rem; }
-      .route-stop { padding: 0.5rem; font-size: 0.6rem; }
-    }
-
-    /* MOBILE PHONES */
-    @media (max-width: 768px) {
-      .page { box-shadow: none; }
-      .hdr { padding: 0.7rem 0.9rem; flex-direction: column; gap: 0.5rem; align-items: flex-start; }
-      .hdr > div:last-child { align-self: flex-end; }
-      .logo-main { font-size: 1rem; }
-      .logo-sub { font-size: 0.45rem; letter-spacing: 0.15em; }
-      .hdr-q { font-size: 0.7rem; line-height: 1.4; }
-      .nav { padding: 0; overflow-x: auto; }
-      .nb { padding: 0.5rem 0.7rem; font-size: 0.48rem; letter-spacing: 0.1em; }
-      .ban { height: 160px; }
-      .city-layout { grid-template-columns: 1fr; min-height: auto; }
-      .city-nav-col { display: flex; overflow-x: auto; overflow-y: visible; border-right: none; border-bottom: 1px solid var(--br2); max-height: 60px; }
-      .city-nav-col::-webkit-scrollbar { display: none; }
-      .cbtn { flex-direction: row; padding: 0.6rem 0.8rem; border-left: none; border-bottom: none; border-right: 1px solid var(--br2); min-width: 100px; }
-      .cbtn.active { border-left: none; border-bottom: 2px solid var(--teal); }
-      .cbn { font-size: 0.85rem; }
-      .cbs { font-size: 0.5rem; }
-      .cbt { display: none; }
-      .city-panel { max-height: calc(100vh - 200px); }
-      .city-body { padding: 1rem 1.2rem; }
-      .cname { font-size: 1.5rem; }
-      .ctag { font-size: 0.8rem; }
-      .cdesc { font-size: 0.75rem; }
-      .srow { grid-template-columns: 1fr 1fr; gap: 0.25rem; }
-      .sbox { padding: 0.4rem; }
-      .sval { font-size: 1.1rem; }
-      .slbl { font-size: 0.48rem; }
-      .itabs { overflow-x: auto; }
-      .itb { padding: 0.4rem 0.7rem; font-size: 0.55rem; }
-      .sg { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 0.3rem; }
-      .pc { border-radius: 4px; }
-      .pc-img { height: 60px; }
-      .pc-txt { padding: 0.3rem 0.4rem; font-size: 0.65rem; }
-      .mhtip { padding: 0.7rem 0.9rem; gap: 0.5rem; }
-      .av { width: 28px; height: 28px; font-size: 0.7rem; }
-      .tlbl { font-size: 0.5rem; }
-      .ttxt { font-size: 0.8rem; }
-      .sw { padding: 1rem 1.2rem; }
-      .st { font-size: 1.4rem; }
-      .ss { font-size: 0.72rem; }
-      .prow { padding: 0.6rem 0.8rem; gap: 0.6rem; }
-      .plbl { font-size: 0.55rem; min-width: 100px; }
-      .pv { font-size: 0.65rem; }
-      .cg { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.5rem; }
-      .card { border-radius: 6px; }
-      .ci { height: 100px; }
-      .cnum { font-size: 1.2rem; }
-      .cb { padding: 0.6rem; }
-      .crg { font-size: 0.5rem; }
-      .cn { font-size: 0.85rem; }
-      .cw { font-size: 0.65rem; }
-      .ce { padding: 0.35rem 0.5rem; font-size: 0.6rem; margin: 0.4rem -0.6rem -0.6rem; }
-      .pill { font-size: 0.5rem; padding: 1px 4px; }
-      .lw { padding: 1rem 1.2rem; }
-      .lt { font-size: 1.5rem; }
-      .ls { font-size: 0.75rem; }
-      .lsec { font-size: 1rem; }
-      .pg { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 0.5rem; }
-      .pl { border-radius: 6px; }
-      .pl-img { height: 70px; }
-      .pl-body { padding: 0.6rem; }
-      .pn { font-size: 0.7rem; }
-      .pst { font-size: 0.6rem; }
-      .pd { font-size: 0.62rem; }
-      table.st2 { font-size: 0.7rem; }
-      table.st2 th { font-size: 0.52rem; padding: 0.4rem 0.6rem; }
-      table.st2 td { padding: 0.4rem 0.6rem; }
-      .yrs { font-size: 0.85rem; }
-      .rg2 { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.5rem; }
-      a.rc { padding: 0.7rem; border-radius: 6px; }
-      .ri { font-size: 0.9rem; }
-      .rtt { font-size: 0.7rem; }
-      .rd { font-size: 0.62rem; }
-      .rl2 { font-size: 0.55rem; }
-      .vg { grid-template-columns: 1fr; gap: 0.5rem; }
-      a.vl { padding: 0.7rem; gap: 0.4rem; }
-      .vp { font-size: 1rem; }
-      .vtit { font-size: 0.65rem; }
-      .vsub { font-size: 0.6rem; }
-      .bridge { padding: 0.9rem; border-radius: 6px; }
-      .btit { font-size: 1rem; }
-      .btxt { font-size: 0.75rem; }
-      .road-hero { min-height: 300px; padding: 2rem 1.2rem; }
-      .road-hero .content { max-width: 100%; }
-      .route-strip { grid-template-columns: repeat(3, 1fr); gap: 0.3rem; }
-      .route-stop { padding: 0.4rem; font-size: 0.55rem; }
-      .video-card { margin-top: 0.8rem; }
-      .tools { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.5rem; }
-      .tool { padding: 0.6rem; border-radius: 6px; }
-      .tool strong { font-size: 0.7rem; }
-      .tool span { font-size: 0.6rem; }
-      .lb { padding: 10px; }
-      .lb img { max-height: 85vh; }
-    }
-
-    /* SMALL PHONES */
-    @media (max-width: 480px) {
-      body { padding: 14px 0; }
-      .hdr { padding: 0.6rem 0.8rem; }
-      .logo-main { font-size: 0.9rem; }
-      .logo-sub { font-size: 0.4rem; }
-      .hdr-q { font-size: 0.65rem; }
-      .nav { padding: 0; }
-      .nb { padding: 0.4rem 0.6rem; font-size: 0.45rem; }
-      .ban { height: 140px; }
-      .city-nav-col { max-height: 50px; }
-      .cbtn { padding: 0.5rem 0.6rem; min-width: 80px; }
-      .cbn { font-size: 0.75rem; }
-      .cbs { font-size: 0.45rem; }
-      .city-body { padding: 0.8rem 1rem; }
-      .cname { font-size: 1.3rem; margin-bottom: 0.1rem; }
-      .ctag { font-size: 0.75rem; }
-      .cdesc { font-size: 0.7rem; }
-      .srow { grid-template-columns: 1fr; gap: 0.2rem; }
-      .sbox { padding: 0.35rem; }
-      .sval { font-size: 1rem; }
-      .slbl { font-size: 0.45rem; }
-      .itb { padding: 0.35rem 0.6rem; font-size: 0.5rem; }
-      .sg { grid-template-columns: repeat(auto-fill, minmax(85px, 1fr)); gap: 0.25rem; }
-      .pc-img { height: 50px; }
-      .pc-txt { font-size: 0.6rem; padding: 0.25rem 0.35rem; }
-      .mhtip { padding: 0.6rem 0.8rem; }
-      .av { width: 24px; height: 24px; font-size: 0.65rem; }
-      .sw { padding: 0.8rem 1rem; }
-      .st { font-size: 1.2rem; }
-      .ss { font-size: 0.68rem; }
-      .prow { padding: 0.5rem 0.7rem; }
-      .plbl { font-size: 0.5rem; min-width: 90px; }
-      .cg { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 0.4rem; }
-      .ci { height: 85px; }
-      .cb { padding: 0.5rem; }
-      .crg { font-size: 0.48rem; }
-      .cn { font-size: 0.8rem; }
-      .cw { font-size: 0.6rem; }
-      .ce { padding: 0.3rem 0.4rem; font-size: 0.55rem; }
-      .pill { font-size: 0.48rem; }
-      .lw { padding: 0.8rem 1rem; }
-      .lt { font-size: 1.3rem; }
-      .ls { font-size: 0.7rem; }
-      .lsec { font-size: 0.95rem; }
-      .pg { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 0.4rem; }
-      .pl-img { height: 60px; }
-      .pl-body { padding: 0.5rem; }
-      .pn { font-size: 0.65rem; }
-      .pst { font-size: 0.55rem; }
-      .pd { font-size: 0.58rem; }
-      table.st2 { font-size: 0.65rem; }
-      table.st2 th { font-size: 0.48rem; padding: 0.35rem 0.5rem; }
-      table.st2 td { padding: 0.35rem 0.5rem; }
-      .rg2 { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 0.4rem; }
-      a.rc { padding: 0.6rem; }
-      .ri { font-size: 0.85rem; }
-      .rtt { font-size: 0.65rem; }
-      .rd { font-size: 0.58rem; }
-      .rl2 { font-size: 0.5rem; }
-      .vg { gap: 0.4rem; }
-      a.vl { padding: 0.6rem; gap: 0.35rem; }
-      .vp { font-size: 0.9rem; }
-      .vtit { font-size: 0.6rem; }
-      .vsub { font-size: 0.55rem; }
-      .bridge { padding: 0.8rem; }
-      .btit { font-size: 0.95rem; }
-      .btxt { font-size: 0.7rem; }
-      .road-hero { min-height: 250px; padding: 1.5rem 1rem; }
-      .route-strip { grid-template-columns: repeat(2, 1fr); gap: 0.25rem; }
-      .route-stop { padding: 0.35rem; font-size: 0.5rem; }
-      .tools { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 0.4rem; }
-      .tool { padding: 0.5rem; }
-      .tool strong { font-size: 0.65rem; }
-      .tool span { font-size: 0.55rem; }
-    }
-
-    /* EXTRA SMALL PHONES */
-    @media (max-width: 360px) {
-      .site-brand-logo { width: 34px; height: 34px; }
-      .site-brand-lockup { gap: .5rem; }
-      .logo-main { font-size: 0.85rem; }
-      .hdr-q { font-size: 0.6rem; line-height: 1.3; }
-      .nb { padding: 0.35rem 0.5rem; font-size: 0.42rem; }
-      .ban { height: 120px; }
-      .cname { font-size: 1.1rem; }
-      .ctag { font-size: 0.7rem; }
-      .st { font-size: 1rem; }
-      .lt { font-size: 1.1rem; }
-      .cg { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
-      .pg { grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); }
-      .rg2 { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
-      .route-strip { grid-template-columns: 1fr 1fr; }
-    }
-
+.lb img{max-width:100%;max-height:90dvh;object-fit:contain;border-radius:8px}
 /* ── FIXED LIFESTYLE SCROLL RAIL ── */
 .lifestyle-scroll-rail{position:fixed;right:max(14px,calc(50% - 708px));top:50%;transform:translateY(-50%);z-index:260;display:flex;flex-direction:column;align-items:center;gap:13px}.scroll-rail-chevron{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:rgba(2,12,23,.88);border:1px solid rgba(0,201,184,.42);color:var(--teal);box-shadow:0 0 0 1px rgba(0,201,184,.07),0 0 26px rgba(0,201,184,.16),inset 0 0 19px rgba(0,201,184,.06);transition:transform .2s ease,background .2s ease,color .2s ease,box-shadow .2s ease,opacity .2s ease}.scroll-rail-chevron svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}.scroll-rail-chevron:hover:not(:disabled),.scroll-rail-chevron:focus-visible:not(:disabled){color:#03121b;background:#35e5d3;border-color:#7bf8ed;transform:scale(1.06);box-shadow:0 0 28px rgba(0,201,184,.55);outline:none}.scroll-rail-chevron:disabled{opacity:.28;cursor:default}.scroll-rail-dots{display:flex;flex-direction:column;align-items:center;gap:11px;padding:3px 0}.scroll-rail-dot{position:relative;width:10px;height:10px;padding:0;border:0;border-radius:999px;background:rgba(106,143,168,.55);cursor:pointer;transition:transform .2s ease,background .2s ease,box-shadow .2s ease}.scroll-rail-dot:hover,.scroll-rail-dot:focus-visible{background:rgba(0,201,184,.82);transform:scale(1.32);outline:none}.scroll-rail-dot.active{width:15px;height:15px;background:#1de0cf;box-shadow:0 0 14px rgba(29,224,207,.86)}.scroll-rail-dot::after{content:attr(data-label);position:absolute;right:calc(100% + 12px);top:50%;transform:translateY(-50%) translateX(4px);pointer-events:none;white-space:nowrap;color:var(--tx);background:rgba(2,12,23,.96);border:1px solid rgba(0,201,184,.28);border-radius:4px;padding:.32rem .5rem;font:600 .52rem "Jost",sans-serif;letter-spacing:.11em;text-transform:uppercase;opacity:0;transition:opacity .18s ease,transform .18s ease;box-shadow:0 8px 24px rgba(0,0,0,.28)}.scroll-rail-dot:hover::after,.scroll-rail-dot:focus-visible::after{opacity:1;transform:translateY(-50%) translateX(0)}@media(max-width:1100px){.lifestyle-scroll-rail{right:14px}}@media(max-width:767px){.lifestyle-scroll-rail{right:8px;gap:9px}.scroll-rail-chevron{width:39px;height:39px}.scroll-rail-chevron svg{width:18px;height:18px}.scroll-rail-dots{gap:8px}.scroll-rail-dot{width:8px;height:8px}.scroll-rail-dot.active{width:12px;height:12px}.scroll-rail-dot::after{display:none}}
 
-/* ── DBR FOOTER / BLUEPRINT SYSTEM ── */
-.dbr-footer{position:relative;margin-top:0;padding:3.35rem 1.65rem 1.6rem;overflow:hidden;color:var(--tx);text-align:left;background:linear-gradient(145deg,#03101a 0%,#020c14 54%,#04131d 100%);border-top:1px solid rgba(0,201,184,.24)}.dbr-footer::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(0,201,184,.9),transparent)}.dbr-footer-inner{width:min(1280px,100%);margin:0 auto}.dbr-footer-brand-row{display:flex;align-items:flex-start;justify-content:space-between;gap:2rem;padding-bottom:2.65rem;border-bottom:1px solid rgba(106,143,168,.17)}.dbr-footer-brand-lockup{display:flex;align-items:center;gap:.85rem;text-decoration:none;min-width:0}.dbr-footer-mark{width:42px;height:48px;flex:0 0 auto}.dbr-footer-mark .shell{fill:none;stroke:#38e5d5;stroke-width:2.8}.dbr-footer-mark .bolt{fill:none;stroke:#c9fffb;stroke-width:3.1;stroke-linecap:round;stroke-linejoin:round}.dbr-footer-brand{display:block;color:#f0f8fa;font:700 clamp(.96rem,1.55vw,1.24rem) "Jost",sans-serif;letter-spacing:.18em;text-transform:uppercase}.dbr-footer-brand em{color:#27d7c5;font-style:normal}.dbr-footer-sub{display:block;margin-top:.28rem;color:#6e93a8;font:600 .51rem "Jost",sans-serif;letter-spacing:.19em;text-transform:uppercase}.dbr-footer-quote{margin:0;max-width:390px;color:#36d4c5;font:italic clamp(1.45rem,2.45vw,2.25rem)/1.06 "Cormorant Garamond",serif;text-align:right}.dbr-footer-main{display:grid;grid-template-columns:1.75fr repeat(3,1fr);gap:2rem;padding:3rem 0}.dbr-footer-intro p{max-width:290px;margin:0 0 1.65rem;color:#8ba4b3;font:400 .9rem/1.7 "Jost",sans-serif}.dbr-footer-contact{display:inline-flex;align-items:center;gap:.45rem;padding:.85rem 1rem;color:#34d4c5;border:1px solid rgba(0,201,184,.3);border-radius:5px;font:700 .56rem "Jost",sans-serif;letter-spacing:.16em;text-decoration:none;text-transform:uppercase;transition:background .2s ease,color .2s ease,transform .2s ease}.dbr-footer-contact:hover,.dbr-footer-contact:focus-visible{color:#03131e;background:#3ae1d1;transform:translateY(-2px);outline:none}.dbr-footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:.82rem}.dbr-footer-column strong{margin-bottom:.2rem;color:#37d5c6;font:700 .53rem "Jost",sans-serif;letter-spacing:.19em;text-transform:uppercase}.dbr-footer-column a{color:#9aafbc;font:400 .82rem "Jost",sans-serif;text-decoration:none;transition:color .2s ease,transform .2s ease}.dbr-footer-column a:hover,.dbr-footer-column a:focus-visible{color:#f0f8fa;transform:translateX(3px);outline:none}.dbr-ecosystem-row{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid rgba(106,143,168,.18)}.dbr-ecosystem-card{display:flex;align-items:center;gap:.85rem;min-height:108px;padding:1.35rem 1.5rem;color:inherit;text-decoration:none;border-right:1px solid rgba(106,143,168,.18);transition:background .2s ease}.dbr-ecosystem-card:last-child{border-right:0}.dbr-ecosystem-card:hover,.dbr-ecosystem-card:focus-visible{background:rgba(0,201,184,.06);outline:none}.dbr-ecosystem-number{display:grid;place-items:center;width:35px;height:35px;flex:0 0 auto;color:#36d4c5;border:1px solid rgba(0,201,184,.25);border-radius:50%;font:600 .57rem "Jost",sans-serif}.dbr-ecosystem-card small{display:block;margin-bottom:.34rem;color:#6e93a8;font:700 .48rem "Jost",sans-serif;letter-spacing:.16em;text-transform:uppercase}.dbr-ecosystem-card b{display:block;color:#edf4f7;font:600 1.05rem/1.15 "Cormorant Garamond",serif}.dbr-ecosystem-arrow{margin-left:auto;color:#36d4c5;font-size:1rem}.dbr-footer-bottom{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center;padding:2.1rem 0 .9rem}.dbr-footer-meta{margin:0;color:#778f9e;font:400 .61rem/1.6 "Jost",sans-serif}.dbr-footer-bottom strong{color:#6f93a5;font:700 .5rem "Jost",sans-serif;letter-spacing:.19em;text-align:right;text-transform:uppercase}.dbr-footer-disclaimer{margin:0;padding-top:.85rem;color:#587383;border-top:1px solid rgba(106,143,168,.12);font:400 .52rem/1.65 "Jost",sans-serif}@media(max-width:780px){.dbr-footer{padding:2.7rem 1.15rem 1.25rem}.dbr-footer-brand-row{display:block;padding-bottom:2rem}.dbr-footer-quote{margin-top:1.65rem;max-width:310px;text-align:left}.dbr-footer-main{grid-template-columns:1fr 1fr;gap:2rem 1.25rem;padding:2.25rem 0}.dbr-footer-intro{grid-column:1/-1}.dbr-footer-intro p{max-width:500px}.dbr-ecosystem-row{grid-template-columns:1fr}.dbr-ecosystem-card{min-height:84px;padding:1rem;border-right:0;border-bottom:1px solid rgba(106,143,168,.18)}.dbr-ecosystem-card:last-child{border-bottom:0}.dbr-footer-bottom{grid-template-columns:1fr;padding:1.65rem 0 .75rem}.dbr-footer-bottom strong{text-align:left}}@media(max-width:430px){.dbr-footer-main{grid-template-columns:1fr;gap:1.7rem}.dbr-footer-intro{grid-column:auto}.dbr-footer-brand{font-size:.88rem;letter-spacing:.13em}.dbr-footer-mark{width:35px;height:40px}}
 
 /* DREAM VIDEO CONNECTION */
 .dream-video-actions { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:.7rem; margin-top:1.35rem; }
@@ -782,29 +49,30 @@ a.vl:hover{border-color:var(--tl);background:rgba(0,201,184,.05)}
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" type="image/svg+xml" sizes="any" href="assets/dbr-shield-favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/dbr-shield-apple-touch.png">
-<link rel="stylesheet" href="hero-carousel.css">
-<link rel="stylesheet" href="/lifestyle-theme.css?v=20261212c">
 
 <link rel="stylesheet" href="/dbr-ecosystem/dbr-ecosystem.css?v=20261212c">
 <script defer src="/dbr-ecosystem/dbr-ecosystem.js?v=20261212c"></script>
-<link rel="stylesheet" href="/freedom/freedom.css">
-<script defer src="/freedom/clock.js"></script>
+<link rel="stylesheet" href="/freedom/freedom.css?v=20261213">
+<link rel="stylesheet" href="/freedom/edition.css?v=20261213">
+<script defer src="/freedom/clock.js?v=20261213"></script>
+<script defer src="/freedom/edition.js?v=20261213"></script>
 </head>
 <body>
 <header class="fc-nav">
+  <button aria-label="Explore" aria-expanded="false" aria-controls="fc-menu" id="fc-open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20M2 12h16M2 18h20"/></svg><span>Explore</span></button>
   <a class="fc-brand" href="#dream" data-panel="dream"><img alt="" src="assets/dbr-shield-logo.svg">Renewals for Lifestyle</a>
   <nav aria-label="Main navigation">
     <button data-section="dream-life">The Dream</button>
-    <button aria-expanded="false" aria-controls="fc-menu" id="fc-open"><span>Destinations</span><span>Explore</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg></button>
-    <button data-panel="live100">Health</button>
-    <button data-panel="legacy">Legacy</button>
-    <a href="/blueprint/">Wealth Blueprint</a>
+    <button data-gallery>Gallery</button>
+    <button data-section="freedom-number">Calculator</button>
+<a href="/blueprint/">Wealth Blueprint</a>
   </nav>
   <div id="fc-switch"></div>
   <div id="fc-menu" hidden>
     <div><p>Design your day</p><div id="fc-places"></div></div>
     <div><p>Explore the dream</p>
-      <button data-section="gallery">Lifestyle gallery</button>
+      <button data-panel="dream">The Dream</button>
+      <button data-gallery>Lifestyle gallery</button>
       <button data-panel="cities">City Guides</button>
       <button data-panel="usa">USA Bucket List</button>
       <button data-panel="parks">National Parks</button>
@@ -812,7 +80,7 @@ a.vl:hover{border-color:var(--tl);background:rgba(0,201,184,.05)}
       <button data-panel="world">World Bucket List</button>
       <button data-panel="baja">Baja CA</button>
     </div>
-    <div><p>Your future</p>
+    <div><p>Your future</p><a href="#dream-video">Watch the film</a>
       <button data-section="freedom-number">Free &amp; Clear Calculator</button>
       <a href="/blueprint/">Wealth Blueprint</a>
       <a href="/assets/">Liveable Assets</a>
@@ -872,24 +140,21 @@ a.vl:hover{border-color:var(--tl);background:rgba(0,201,184,.05)}
   <div class="fc-sr" role="status" aria-atomic="true"></div>
 </section>
 
-<div class="outer"><div class="page">
+<main class="outer"><div class="page">
 
-<div class="hdr">
-  <div class="site-brand-lockup"><img class="site-brand-logo" src="assets/dbr-shield-logo.svg" alt="DBR shield mark"><div class="site-brand-copy"><div class="logo-main">Renewals for Lifestyle</div><div class="logo-sub">Lifestyle Design Intelligence</div></div></div>
-  <div class="hdr-q">Real wealth is <span>agency, opportunity &amp; time.</span><br>Design the life first.</div>
-</div>
 
-<div class="nav" id="main-nav">
-  <button class="nb active" onclick="ST('dream',this)">&#10024; The Dream</button>
-  <button class="nb" onclick="ST('cities',this)">City Guides</button>
-  <button class="nb" onclick="ST('usa',this)">USA Bucket List</button>
-  <button class="nb" onclick="ST('parks',this)">National Parks</button>
-  <button class="nb" onclick="ST('roadtrip',this)">Road Trip</button>
-  <button class="nb" onclick="ST('world',this)">World Bucket List</button>
-  <button class="nb" onclick="ST('live100',this)">Live to 100</button>
-  <button class="nb" onclick="ST('legacy',this)">Your Legacy</button>
-  <button class="nb" onclick="ST('baja',this)">Baja CA</button>
-</div>
+<nav aria-label="Lifestyle sections" class="nav" id="main-nav">
+  <button class="nb active" aria-current="page" onclick="ST('dream',this)"><svg aria-hidden="true" viewBox="0 0 24 24" class="line-icon"><path d="M12 2c0 6-4 10-10 10 6 0 10 4 10 10 0-6 4-10 10-10-6 0-10-4-10-10Zm7 0v5m-2.5-2.5h5"/></svg><span>The Dream</span></button>
+  <button class="nb" onclick="ST('cities',this)"><svg aria-hidden="true" viewBox="0 0 24 24" class="line-icon"><path d="M3 21V7l8-4v18M11 9l9 3v9M1 21h22M7 9v1m0 3v1m0 3v1m8-4v1m0 2v1"/></svg><span>City Guides</span></button>
+  <button class="nb" onclick="ST('usa',this)"><svg aria-hidden="true" viewBox="0 0 24 24" class="line-icon"><path d="M12 22S4 14 4 9a8 8 0 0 1 16 0c0 5-8 13-8 13Zm3-13a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg><span>USA Bucket List</span></button>
+  <button class="nb" onclick="ST('parks',this)"><svg aria-hidden="true" viewBox="0 0 24 24" class="line-icon"><path d="M2 20 11 4l9 16H2Zm5-9 3 2 3-3 2 1m-1-2 3-4 6 12"/></svg><span>National Parks</span></button>
+  <button class="nb" onclick="ST('roadtrip',this)"><svg aria-hidden="true" viewBox="0 0 24 24" class="line-icon"><path d="M4 20v-3m16 3v-3M2 12l3-7h14l3 7v5H2v-5Zm0 0h20M6 14.5h1m10 0h1"/></svg><span>Road Trip</span></button>
+  <button class="nb" onclick="ST('world',this)"><svg aria-hidden="true" viewBox="0 0 24 24" class="line-icon"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2c6 5 6 15 0 20-6-5-6-15 0-20Z"/></svg><span>World Bucket List</span></button>
+  <button class="nb" onclick="ST('live100',this)"><svg aria-hidden="true" viewBox="0 0 24 24" class="line-icon"><path d="M3 10C1 4 8 1 12 6c4-5 11-2 9 4M2 13h5l3-4 3 7 3-4h6M5 16l7 6 7-6"/></svg><span>Live to 100</span></button>
+  <button class="nb" onclick="ST('legacy',this)"><svg aria-hidden="true" viewBox="0 0 24 24" class="line-icon"><path d="M12 22V11m0 5 4-4m-4 2L9 11m-2 6a5 5 0 0 1-1-10 6 6 0 0 1 12 0 5 5 0 0 1-1 10M8 22h8"/></svg><span>Your Legacy</span></button>
+  <button class="nb" onclick="ST('baja',this)"><svg aria-hidden="true" viewBox="0 0 24 24" class="line-icon"><path d="M2 14h20M6 14a6 6 0 0 1 12 0M12 2v3M4 5l2 2m14-2-2 2M2 18q2-2 5 0t5 0 5 0 5 0M7 22h10"/></svg><span>Baja CA</span></button>
+</nav>
+
 
 <!-- FIXED PAGE NAVIGATOR -->
 <aside class="lifestyle-scroll-rail" aria-label="Lifestyle page navigation">
@@ -911,189 +176,108 @@ a.vl:hover{border-color:var(--tl);background:rgba(0,201,184,.05)}
 <!-- THE DREAM TAB -->
 <div id="tab-dream" style="display:block">
 
-  <!-- CINEMATIC LIFESTYLE HERO -->
-  <section id="gallery" class="lifestyle-hero" data-lifestyle-carousel tabindex="-1" aria-label="Renewals for Lifestyle dream destinations">
-    <div class="lifestyle-hero-slides" aria-live="off">
-      <article class="lifestyle-hero-slide active" data-label="Untamed Freedom" data-title="A private waterfall. A cabin designed around the life you want." aria-hidden="false">
-        <img src="images/hero/waterfall-cabin.webp" alt="Modern forest cabin overlooking a dramatic mountain waterfall" width="1672" height="941" loading="lazy">
-      </article>
-      <article class="lifestyle-hero-slide" data-label="River Retreat" data-title="Quiet water, open mornings, and time that belongs to you." aria-hidden="true">
-        <img src="images/hero/river-retreat.webp" alt="Warm riverside lodge beside a clear mountain river" width="1672" height="941" loading="lazy">
-      </article>
-      <article class="lifestyle-hero-slide" data-label="Moments That Matter" data-title="A sky full of stars. A life with room to breathe." aria-hidden="true">
-        <img src="images/hero/campfire-stars.webp" alt="Lakeside campfire and cabin beneath the Milky Way" width="1672" height="941" loading="lazy">
-      </article>
-      <article class="lifestyle-hero-slide" data-label="Follow the Sun" data-title="Own the calendar. Choose the view. Live fully." aria-hidden="true">
-        <img src="images/hero/luxury-beach-house.webp" alt="Luxury beach house and pool beside turquoise water" width="1672" height="941" loading="lazy">
-      </article>
-      <article class="lifestyle-hero-slide" data-label="Tuscany, Italy" data-title="Live richly, stay rooted, and let the world become your backyard." aria-hidden="true">
-        <img src="images/hero/tuscany-italy.webp" alt="Tuscan villa at sunset overlooking vineyards and rolling hills" width="1672" height="941" loading="lazy">
-      </article>
-      <article class="lifestyle-hero-slide" data-label="New Zealand" data-title="Work from anywhere. Belong everywhere." aria-hidden="true">
-        <img src="images/hero/new-zealand-alpine-lodge.webp" alt="Alpine lodge overlooking a vivid blue New Zealand lake" width="1672" height="941" loading="lazy">
-      </article>
-      <article class="lifestyle-hero-slide" data-label="A World of Possibilities" data-title="Recurring income turns someday into a plan." aria-hidden="true">
-        <img src="images/hero/world-of-possibilities.webp" alt="Coastal travel retreat overlooking the ocean at sunset" width="1672" height="941" loading="lazy">
-      </article>
+  <section id="dream-life" class="spread">
+  <div class="intro">
+    <div><p class="eyebrow">The dream</p><h2>What does your dream life <em>actually look like?</em></h2></div>
+    <div><p>Close your eyes. Five years from now, if everything went right, where are you? What time do you wake up? Who are you with?</p>
+    <button class="link" data-gallery>Open the lifestyle gallery <span>→</span></button></div>
+  </div>
+  <div class="trio"><article class="life-card tile">
+          <button class="scenic" data-print="dp-img-time_freedom" aria-label="View Time Freedom poster">
+            <span class="photo" style="--image:url(/freedom/scenes8.jpg);--x:0%;--y:0%"></span>
+            <span class="enlarge" aria-hidden="true">⤢</span>
+            <img hidden id="dp-img-time_freedom" loading="lazy" alt="Time Freedom">
+          </button><div><h3>Time Freedom</h3><p>Wake up without an alarm. Own your calendar. Work when you choose.</p></div></article>
+<article class="life-card tile">
+          <button class="scenic" data-print="dp-img-location_freedom" aria-label="View Location Freedom poster">
+            <span class="photo" style="--image:url(/freedom/scenes8.jpg);--x:100%;--y:0%"></span>
+            <span class="enlarge" aria-hidden="true">⤢</span>
+            <img hidden id="dp-img-location_freedom" loading="lazy" alt="Location Freedom">
+          </button><div><h3>Location Freedom</h3><p>Live anywhere. Travel everywhere. The world is your backyard.</p></div></article>
+<article class="life-card tile">
+          <button class="scenic" data-print="dp-img-family_first" aria-label="View Family First poster">
+            <span class="photo" style="--image:url(/freedom/scenes8.jpg);--x:0%;--y:50%"></span>
+            <span class="enlarge" aria-hidden="true">⤢</span>
+            <img hidden id="dp-img-family_first" loading="lazy" alt="Family First">
+          </button><div><h3>Family First</h3><p>Never miss a moment. Be present for the people who matter most.</p></div></article>
+<article class="life-card tile">
+          <button class="scenic" data-print="dp-img-financial_freedom" aria-label="View Financial Freedom poster">
+            <span class="photo" style="--image:url(/freedom/scenes8.jpg);--x:100%;--y:50%"></span>
+            <span class="enlarge" aria-hidden="true">⤢</span>
+            <img hidden id="dp-img-financial_freedom" loading="lazy" alt="Financial Freedom">
+          </button><div><h3>Financial Freedom</h3><p>Income that flows while you sleep. Renewals for life, not just this month.</p></div></article>
+<article class="life-card tile">
+          <button class="scenic" data-print="dp-img-purpose_impact" aria-label="View Purpose &amp; Impact poster">
+            <span class="photo" style="--image:url(/freedom/scenes8.jpg);--x:0%;--y:100%"></span>
+            <span class="enlarge" aria-hidden="true">⤢</span>
+            <img hidden id="dp-img-purpose_impact" loading="lazy" alt="Purpose &amp; Impact">
+          </button><div><h3>Purpose &amp; Impact</h3><p>Build something that matters. Lead others to their own freedom.</p></div></article>
+<article class="life-card tile">
+          <button class="scenic" data-print="dp-img-legacy" aria-label="View Legacy poster">
+            <span class="photo" style="--image:url(/freedom/scenes8.jpg);--x:100%;--y:100%"></span>
+            <span class="enlarge" aria-hidden="true">⤢</span>
+            <img hidden id="dp-img-legacy" loading="lazy" alt="Legacy">
+          </button><div><h3>Legacy</h3><p>Leave a mission, not just a bank account. Funded permanently.</p></div></article></div>
+</section>
+<section class="spread paper">
+  <div class="intro">
+    <div><p class="eyebrow">Time &amp; opportunity</p><h2>The Two Questions That Change Everything</h2></div><p>Most people never ask these. The ones who do — and answer honestly — never look at their income the same way again.</p>
+  </div>
+  <div class="pair"><article class="story tile"><button data-print="dream-agency-img" aria-label="Enlarge Do You Have True Agency?"><img id="dream-agency-img" alt="True Agency" loading="lazy"><span class="enlarge">⤢</span></button><div><h3>Do You Have True Agency?</h3><p>Agency is not having money. It is the freedom to choose how you spend your time, who you serve, and the life you design. Most income models sell the illusion of agency while keeping you dependent. One does not.</p></div></article><article class="story tile"><button data-print="dream-wealth-img" aria-label="Enlarge What Is Real Wealth?"><img id="dream-wealth-img" alt="Real Wealth" loading="lazy"><span class="enlarge">⤢</span></button><div><h3>What Is Real Wealth?</h3><p>A Gold Bar gives you money without freedom. An Oil Well gives you agency, opportunity, and time. Real wealth is not what you earn in a month — it is what keeps flowing after you stop working. That is the difference between a job and a system.</p></div></article></div>
+</section>
+<section class="spread formula">
+  <p class="eyebrow">The Renewals for Lifestyle philosophy</p>
+  <h2>The formula is simpler <em>than you think.</em></h2>
+  <p>Build a residual income stream that outlasts your effort. Then use that freedom to live the life you designed above.</p>
+  <ol><li><svg aria-hidden="true" viewBox="0 0 24 24" class="line-icon"><path d="M12 6Q7 2 2 4v15q5-2 10 2 5-4 10-2V4q-5-2-10 2v15"/></svg>Learn</li><li><svg aria-hidden="true" viewBox="0 0 24 24" class="line-icon"><path d="M14 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM2 21v-2q0-5 8-5t8 5v2M17 3q6 4 0 8m2 4q3 1 3 5"/></svg>Build your team &amp; B2B clients</li><li><svg aria-hidden="true" viewBox="0 0 24 24" class="line-icon"><path d="M12 12c-4-8-10-6-10 0s6 8 10 0 10-6 10 0-6 8-10 0Z"/></svg>Earn renewals</li><li><svg aria-hidden="true" viewBox="0 0 24 24" class="line-icon"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2c6 5 6 15 0 20-6-5-6-15 0-20Z"/></svg>Design your life</li><li><svg aria-hidden="true" viewBox="0 0 24 24" class="line-icon"><path d="M12 22V11m0 5 4-4m-4 2L9 11m-2 6a5 5 0 0 1-1-10 6 6 0 0 1 12 0 5 5 0 0 1-1 10M8 22h8"/></svg>Leave a legacy</li></ol>
+  <blockquote>“If your income stops when you stop working, you’re not the builder — you’re the building material.”</blockquote>
+  <div class="together">
+    <button class="solid" onclick="ST('cities',document.querySelectorAll('.nb')[1])">Explore destinations →</button>
+    <button class="outline" onclick="ST('legacy',document.querySelectorAll('.nb')[7])">Your legacy →</button>
+  </div>
+</section>
+<section id="freedom-number" tabindex="-1" class="spread paper" aria-label="Free and Clear Lifestyle Calculator">
+  <div class="intro">
+    <div><p class="eyebrow">Find your freedom number</p><h2>Free &amp; Clear <em>Lifestyle Calculator</em></h2></div>
+    <p>Set your monthly costs and weekly hours. Then adjust the income per account and how many accounts you add to estimate your timeline.</p>
+  </div>
+  <div class="budget">
+    <section class="tile inputs"><h3>Your monthly life</h3><div id="calc-sliders"></div></section>
+    <div class="plan">
+      <section class="tile total" aria-live="polite" aria-atomic="true">
+        <p class="eyebrow">Your freedom number</p>
+        <strong id="calc-monthly">$0</strong><p>per month to live Free &amp; Clear</p>
+        <div class="stats"><div>Annual cost<strong id="calc-annual">$0</strong></div><div>Time worth<strong id="calc-hour">$0/hr</strong></div></div>
+      </section>
+      <section class="tile inputs"><h3>Residual income path</h3><div id="calc-biz-sliders"></div>
+        <div class="stats" aria-live="polite" aria-atomic="true"><div>Accounts needed<strong id="calc-accounts">0</strong></div><div>Time to freedom<strong id="calc-months">0</strong><span id="calc-years">0 years</span></div></div>
+      </section>
     </div>
-
-    <div class="lifestyle-hero-inner">
-      <div class="lifestyle-hero-copy">
-        <div class="lifestyle-kicker">Lifestyle gallery</div>
-        <h2 data-carousel-label>Untamed Freedom</h2>
-        <p class="lifestyle-hero-lead">Recurring income is more than a compensation plan. It is the engine behind time freedom, better health, extraordinary places, and a family legacy that lasts.</p>
-        <div class="lifestyle-hero-actions" aria-label="Featured lifestyle resources">
-          <a class="lifestyle-cta lifestyle-cta-primary" href="/blueprint/">Open Wealth Blueprint <span aria-hidden="true">↗</span></a>
+  </div>
+  <p class="assumptions">This estimate assumes each account pays the same annual amount and all accounts renew. Actual income and timing will vary.</p>
+  <div class="callout">
+    <h3>If your income stopped tomorrow, would your lifestyle stop too?</h3>
+    <p>The goal is to build income that needs less of your time, then use that time to live the life above.</p>
+  </div>
+</section>
+<section class="spread resources">
+  <p class="eyebrow">Design the life first</p>
+  <h2>Real wealth is <em>agency, opportunity &amp; time.</em></h2>
+  <p>Recurring income is more than a compensation plan. It is the engine behind time freedom, better health, extraordinary places, and a family legacy that lasts.</p>
+  <nav aria-label="Featured lifestyle resources"><a class="lifestyle-cta lifestyle-cta-primary" href="/blueprint/">Open Wealth Blueprint <span aria-hidden="true">↗</span></a>
           <a class="lifestyle-cta lifestyle-cta-assets" href="/assets/">Explore Liveable Assets <span aria-hidden="true">↗</span></a>
           <a class="lifestyle-cta lifestyle-cta-secondary" href="/healthhub/">Explore Health Hub <span aria-hidden="true">↗</span></a>
           <a class="lifestyle-cta lifestyle-cta-quiet" href="#dream-video" aria-label="Play the Dreams Video"><span aria-hidden="true">▶</span> Play Dreams Video</a>
           <a class="lifestyle-cta lifestyle-cta-quiet" href="https://lifestyle-apahj7gq.manus.space/" target="_blank" rel="noopener">Dream Experience <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </div>
-
-    <div class="lifestyle-hero-meta">
-      <div class="lifestyle-slide-copy" aria-live="polite">
-        
-        <strong class="lifestyle-slide-title" data-carousel-title>A private waterfall. A cabin designed around the life you want.</strong>
-      </div>
-      <div class="lifestyle-controls" aria-label="Hero carousel controls">
-        <button class="lifestyle-arrow" type="button" data-carousel-previous aria-label="Previous destination">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m5-5-5 5 5 5"></path></svg>
-        </button>
-        <div class="lifestyle-dots" role="group" aria-label="Choose a destination">
-          <button class="lifestyle-dot active" type="button" aria-label="Show destination 1" aria-current="true"></button>
-          <button class="lifestyle-dot" type="button" aria-label="Show destination 2"></button>
-          <button class="lifestyle-dot" type="button" aria-label="Show destination 3"></button>
-          <button class="lifestyle-dot" type="button" aria-label="Show destination 4"></button>
-          <button class="lifestyle-dot" type="button" aria-label="Show destination 5"></button>
-          <button class="lifestyle-dot" type="button" aria-label="Show destination 6"></button>
-          <button class="lifestyle-dot" type="button" aria-label="Show destination 7"></button>
-        </div>
-        <span class="lifestyle-count" data-carousel-count><strong>01</strong> / 07</span>
-        <button class="lifestyle-arrow" type="button" data-carousel-next aria-label="Next destination">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"></path></svg>
-        </button>
-      </div>
-    </div>
-
-    <a class="lifestyle-skip" href="#dream-life">Explore the dream</a>
-  </section>
-
-  <div id="dream-video" class="dream-video-modal" role="dialog" aria-modal="true" aria-label="Design Your Dream Life video">
-    <div class="dream-video-panel">
-      <div class="dream-video-panel-head"><div><span>Renewals for Lifestyle</span><strong>Design Your Dream Life</strong></div><a class="dream-video-close" href="#dream" aria-label="Close video">×</a></div>
-      <video controls playsinline preload="none"><source src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663540400260/YDoZGcJzpNucKvAY.mp4" type="video/mp4">Your browser does not support the video tag.</video>
-    </div>
-  </div>
-
-  <!-- DREAM PILLARS — full photos no cropping -->
-  <div id="dream-life" style="background:var(--n2);padding:1.75rem 1.6rem;border-bottom:1px solid var(--br2)">
-    <div style="font-family:'Cormorant Garamond',serif;font-size:1.55rem;color:var(--cr);text-align:center;margin-bottom:.3rem">What Does Your Dream Life Actually Look Like?</div>
-    <div style="font-size:.8rem;color:var(--mt);text-align:center;max-width:520px;margin:0 auto 1.4rem;line-height:1.7">Close your eyes. Five years from now, if everything went right &mdash; where are you? What time do you wake up? Who are you with?</div>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem">
-<div style="border-radius:9px;overflow:hidden;border:1px solid var(--br2);background:var(--n3)"><div style="overflow:hidden;font-size:0;line-height:0"><img loading="lazy" width="400" height="600" id="dp-img-time_freedom" style="width:100%;display:block;vertical-align:top" alt="Time Freedom"></div><div style="padding:.65rem .75rem"><div style="font-family:'Cormorant Garamond',serif;font-size:.9rem;color:var(--teal);margin-bottom:.2rem;font-weight:600">Time Freedom</div><div style="font-size:.68rem;color:var(--mt);line-height:1.55">Wake up without an alarm. Own your calendar. Work when you choose.</div></div></div><div style="border-radius:9px;overflow:hidden;border:1px solid var(--br2);background:var(--n3)"><div style="overflow:hidden;font-size:0;line-height:0"><img loading="lazy" width="400" height="600" id="dp-img-location_freedom" style="width:100%;display:block;vertical-align:top" alt="Location Freedom"></div><div style="padding:.65rem .75rem"><div style="font-family:'Cormorant Garamond',serif;font-size:.9rem;color:var(--teal);margin-bottom:.2rem;font-weight:600">Location Freedom</div><div style="font-size:.68rem;color:var(--mt);line-height:1.55">Live anywhere. Travel everywhere. The world is your backyard.</div></div></div><div style="border-radius:9px;overflow:hidden;border:1px solid var(--br2);background:var(--n3)"><div style="overflow:hidden;font-size:0;line-height:0"><img loading="lazy" width="400" height="600" id="dp-img-family_first" style="width:100%;display:block;vertical-align:top" alt="Family First"></div><div style="padding:.65rem .75rem"><div style="font-family:'Cormorant Garamond',serif;font-size:.9rem;color:var(--teal);margin-bottom:.2rem;font-weight:600">Family First</div><div style="font-size:.68rem;color:var(--mt);line-height:1.55">Never miss a moment. Be present for the people who matter most.</div></div></div><div style="border-radius:9px;overflow:hidden;border:1px solid var(--br2);background:var(--n3)"><div style="overflow:hidden;font-size:0;line-height:0"><img loading="lazy" width="400" height="600" id="dp-img-financial_freedom" style="width:100%;display:block;vertical-align:top" alt="Financial Freedom"></div><div style="padding:.65rem .75rem"><div style="font-family:'Cormorant Garamond',serif;font-size:.9rem;color:var(--teal);margin-bottom:.2rem;font-weight:600">Financial Freedom</div><div style="font-size:.68rem;color:var(--mt);line-height:1.55">Income that flows while you sleep. Renewals for life, not just this month.</div></div></div><div style="border-radius:9px;overflow:hidden;border:1px solid var(--br2);background:var(--n3)"><div style="overflow:hidden;font-size:0;line-height:0"><img loading="lazy" width="400" height="600" id="dp-img-purpose_impact" style="width:100%;display:block;vertical-align:top" alt="Purpose & Impact"></div><div style="padding:.65rem .75rem"><div style="font-family:'Cormorant Garamond',serif;font-size:.9rem;color:var(--teal);margin-bottom:.2rem;font-weight:600">Purpose & Impact</div><div style="font-size:.68rem;color:var(--mt);line-height:1.55">Build something that matters. Lead others to their own freedom.</div></div></div><div style="border-radius:9px;overflow:hidden;border:1px solid var(--br2);background:var(--n3)"><div style="overflow:hidden;font-size:0;line-height:0"><img loading="lazy" width="400" height="600" id="dp-img-legacy" style="width:100%;display:block;vertical-align:top" alt="Legacy"></div><div style="padding:.65rem .75rem"><div style="font-family:'Cormorant Garamond',serif;font-size:.9rem;color:var(--teal);margin-bottom:.2rem;font-weight:600">Legacy</div><div style="font-size:.68rem;color:var(--mt);line-height:1.55">Leave a mission, not just a bank account. Funded permanently.</div></div></div>
-    </div>
-  </div>
-
-  <!-- SIDE BY SIDE: Full collages, no height restriction -->
-  <div style="background:var(--n1);padding:1.75rem 1.6rem;border-bottom:1px solid var(--br2)">
-    <div style="font-family:'Cormorant Garamond',serif;font-size:1.55rem;color:var(--cr);text-align:center;margin-bottom:.3rem">The Two Questions That Change Everything</div>
-    <div style="font-size:.8rem;color:var(--mt);text-align:center;max-width:500px;margin:0 auto 1.4rem;line-height:1.7">Most people never ask these. The ones who do &mdash; and answer honestly &mdash; never look at their income the same way again.</div>
-    <div style="display:grid;grid-template-columns:1fr;gap:1.1rem">
-      <div style="border:1px solid var(--br);border-radius:10px;overflow:hidden;background:var(--n2)">
-        <!-- FIX: full image, no max-height -->
-        <div style="font-size:0;line-height:0"><img loading="lazy" width="1149" height="1369" id="dream-agency-img" style="width:100%;display:block;vertical-align:top" alt="True Agency"></div>
-        <div style="padding:1rem">
-          <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--teal);margin-bottom:.35rem">Do You Have True Agency?</div>
-          <div style="font-size:.76rem;color:var(--mt);line-height:1.65">Agency is not having money. It is the freedom to choose how you spend your time, who you serve, and the life you design. Most income models sell the illusion of agency while keeping you dependent. One does not.</div>
-        </div>
-      </div>
-      <div style="border:1px solid var(--br);border-radius:10px;overflow:hidden;background:var(--n2)">
-        <div style="font-size:0;line-height:0"><img loading="lazy" width="1024" height="1536" id="dream-wealth-img" style="width:100%;display:block;vertical-align:top" alt="Real Wealth"></div>
-        <div style="padding:1rem">
-          <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--teal);margin-bottom:.35rem">What Is Real Wealth?</div>
-          <div style="font-size:.76rem;color:var(--mt);line-height:1.65">A Gold Bar gives you money without freedom. An Oil Well gives you agency, opportunity, and time. Real wealth is not what you earn in a month &mdash; it is what keeps flowing after you stop working. That is the difference between a job and a system.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- FORMULA -->
-  <div style="background:var(--n2);padding:1.6rem 1.6rem;border-bottom:1px solid var(--br2)">
-    <div style="font-family:'Cormorant Garamond',serif;font-size:1.55rem;color:var(--cr);text-align:center;margin-bottom:.3rem">The Formula Is Simpler Than You Think</div>
-    <div style="font-size:.8rem;color:var(--mt);text-align:center;max-width:500px;margin:0 auto 1.25rem;line-height:1.7">Build a residual income stream that outlasts your effort. Then use that freedom to live the life you designed above.</div>
-    <div style="display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.4rem;margin-bottom:1.4rem">
-<div style="display:flex;align-items:center;gap:.4rem"><div style="background:rgba(0,201,184,.06);border:1px solid var(--br);border-radius:6px;padding:.55rem .8rem;text-align:center;min-width:90px"><div style="font-size:.88rem">🧠</div><div style="font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-top:.1rem;white-space:nowrap">Learn</div></div><div style="color:var(--teal);font-size:.9rem;opacity:.6">&#8594;</div></div><div style="display:flex;align-items:center;gap:.4rem"><div style="background:rgba(0,201,184,.06);border:1px solid var(--br);border-radius:6px;padding:.55rem .8rem;text-align:center;min-width:90px"><div style="font-size:.88rem">🤝</div><div style="font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;color:#00f5ff;margin-top:.1rem">B2B Clients</div><div style="font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-top:.1rem;white-space:nowrap">Build Team</div></div><div style="color:var(--teal);font-size:.9rem;opacity:.6">&#8594;</div></div><div style="display:flex;align-items:center;gap:.4rem"><div style="background:rgba(0,201,184,.06);border:1px solid var(--br);border-radius:6px;padding:.55rem .8rem;text-align:center;min-width:90px"><div style="font-size:.88rem">♾️</div><div style="font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-top:.1rem;white-space:nowrap">Earn Renewals</div></div><div style="color:var(--teal);font-size:.9rem;opacity:.6">&#8594;</div></div><div style="display:flex;align-items:center;gap:.4rem"><div style="background:rgba(0,201,184,.06);border:1px solid var(--br);border-radius:6px;padding:.55rem .8rem;text-align:center;min-width:90px"><div style="font-size:.88rem">🗺️</div><div style="font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-top:.1rem;white-space:nowrap">Design Life</div></div><div style="color:var(--teal);font-size:.9rem;opacity:.6">&#8594;</div></div><div style="display:flex;align-items:center;gap:.4rem"><div style="background:rgba(0,201,184,.06);border:1px solid var(--br);border-radius:6px;padding:.55rem .8rem;text-align:center;min-width:90px"><div style="font-size:.88rem">🌟</div><div style="font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-top:.1rem;white-space:nowrap">Leave Legacy</div></div></div>
-    </div>
-    <div style="background:rgba(0,201,184,.05);border:1px solid var(--br);border-radius:8px;padding:1rem 1.4rem;text-align:center;margin-bottom:1.25rem">
-      <div style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--teal);font-style:italic;margin-bottom:.3rem">&ldquo;If your income stops when you stop working, you&apos;re not the builder &mdash; you&apos;re the building material.&rdquo;</div>
-      <div style="font-size:.65rem;color:var(--mt);letter-spacing:.12em;text-transform:uppercase">The Renewals for Lifestyle Philosophy</div>
-    </div>
-    <div style="display:flex;gap:.65rem;justify-content:center;flex-wrap:wrap">
-      <div onclick="ST('cities',document.querySelectorAll('.nb')[1])" style="cursor:pointer;padding:.6rem 1.5rem;background:var(--teal);color:#020B18;font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;border-radius:4px;font-weight:700;font-family:'Jost',sans-serif">Explore Destinations &#8594;</div>
-      <div onclick="ST('legacy',document.querySelectorAll('.nb')[6])" style="cursor:pointer;padding:.6rem 1.5rem;border:1px solid var(--br);color:var(--teal);font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;border-radius:4px;font-family:'Jost',sans-serif">Your Legacy &#8594;</div>
-    </div>
-  </div>
-
-  <!-- FREE & CLEAR LIFESTYLE CALCULATOR -->
-  <div id="freedom-number" tabindex="-1" role="region" aria-label="Free and Clear Lifestyle Calculator" style="background:linear-gradient(160deg,#020B18,#041420);padding:0">
-    <div style="padding:1.6rem 1.6rem 1rem;border-bottom:1px solid var(--br2)">
-      <div style="font-family:'Cormorant Garamond',serif;font-size:1.55rem;color:var(--cr);text-align:center;margin-bottom:.25rem">Free &amp; Clear Lifestyle Calculator</div>
-      <div style="font-size:.78rem;color:var(--mt);text-align:center;max-width:500px;margin:0 auto;line-height:1.7">Move the sliders. Find your freedom number. See exactly how many residual accounts it takes &mdash; and how long it takes to get there.</div>
-    </div>
-    <div style="padding:1.4rem 1.6rem">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin-bottom:1.1rem">
-        <div style="background:rgba(0,201,184,.04);border:1px solid var(--br);border-radius:10px;padding:1.1rem">
-          <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--cr);margin-bottom:.9rem">&#127963; Your Monthly Life</div>
-          <div id="calc-sliders"></div>
-        </div>
-        <div>
-          <div style="background:rgba(0,201,184,.04);border:1px solid var(--br);border-radius:10px;padding:1.1rem;margin-bottom:.9rem">
-            <div style="font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mt);margin-bottom:.3rem">Your Freedom Number</div>
-            <div id="calc-monthly" style="font-family:'Cormorant Garamond',serif;font-size:2.8rem;color:var(--teal);line-height:1;margin-bottom:.15rem">$0</div>
-            <div style="font-size:.7rem;color:var(--mt)">per month to live Free &amp; Clear</div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.8rem">
-              <div style="background:rgba(0,201,184,.05);border:1px solid var(--br2);border-radius:7px;padding:.65rem">
-                <div style="font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mt)">Annual Cost</div>
-                <div id="calc-annual" style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--teal);margin-top:.15rem">$0</div>
-              </div>
-              <div style="background:rgba(0,201,184,.05);border:1px solid var(--br2);border-radius:7px;padding:.65rem">
-                <div style="font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mt)">Time Worth</div>
-                <div id="calc-hour" style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--teal);margin-top:.15rem">$0/hr</div>
-              </div>
-            </div>
-          </div>
-          <div style="background:rgba(0,201,184,.04);border:1px solid var(--br);border-radius:10px;padding:1.1rem">
-            <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--cr);margin-bottom:.9rem">&#9654; Residual Income Path</div>
-            <div id="calc-biz-sliders"></div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.75rem">
-              <div style="background:rgba(0,201,184,.06);border:1px solid var(--br);border-radius:7px;padding:.65rem;text-align:center">
-                <div style="font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mt)">Accounts Needed</div>
-                <div id="calc-accounts" style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--teal);margin-top:.2rem">0</div>
-              </div>
-              <div style="background:rgba(0,201,184,.06);border:1px solid var(--br);border-radius:7px;padding:.65rem;text-align:center">
-                <div style="font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mt)">Time to Freedom</div>
-                <div id="calc-months" style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--teal);margin-top:.2rem">0</div>
-                <div id="calc-years" style="font-size:.65rem;color:var(--mt)">0 years</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div style="background:rgba(0,201,184,.05);border:1px solid var(--br);border-radius:9px;padding:1.1rem 1.4rem;text-align:center">
-        <div style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--cr);margin-bottom:.3rem">If your income stopped tomorrow, would your lifestyle stop too?</div>
-        <div style="font-size:.78rem;color:var(--mt);line-height:1.6;max-width:500px;margin:0 auto">The goal is not just to make more money. The goal is to build income that needs less of your time &mdash; then use that time to live the life above.</div>
-      </div>
-    </div>
-  </div>
+        <a class="lifestyle-skip" href="#dream-life">Explore the dream</a>
+  </nav>
+</section>
 
 </div>
 
-<!-- CITIES -->
 <div id="tab-cities" style="display:none">
   <div class="city-layout">
-    <div class="city-nav-col" id="city-nav"></div>
+    <nav aria-label="City Guides" class="city-nav-col" id="city-nav"></nav>
     <div class="city-panel" id="city-panel"></div>
   </div>
 </div>
@@ -1102,12 +286,10 @@ a.vl:hover{border-color:var(--tl);background:rgba(0,201,184,.05)}
 <div id="tab-usa" style="display:none">
   <div class="ban"><img loading="lazy" id="bi-usa" alt="USA"><div class="ban-ov"></div></div>
   <div class="sw">
-    <div class="st">USA Bucket List</div>
+    <div role="heading" aria-level="2" class="st">USA Bucket List</div>
     <div class="ss">Check off the places you've been. Your freedom unlocks the rest.</div>
-    <div class="prow"><div class="plbl">Destinations visited</div><div class="pt"><div class="pf" id="usa-bar" style="width:0%"></div></div><div class="pv" id="usa-val">0/15</div></div>
-    <div class="collage" onclick="LB(IMG.col_usa_bucket)" style="margin-bottom:1.2rem;border-radius:7px;overflow:hidden">
-      <img loading="lazy" id="col-usa" alt="USA Destinations"><div class="collage-label">USA Bucket List &mdash; Click to enlarge</div>
-    </div>
+    <div class="prow" aria-live="polite"><div class="plbl">Destinations visited</div><div class="pt"><div class="pf" id="usa-bar" style="width:0%"></div></div><div class="pv" id="usa-val">0/15</div></div>
+    <button class="artwork" onclick="LB(IMG.col_usa_bucket)"><svg aria-hidden="true" viewBox="0 0 24 24" class="line-icon"><path d="M3 3h18v18H3ZM3 17l6-7 5 6 3-3 4 5M16 8a1 1 0 1 1 0 .1Z"/></svg> View poster<span class="fc-sr"> · USA highlights</span><img hidden loading="lazy" id="col-usa" alt="USA highlights"></button>
     <div class="cg" id="usa-grid"></div>
   </div>
 </div>
@@ -1116,12 +298,10 @@ a.vl:hover{border-color:var(--tl);background:rgba(0,201,184,.05)}
 <div id="tab-parks" style="display:none">
   <div class="ban"><img loading="lazy" id="bi-parks" alt="National Parks"><div class="ban-ov"></div></div>
   <div class="sw">
-    <div class="st">Top 15 National Parks</div>
+    <div role="heading" aria-level="2" class="st">Top 15 National Parks</div>
     <div class="ss">America's crown jewels. Some will humble you, some will break your brain, all will remind you why freedom matters.</div>
-    <div class="prow"><div class="plbl">Parks visited</div><div class="pt"><div class="pf" id="parks-bar" style="width:0%"></div></div><div class="pv" id="parks-val">0/15</div></div>
-    <div class="collage" onclick="LB(IMG.col_parks)" style="margin-bottom:1.2rem;border-radius:7px;overflow:hidden">
-      <img loading="lazy" id="col-parks" alt="National Parks"><div class="collage-label">All 15 Parks &mdash; Click to enlarge</div>
-    </div>
+    <div class="prow" aria-live="polite"><div class="plbl">Parks visited</div><div class="pt"><div class="pf" id="parks-bar" style="width:0%"></div></div><div class="pv" id="parks-val">0/15</div></div>
+    <button class="artwork" onclick="LB(IMG.col_parks)"><svg aria-hidden="true" viewBox="0 0 24 24" class="line-icon"><path d="M3 3h18v18H3ZM3 17l6-7 5 6 3-3 4 5M16 8a1 1 0 1 1 0 .1Z"/></svg> View poster<span class="fc-sr"> · Park highlights</span><img hidden loading="lazy" id="col-parks" alt="Park highlights"></button>
     <div class="cg" id="parks-grid"></div>
   </div>
 </div>
@@ -1133,12 +313,10 @@ a.vl:hover{border-color:var(--tl);background:rgba(0,201,184,.05)}
 <div id="tab-world" style="display:none">
   <div class="ban"><img loading="lazy" id="bi-world" alt="World Travel"><div class="ban-ov"></div></div>
   <div class="sw">
-    <div class="st">World Bucket List</div>
+    <div role="heading" aria-level="2" class="st">World Bucket List</div>
     <div class="ss">These aren't vacations. These are proof that the system works.</div>
-    <div class="prow"><div class="plbl">Experiences completed</div><div class="pt"><div class="pf" id="world-bar" style="width:0%"></div></div><div class="pv" id="world-val">0/12</div></div>
-    <div class="collage" onclick="LB(IMG.col_world)" style="margin-bottom:1.2rem;border-radius:7px;overflow:hidden">
-      <img loading="lazy" id="col-world" alt="World Bucket List"><div class="collage-label">World Bucket List &mdash; Click to enlarge</div>
-    </div>
+    <div class="prow" aria-live="polite"><div class="plbl">Experiences completed</div><div class="pt"><div class="pf" id="world-bar" style="width:0%"></div></div><div class="pv" id="world-val">0/12</div></div>
+    <button class="artwork" onclick="LB(IMG.col_world)"><svg aria-hidden="true" viewBox="0 0 24 24" class="line-icon"><path d="M3 3h18v18H3ZM3 17l6-7 5 6 3-3 4 5M16 8a1 1 0 1 1 0 .1Z"/></svg> View poster<span class="fc-sr"> · World highlights</span><img hidden loading="lazy" id="col-world" alt="World highlights"></button>
     <div class="cg" id="world-grid"></div>
   </div>
 </div>
@@ -1147,11 +325,9 @@ a.vl:hover{border-color:var(--tl);background:rgba(0,201,184,.05)}
 <div id="tab-live100" style="display:none">
   <div class="ban"><img loading="lazy" id="bi-live100" alt="Live to 100"><div class="ban-ov"></div></div>
   <div class="lw">
-    <div class="lt">Live to 100 &mdash; by Design</div>
+    <div role="heading" aria-level="2" class="lt">Live to 100 &mdash; by Design</div>
     <div class="ls">Longevity is not luck. It is the natural result of financial freedom, time agency, and intentional daily design. <em>Healthy body. Strong mind. Full life.</em></div>
-    <div class="collage" onclick="LB(IMG.col_live100)" style="margin-bottom:1.4rem;border-radius:7px;overflow:hidden">
-      <img loading="lazy" id="col-live100" alt="Longevity Pillars"><div class="collage-label">Longevity Pillars &mdash; Click to enlarge</div>
-    </div>
+    <button class="artwork" onclick="LB(IMG.col_live100)"><svg aria-hidden="true" viewBox="0 0 24 24" class="line-icon"><path d="M3 3h18v18H3ZM3 17l6-7 5 6 3-3 4 5M16 8a1 1 0 1 1 0 .1Z"/></svg> View poster<span class="fc-sr"> · Longevity pillars</span><img hidden loading="lazy" id="col-live100" alt="Longevity pillars"></button>
     <div class="lsec">Sports That Add the Most Years</div>
     <table class="st2">
       <tr><th>Sport</th><th>Extra Years</th><th>Why It Works</th></tr>
@@ -1189,22 +365,22 @@ a.vl:hover{border-color:var(--tl);background:rgba(0,201,184,.05)}
 </div>
 
 <!-- LEGACY -->
-<div id="tab-legacy" style="display:none">
-  <div style="width:100%;overflow:hidden;line-height:0;font-size:0;background:#020B18"><img loading="lazy" src="images/embedded/image-168d40c61833aa42.jpg" alt="Your Legacy" style="width:100%;display:block;vertical-align:top;object-fit:cover"></div>
-  <div style="background:#020B18;padding:.75rem 1.6rem;border-bottom:1px solid var(--br2);display:flex;align-items:center;justify-content:space-between">
-    <div style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--teal)">Your Legacy</div>
-    <a href="https://familylegacy.pro" target="_blank" style="font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mt);text-decoration:none;border:1px solid var(--br2);padding:.3rem .7rem;border-radius:4px">Open Full Page &rarr;</a>
+<div id="tab-legacy">
+  <div><img loading="lazy" src="images/embedded/image-168d40c61833aa42.jpg" alt="Your Legacy"></div>
+  <div>
+    <h2>Your Legacy</h2>
+    <a href="https://familylegacy.pro" target="_blank">Open Full Page &rarr;</a>
   </div>
-  <div style="padding:2rem;text-align:center;background:#020B18;min-height:400px;display:flex;flex-direction:column;align-items:center;justify-content:center"><p style="font-size:1.1rem;color:var(--tx);margin-bottom:1.5rem;max-width:500px;line-height:1.6">Access the complete Family Legacy program and resources:</p><a href="https://familylegacy.pro" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:1rem 2rem;background:var(--teal);color:#020B18;text-decoration:none;border-radius:8px;font-weight:600;font-size:1rem;transition:all 0.3s;cursor:pointer;border:2px solid var(--teal)" onmouseover="this.style.background='#020B18';this.style.color='var(--teal)'" onmouseout="this.style.background='var(--teal)';this.style.color='#020B18'">Open Family Legacy Program →</a><p style="font-size:0.9rem;color:var(--mt);margin-top:1.5rem">Opens in a new window</p></div>
+  <div><p>Access the complete Family Legacy program and resources.</p><a href="https://familylegacy.pro" target="_blank" rel="noopener noreferrer">Open Family Legacy Program →</a><p>Opens in a new window</p></div>
 </div>
 
 <!-- BAJA CA -->
-<div id="tab-baja" style="display:none">
-  <div style="width:100%;overflow:hidden;line-height:0;font-size:0;background:#020B18"><img loading="lazy" src="bajaca/assets/01_cover_baja_coast.png" alt="Baja California Pacific Corridor" style="width:100%;display:block;vertical-align:top;object-fit:cover"></div>
-  <div style="padding:2rem;text-align:center;background:#020B18;min-height:400px;display:flex;flex-direction:column;align-items:center;justify-content:center"><p style="font-size:1.1rem;color:var(--tx);margin-bottom:1.5rem;max-width:500px;line-height:1.6">Explore the Baja Pacific Corridor — guard-gated oceanfront communities, hotels, wineries, surf spots, and restaurants from Tijuana to Ensenada:</p><a href="https://bajacalifestyle.com/" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:1rem 2rem;background:var(--teal);color:#020B18;text-decoration:none;border-radius:8px;font-weight:600;font-size:1rem;transition:all 0.3s;cursor:pointer;border:2px solid var(--teal)" onmouseover="this.style.background='#020B18';this.style.color='var(--teal)'" onmouseout="this.style.background='var(--teal)';this.style.color='#020B18'">Open Baja Pacific Corridor →</a><p style="font-size:0.9rem;color:var(--mt);margin-top:1.5rem">Opens in a new window</p></div>
+<div id="tab-baja">
+  <div><img loading="lazy" src="bajaca/assets/01_cover_baja_coast.png" alt="Baja California Pacific Corridor"></div>
+  <div><h2>Baja California</h2><p>Explore the Baja Pacific Corridor — guard-gated oceanfront communities, hotels, wineries, surf spots, and restaurants from Tijuana to Ensenada.</p><a href="https://bajacalifestyle.com/" target="_blank" rel="noopener noreferrer">Open Baja Pacific Corridor →</a><p>Opens in a new window</p></div>
 </div>
 
-</div></div>
+</div></main>
 
 <script>
 var LINKS={"th_camp_richardson_bar": "https://www.camprichardson.com", "th_artemis_cafe": "https://artemislakefrontcafe.com", "th_riva_grille": "https://www.rivagrilletahoe.com", "th_boathouse_pier": "https://tahoebeachclubresort.com", "th_jimmys": "https://hyattregencylake.tahoe.hyatt.com", "th_edgewood": "https://edgewoodtahoe.com", "th_lakeside_beach_house": "https://tahoebeachclubresort.com", "th_black_bear_lodge": "https://www.tahoecasino.com", "th_ten_crows_bbq": "https://tencrowsbbq.com", "th_lucky_beaver": "https://luckybeaveronline.com", "th_south_lake_brewing": "https://southlakebrewingco.com", "th_base_camp_pizza": "https://basecamppizzaco.com", "th_fire_ice": "https://fireicetahoe.com", "th_kalanis": "https://kalanis.com", "th_azul": "https://azultahoe.com", "th_zephyr_cove_lodge": "https://zephyrcove.com", "th_chart_house": "https://www.chart-house.com/locations/lake-tahoe", "th_round_hill": "https://zephyrcove.com", "th_sunset_bar_grille": "https://hyattregencylake.tahoe.hyatt.com", "th_motts_tavern": "https://www.mottstavern.com", "th_red_hut_cafe": "https://www.redhutcafe.com", "th_sunnyside": "https://sunnysidelodge.com", "th_jakes_on_lake": "https://jakestahoe.com", "th_bridgetender": "https://thebridgetender.com", "th_west_shore_cafe": "https://westshorecafe.com", "th_chambers_landing": "https://www.chamberslanding.com", "th_river_ranch_lodge": "https://riverranchlodge.com", "th_dockside_700": "https://dockside700.com", "th_gar_woods": "https://garwoods.com", "th_watermans_landing": "https://www.visitlaketahoe.com", "th_crystal_bay_club": "https://crystalbaycasino.com", "th_big_water_grille": "https://bigwatergrille.com", "th_1882_bar_grill": "https://1882tahoecity.com", "th_cottonwood": "https://cottonwoodrestaurant.com", "th_old_town_tap": "https://oldtowntaptruckee.com", "th_truckee_tavern_grill": "https://truckeetaverngrill.com", "sd_coronado": "https://www.hoteldel.com", "sd_la_jolla": "https://www.lajollacalifornia.org", "sd_pacific_beach": "https://www.pacificbeach.org", "sd_ocean_beach": "https://www.oceanbeachsandiego.com", "sd_del_mar": "https://www.delmar.ca.us", "sd_carlsbad": "https://www.visitcarlsbad.com", "sd_little_italy": "https://www.littleitalysd.com", "sd_downtown": "https://www.downtownsandiego.org", "sd_harbor_side": "https://www.seaportvillage.com", "sd_shelter_island": "https://www.sandiego.gov", "ch_rainbow_row": "https://www.charlestoncvb.com", "ch_battery": "https://www.charlestoncvb.com", "ch_waterfront_park": "https://www.charlestoncvb.com", "ch_city_market": "https://www.thecharlestoncitymarket.com", "ch_french_quarter": "https://www.frenchquartergalleries.com", "ch_vendue": "https://thevendue.com", "ch_citrus_club": "https://thedewberrycharleston.com", "ch_eleve": "https://www.elevecharleston.com", "ch_henry": "https://henrysonthemarket.com", "ch_watch": "https://restorationhotel.com", "ch_rooftop_bars": "https://www.charlestoncvb.com", "ch_best_dinner": "https://www.charlestoncvb.com", "sv_rocks_on_roof": "https://bohemianhotelsavannah.com", "sv_top_deck": "https://www.jwmarriott.com", "sv_bohemian_bar": "https://bohemianhotelsavannah.com", "sv_old_pink": "https://www.plantersinn.com/the-restaurant", "sv_chart_house": "https://www.chart-house.com/locations/savannah", "sv_ruths_chris": "https://www.ruthschris.com", "sv_moon_river": "https://moonriverbrewing.com", "sv_paula_deen": "https://www.pauladeens.com", "sv_treylor": "https://treylorpark.com", "sv_wileys_bbq": "https://wileyschamphionshipbbq.com", "sv_ghost_coast": "https://ghostcoastdistillery.com", "sv_leopolds": "https://leopoldsicecream.com", "sv_best_dinner": "https://visitsavannah.com", "sv_waterfront_views": "https://visitsavannah.com", "sv_southern_hospitality": "https://visitsavannah.com", "se_cathedral_rock": "https://www.fs.usda.gov/recarea/coconino/recreation/hiking/recarea/?recid=75052", "se_bell_rock": "https://visitsedona.com/things-to-do/attractions/bell-rock/", "se_devils_bridge": "https://www.fs.usda.gov/recarea/coconino/recreation/hiking/recarea/?recid=74878", "se_boynton_canyon": "https://visitsedona.com", "se_west_fork": "https://www.fs.usda.gov", "se_airport_mesa": "https://visitsedona.com", "se_slide_rock": "https://azstateparks.com/slide-rock", "se_bear_mountain": "https://visitsedona.com", "na_grand_ole_opry": "https://opry.com", "na_ryman": "https://ryman.com", "na_station_inn": "https://www.stationinn.com", "na_bluebird": "https://bluebirdcafe.com", "na_3rd_lindsley": "https://www.3rdandlindsley.com", "na_exitin": "https://exitin.com", "na_cmhof": "https://countrymusichalloffame.org", "na_johnny_cash": "https://www.johnnycashmuseum.com", "na_frist_art": "https://fristartmuseum.org", "na_cheekwood": "https://cheekwood.org", "na_farmers_market": "https://nashvillefarmersmarket.org", "na_germantown": "https://nashvillegermantown.com", "pk_yellowstone": "https://nps.gov/yell", "pk_grand_canyon": "https://nps.gov/grca", "pk_yosemite": "https://nps.gov/yose", "pk_zion": "https://nps.gov/zion", "pk_grand_teton": "https://nps.gov/grte", "pk_glacier": "https://nps.gov/glac", "pk_rocky_mt": "https://nps.gov/romo", "pk_olympic": "https://nps.gov/olym", "pk_bryce": "https://nps.gov/brca", "pk_arches": "https://nps.gov/arch", "pk_sequoia": "https://nps.gov/seki", "pk_acadia": "https://nps.gov/acad", "pk_rainier": "https://nps.gov/mora", "pk_joshua_tree": "https://nps.gov/jotr", "pk_smoky": "https://nps.gov/grsm", "us_lake_tahoe": "https://www.visitlaketahoe.com", "us_yosemite": "https://www.nps.gov/yose", "us_redwood": "https://www.nps.gov/redw", "us_grand_canyon": "https://www.nps.gov/grca", "us_pacific_nw": "https://www.traveloregon.com", "us_sedona": "https://visitsedona.com", "us_mt_rushmore": "https://www.nps.gov/moru", "us_zion": "https://www.nps.gov/zion", "us_yellowstone": "https://www.nps.gov/yell", "us_glacier": "https://www.nps.gov/glac", "us_crater_lake": "https://www.nps.gov/crla", "us_durango": "https://www.durango.org", "us_key_west": "https://www.fla-keys.com", "us_blue_ridge": "https://www.blueridgeparkway.org", "us_coeur_alene": "https://www.coeurdalene.org", "wo_safari": "https://www.andbeyond.com", "wo_river_cruise": "https://www.vikingrivercruises.com", "wo_greek_islands": "https://www.visitgreece.gr", "wo_overwater": "https://www.fourseasons.com/bora_bora", "wo_canada_rail": "https://www.rockymountaineer.com", "wo_canyon_raft": "https://www.advantagegrandcanyon.com", "wo_iceland": "https://www.visiticeland.com", "wo_italy": "https://www.italia.it", "wo_antarctica": "https://www.quarkexpeditions.com", "wo_japan": "https://www.japan.travel", "wo_patagonia": "https://www.explora.com", "wo_new_zealand": "https://www.newzealand.com", "l1_green_env": "https://www.fs.usda.gov", "l1_social_sports": "https://www.usta.com", "l1_tennis": "https://www.usta.com", "l1_hydration": "https://www.hsph.harvard.edu/nutritionsource/water", "l1_sleep": "https://www.sleepfoundation.org", "l1_movement": "https://www.cdc.gov/physicalactivity", "l1_socialize": "https://www.apa.org", "l1_altitude": "https://www.nps.gov"};
@@ -1500,7 +676,13 @@ function ST(t, el) {
   });
   history.replaceState(null,"","#"+(TAB_HASH_MAP[t]||t));
   updateScrollRail(t);
-  if (el && el.matches(".nb") && window.scrollY > 0) window.scrollTo(0,0);
+  document.querySelectorAll(".nb").forEach(function(b){
+    if (b === el) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current");
+  });
+  if (el) document.getElementById("main-nav").scrollLeft=el.offsetLeft-(document.getElementById("main-nav").clientWidth-el.clientWidth)/2;
+  if(t==='cities')revealCity(document.querySelector(".cbtn.active"));
+  requestAnimationFrame(updateRailEdges);
+  if (el && el.matches(".nb") && window.scrollY > 0) window.scrollTo({top:0,behavior:'instant'});
 }
 
 var RAIL_TABS = ["dream","cities","usa","parks","roadtrip","world","live100","legacy","baja"];
@@ -1533,172 +715,124 @@ function initScrollRail() {
 }
 
 // ── CITY NAV ──
+// A sheet has six scenes. CSS masks the seams and preserves each original aspect ratio.
+function scene(n) {
+  const cell = (n-1)%6, sheet = Math.ceil(n/6);
+  return `<span aria-hidden="true" class="scenic">
+    <span class="photo" style="--image:url(/freedom/scenes${sheet}.jpg);--x:${cell%2*100}%;--y:${Math.floor(cell/2)*50}%;--ratio:${[1,3].includes(sheet)?1.48:sheet===6?1.37:1}"></span>
+  </span>`;
+}
 function buildCityNav() {
-  document.getElementById("city-nav").innerHTML = CO.map(function(k){
-    var c = CITIES[k];
-    return '<div class="cbtn'+(k===AC?" active":"")+'" onclick="selCity(\''+k+'\',this)">'
-      +'<div class="cbn">'+c.name+'</div>'
-      +'<div class="cbs">'+c.state+'</div>'
-      +'<div class="cbt">'+c.tag+'</div>'
-      +'</div>';
+  const list = document.getElementById("city-nav");
+  list.innerHTML = CO.map(k=>{
+    const c=CITIES[k];
+    return `<button class="cbtn${k===AC?' active':''}" aria-pressed="${k===AC}" onclick="selCity('${k}',this)">
+      <span class="city-scene" style="background-image:url('${IMG[c.ban]}')"></span>
+      <span class="cbn">${c.name}</span><span class="cbs">${c.state}</span><span class="cbt">${c.tag}</span></button>`;
   }).join("");
+  requestAnimationFrame(()=>revealCity(list.querySelector(".active")));
 }
-
+function revealCity(el){
+  if(!el) return;
+  const list=el.parentElement;
+  list.scrollLeft=el.offsetLeft-(list.clientWidth-el.offsetWidth)/2;
+  list.scrollTop=el.offsetTop-(list.clientHeight-el.offsetHeight)/2;
+}
 function selCity(k,el) {
-  document.querySelectorAll(".cbtn").forEach(function(b){b.classList.remove("active")});
-  el.classList.add("active");
-  AC=k; renderCity(k);
+  document.querySelectorAll(".cbtn").forEach(b=>{
+    b.classList.toggle("active",el===b);
+    b.setAttribute("aria-pressed",String(el===b));
+  });
+  AC=k;
+  renderCity(k);
   history.replaceState(null,"","#"+k);
+  window.scrollTo({top:0,behavior:"instant"});
+  revealCity(el);
 }
-
 function renderCity(k) {
-  var c = CITIES[k];
-  if(!AI[k]) AI[k] = c.tabs[0].i;
-  var tid = AI[k];
-  var sc = c.sc.map(function(v,i){
-    return '<div class="sbox"><div class="sval">'+v+'</div><div class="slbl">'+c.sl[i]+'</div></div>';
-  }).join("");
-  var tabs = c.tabs.map(function(t){
-    return '<button class="itb'+(tid===t.i?" active":"")+'" onclick="switchInner(\''+k+'\',\''+t.i+'\',this)">'+t.l+'</button>';
-  }).join("");
-  var banSrc = IMG[c.ban] || "";
-  var colHtml = "";
-  if(c.col && IMG[c.col]) {
-    colHtml = '<div class="collage" onclick="LB(IMG.'+c.col+')" style="margin-bottom:1.1rem;border-radius:6px;overflow:hidden">'
-      +'<img loading="lazy" src="'+IMG[c.col]+'" alt="'+c.name+' highlights">'
-      +'<div class="collage-label">'+c.name+' Highlights &mdash; Click to enlarge</div>'
-      +'</div>';
-  }
-  document.getElementById("city-panel").innerHTML =
-    '<div class="ban" style="font-size:0;line-height:0">'
-    +'<img loading="lazy" src="'+banSrc+'" alt="'+c.name+'" style="width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block;vertical-align:top;">'
-    +'<div class="ban-ov"></div></div>'
-    +'<div class="city-body">'
-    +'<div class="cname">'+c.name+'</div>'
-    +'<div class="ctag">'+c.tagline+'</div>'
-    +'<div class="cdesc">'+c.desc+'</div>'
-    +'<div class="srow">'+sc+'</div>'
-    +colHtml
-    +'<div class="itabs">'+tabs+'</div>'
-    +'<div id="inner-data"></div>'
-    +'<div class="mhtip"><div class="av">MH</div><div><div class="tlbl">Mike\'s Take</div><div class="ttxt">'+c.tip+'</div></div></div>'
-    +'</div>';
+  const c=CITIES[k], tid=AI[k]||(AI[k]=c.tabs[0].i);
+  const scores=c.sc.map((v,i)=>`<div class="sbox"><strong>${v}</strong><span>${c.sl[i]}</span></div>`).join("");
+  const tabs=c.tabs.map(t=>`<button class="itb${tid===t.i?' active':''}" aria-pressed="${tid===t.i}" onclick="switchInner('${k}','${t.i}',this)">${t.l}</button>`).join("");
+  const poster=c.col&&IMG[c.col]?`<button class="artwork" onclick="LB(IMG.${c.col})">${c.name} highlights ⤢</button>`:'';
+  document.getElementById("city-panel").innerHTML=`
+    <div class="ban"><img src="${IMG[c.ban]}" alt="${c.name}"></div>
+    <div class="city-body">
+      <div class="city-title"><div><p class="eyebrow">City Guides &nbsp; / &nbsp; ${c.state}</p><h2>${c.name}</h2></div>${poster}</div>
+      <p class="ctag">${c.tagline}</p><p class="cdesc">${c.desc}</p>
+      <div class="srow">${scores}</div>
+      <div class="itabs" role="group" aria-label="Explore ${c.name}">${tabs}</div>
+      <div id="inner-data"></div>
+      <div class="mhtip"><div class="av">MH</div><div><h3>Mike’s Take</h3><p>${c.tip}</p></div></div>
+    </div>`;
   renderInner(k,tid);
 }
-
 function switchInner(k,tid,el) {
-  document.querySelectorAll(".itb").forEach(function(t){t.classList.remove("active")});
-  el.classList.add("active");
-  AI[k]=tid; renderInner(k,tid);
+  document.querySelectorAll(".itb").forEach(t=>{
+    t.classList.toggle("active",t===el);
+    t.setAttribute("aria-pressed",String(t===el));
+  });
+  AI[k]=tid;
+  renderInner(k,tid);
 }
-
 function renderInner(k,tid) {
-  var data = CITIES[k][tid];
-  if(!data) return;
-  document.getElementById("inner-data").innerHTML = data.map(function(g){
-    return '<div class="rg"><div class="rl">'+g.r+'</div><div class="sg">'
-      +g.s.map(function(item,idx){
-        var name = item[0];
-        var imgKey = item[1];
-        var isStar = g.star && g.star.indexOf(idx) >= 0;
-        var imgHtml = "";
-        if(imgKey && IMG[imgKey]) {
-          imgHtml = '<img loading="lazy" class="pc-img" src="'+IMG[imgKey]+'" alt="'+name+'">';
-        }
-        var url = (imgKey && LINKS[imgKey]) ? LINKS[imgKey] : "";
-        var pcCls = "pc"+(isStar?" star":"")+(url?" lnk":"");
-        var dUrl = url ? ' data-url="'+url+'"' : "";
-        return '<div class="'+pcCls+'"'+dUrl+'>'+imgHtml
-          +'<div class="pc-txt"><span>'+name+'</span>'
-          +(isStar?'<span class="star-icon">&#9733;</span>':'')
-          +(url?'<span style="color:var(--teal);font-size:.55rem;margin-left:2px">&#8599;</span>':'')
-          +'</div></div>';
-      }).join("")
-      +'</div></div>';
-  }).join("");
+  const data=CITIES[k][tid];
+  if(!data)return;
+  document.getElementById("inner-data").innerHTML=data.map(g=>
+    `<section class="rg"><h3>${g.r}</h3><div class="sg">${g.s.map(([name,key],idx)=>{
+      const star=g.star&&g.star.includes(idx), url=key&&LINKS[key], tag=url?"a":"div";
+      return `<${tag} class="tile pc" ${url?'href="'+url+'" target="_blank" rel="noopener"':''}>
+        ${imgTag(key,'')}<span class="pc-txt">${star?'<span class="star-icon">★</span> ':''}${name}${url?'<b>↗</b>':''}</span>
+      </${tag}>`;
+    }).join('')}</div></section>`).join("");
 }
-
-// ── PILLARS ──
 function buildPillars() {
-  document.getElementById("pillars-grid").innerHTML = PILLARS.map(function(p){
-    var imgHtml = "";
-    if(p.i && IMG[p.i]) {
-      imgHtml = '<img loading="lazy" class="pl-img" src="'+IMG[p.i]+'" alt="'+p.n+'">';
-    }
-    return '<div class="pl">'+imgHtml+'<div class="pl-body">'
-      +'<div class="pi">'+p.e+'</div>'
-      +'<div class="pn">'+p.n+'</div>'
-      +'<div class="pst">'+p.s+'</div>'
-      +'<div class="pd">'+p.d+'</div>'
-      +'</div></div>';
-  }).join("");
+  const pictures=[8,49,50,51,52,53,54,7,39,40,41,42];
+  document.getElementById("pillars-grid").innerHTML=PILLARS.map((p,i)=>`
+    <article class="tile pl">${scene(pictures[i])}
+      <div class="pl-body"><h3>${p.n}</h3><p class="pst">${p.s}</p><p>${p.d}</p></div>
+    </article>`).join("");
 }
-
-// ── CARDS ──
 function imgTag(key,alt) {
-  if(!key||!IMG[key]) return "";
-  return '<img src="'+IMG[key]+'" alt="'+alt+'" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;vertical-align:bottom">';
+  return key&&IMG[key]?`<img class="pc-img" loading="lazy" src="${IMG[key]}" alt="${alt}">`:"";
 }
-
-function buildUSA() {
-  var checked = getC("rfl_usa");
-  document.getElementById("usa-grid").innerHTML = USA.map(function(d){
-    var done = checked.indexOf(d.n)>=0;
-    return '<div class="card'+(done?" done":"")+'" onclick="toggle('+d.n+',this,\'rfl_usa\',15,\'usa\')">'
-      +'<div class="ci">'+imgTag(d.img,d.nm)+'<div class="cio"></div>'
-      +'<div class="ck">'+(done?"&#10003;":"")+'</div>'
-      +'<div class="cnum">'+d.n+'</div></div>'
-      +'<div class="cb"><div class="crg">'+d.rg+'</div><div class="cn">'+d.nm+'</div>'
-      +'<div class="cw">'+d.w+'</div>'
-      +(LINKS[d.img] ? '<a href="'+LINKS[d.img]+'" target="_blank" style="display:block;text-align:center;margin-top:.4rem;font-size:.6rem;color:var(--teal);text-decoration:none">Explore &#8599;</a>' : "")
-      +'</div></div>';
+function buildUSA() { buildJourneys('usa', USA, [16,3,17,2,18,19,20,4,1,6,21,22,23,24,37], "Explore"); }
+function buildParks() { buildJourneys('parks',PARKS,PARKS.map(p=>p.r), "Official NPS"); }
+function buildWorld() { buildJourneys('world',WORLD,WORLD.map(d=>24+d.n), "Plan this trip"); }
+function buildJourneys(key,items,photos,action){
+  const mount=document.getElementById(key+"-grid"), storage="rfl_"+key, checked=getC(storage);
+  mount.innerHTML=items.map((d,i)=>{
+    const n=d.r||d.n, done=checked.includes(n), name=d.nm||d.n, url=LINKS[d.img];
+    return `<article class="tile trip${done?' done':''}">
+      <button class="visit" aria-label="Mark ${name} as visited" aria-pressed="${done}">
+        ${scene(photos[i])}<span class="ck">${done?'✓ Visited':'+ Mark visited'}</span>
+      </button>
+      <div class="cb">
+        <p class="eyebrow">${String(n).padStart(2,'0')} &nbsp; / &nbsp; ${d.rg||d.st}</p>
+        <h3>${name}</h3><p>${d.w}</p>
+        ${d.p?'<div class="tags">'+d.p.map(t=>'<span>'+t+'</span>').join("")+'</div>':''}
+        ${d.e?`<div class="cost"><b>${d.e}</b> · ${d.d}<br>Best time &nbsp; ${d.bt}</div>`:''}
+        ${url?`<a href="${url}" target="_blank" rel="noopener">${action}<span>↗</span></a>`:''}
+      </div></article>`;
   }).join("");
-  updateP("rfl_usa",15,"usa-bar","usa-val");
+  mount.onclick=e=>{
+    const item=e.target.closest('.trip');
+    if(!item||e.target.closest('a')||window.getSelection()?.type==='Range')return;
+    const d=items[Array.from(mount.children).indexOf(item)];
+    toggle(d.r||d.n,item,storage,items.length,key);
+  };
+  updateP(storage,items.length,key+"-bar",key+"-val");
 }
 
-function buildParks() {
-  var checked = getC("rfl_parks");
-  document.getElementById("parks-grid").innerHTML = PARKS.map(function(p){
-    var done = checked.indexOf(p.r)>=0;
-    return '<div class="card'+(done?" done":"")+'" onclick="toggle('+p.r+',this,\'rfl_parks\',15,\'parks\')">'
-      +'<div class="ci"><img src="'+(IMG[p.img]||"")+'" alt="'+p.n+'" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;vertical-align:bottom"><div class="cio"></div>'
-      +'<div class="ck">'+(done?"&#10003;":"")+'</div>'
-      +'<div class="cnum">'+p.r+'</div></div>'
-      +'<div class="cb"><div class="crg">'+p.st+'</div><div class="cn">'+p.n+'</div>'
-      +'<div class="cw">'+p.w+'</div>'
-      +'<div style="margin-top:.4rem">'+p.p.map(function(x){return'<span class="pill">'+x+'</span>';}).join("")+'</div>'
-      +(LINKS[p.img] ? '<a href="'+LINKS[p.img]+'" target="_blank" style="display:block;text-align:center;margin-top:.45rem;font-size:.6rem;color:var(--teal);text-decoration:none">Official NPS &#8599;</a>' : "")
-      +'</div></div>';
-  }).join("");
-  updateP("rfl_parks",15,"parks-bar","parks-val");
-}
 
-function buildWorld() {
-  var checked = getC("rfl_world");
-  document.getElementById("world-grid").innerHTML = WORLD.map(function(d){
-    var done = checked.indexOf(d.n)>=0;
-    return '<div class="card'+(done?" done":"")+'" onclick="toggle('+d.n+',this,\'rfl_world\',12,\'world\')">'
-      +'<div class="ci">'+imgTag(d.img,d.nm)+'<div class="cio"></div>'
-      +'<div class="ck">'+(done?"&#10003;":"")+'</div>'
-      +'<div class="cnum">'+d.n+'</div></div>'
-      +'<div class="cb"><div class="crg">'+d.rg+'</div><div class="cn">'+d.nm+'</div>'
-      +'<div class="cw">'+d.w+'</div>'
-      +'<div class="ce"><strong>'+d.e+'</strong> &middot; '+d.d+' &middot; Best: '+d.bt+'</div>'
-      +(LINKS[d.img] ? '<a href="'+LINKS[d.img]+'" target="_blank" style="display:block;text-align:center;padding:.3rem 0 0;font-size:.6rem;color:var(--teal);text-decoration:none">Plan This Trip &#8599;</a>' : "")
-      +'</div></div>';
-  }).join("");
-  updateP("rfl_world",12,"world-bar","world-val");
-}
-
-// ── STORAGE ──
 function getC(k){try{return JSON.parse(localStorage.getItem(k)||"[]");}catch(e){return[];}}
 function saveC(k,a){try{localStorage.setItem(k,JSON.stringify(a));}catch(e){}}
 function toggle(num,el,sk,total,sec){
   var c=getC(sk);var idx=c.indexOf(num);
   if(idx>=0)c.splice(idx,1);else c.push(num);
   saveC(sk,c);el.classList.toggle("done");
+  el.querySelector("button").setAttribute("aria-pressed",String(c.indexOf(num)>=0));
   var ck=el.querySelector(".ck");
-  if(ck)ck.innerHTML=c.indexOf(num)>=0?"&#10003;":"";
+  if(ck)ck.textContent=c.indexOf(num)>=0?"✓ Visited":"+ Mark visited";
   updateP(sk,total,sec+"-bar",sec+"-val");
 }
 function updateP(k,total,bId,vId){
@@ -1752,7 +886,6 @@ document.getElementById("dream-wealth-img").src=IMG.dream_wealth;
 (function(){var e=document.getElementById("dp-img-financial_freedom");if(e)e.src=IMG.dp_financial_freedom;})();
 (function(){var e=document.getElementById("dp-img-purpose_impact");if(e)e.src=IMG.dp_purpose_impact;})();
 (function(){var e=document.getElementById("dp-img-legacy");if(e)e.src=IMG.dp_legacy;})();
-document.addEventListener("click",function(e){var c=e.target.closest(".pc.lnk");if(c){var u=c.getAttribute("data-url");if(u)window.open(u,"_blank");}});
 
 (function(){
   var cs={housing:3500,living:2500,health:1200,travel:2000,fun:1000,hours:50,residual:1000,acctspm:5};
@@ -1775,12 +908,15 @@ document.addEventListener("click",function(e){var c=e.target.closest(".pc.lnk");
     arr.forEach(function(s){
       var key=s[0],lbl=s[1],mn=s[2],mx=s[3],st=s[4];
       var d=document.createElement("div");
-      d.style.cssText="margin-bottom:.7rem";
-      d.innerHTML="<div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:.18rem'>"
-        +"<div style='font-size:.7rem;color:var(--mt)'>"+lbl+"</div>"
-        +"<div id='cv-"+key+"' style='font-family:Cormorant Garamond,serif;font-size:.95rem;color:var(--teal);font-weight:600'></div>"
-        +"</div>"
-        +"<input id='sl-"+key+"' type='range' aria-label='"+lbl+"' min='"+mn+"' max='"+mx+"' step='"+st+"' value='"+cs[key]+"' style='width:100%;accent-color:var(--teal);cursor:pointer'>";
+      d.className="cost-control";
+      d.innerHTML="<label for='sl-"+key+"'>"+lbl+"<output id='cv-"+key+"' for='sl-"+key+"'></output></label>"
+        +"<input id='sl-"+key+"' type='range' aria-label='"+lbl+"' min='"+mn+"' max='"+mx+"' step='"+st+"' value='"+cs[key]+"'>";
+      var input=d.querySelector('input');
+      function fillTrack(){
+        input.style.setProperty('--fill', ((input.value-mn)/(mx-mn)*100)+'%');
+      }
+      fillTrack();
+      input.addEventListener('input',fillTrack);
       el.appendChild(d);
       document.getElementById("sl-"+key).addEventListener("input",function(e){cs[key]=Number(e.target.value);calcUpdate();});
     });
@@ -1829,6 +965,8 @@ buildCityNav();
     if(city){
       AC=city;
       renderCity(city);
+      history.replaceState(null,"","#"+raw);
+      buildCityNav();
       var CO_arr=["tahoe","sandiego","charleston","savannah","sedona","nashville","keywest","jackson"];
       var ci=CO_arr.indexOf(city);
       document.querySelectorAll(".cbtn").forEach(function(b){b.classList.remove("active");});
@@ -1865,22 +1003,22 @@ function renderRoadTrip(){
     {name:'KOA Rewards', desc:'Rewards program', url:'https://koa.com/rewards/'}
   ];
 
-  var destHtml = destinations.map(function(d) {
-    return '<div class="destination" style="background-image: url(\''+d.img+'\'); background-size: cover; background-position: center;"><span>'+d.name+'</span></div>';
-  }).join('');
+  var destHtml = destinations.map(function(d,i) {
+    return '<div class="destination tile">'+scene([16,3,17,2,18,10,38,22,23][i])+'<span>'+d.name+'</span></div>';
+}).join('');
 
   var toolsHtml = tools.map(function(t) {
     return '<a class="tool" href="'+t.url+'" target="_blank" style="text-decoration:none;color:inherit;display:block"><strong>'+t.name+'</strong><span>'+t.desc+'</span></a>';
   }).join('');
 
-  var html = '<div class="road-hero"><div class="content"><div class="eyebrow">Road Trip • Work Anywhere • Live Fully</div><h1 style="font-size:3.2rem;margin:20px 0;color:white">The Open Road <span style="background:linear-gradient(90deg,#00f5ff,#39ff88);-webkit-background-clip:text;color:transparent">Freedom Planner</span></h1><div class="subhead" style="font-size:1.1rem;max-width:700px">A lifestyle hub for road trips, van life, bucket-list destinations, and the bigger idea: design a life where work, travel, freedom, and family fit in the same suitcase.</div><a class="btn btn-primary" href="https://maps.roadtrippers.com?lat=37.54699&lng=-96.20190&z=4.58424&a4=t%2132155199?utm_source=copy&utm_campaign=trip&utm_medium=share" target="_blank" style="margin-top:20px">Plan Your Adventure</a></div></div><section><div class="section-title">Call of the Open Road</div><div class="section-copy">Featured inspiration video plus your favorite Class B van tour.</div><div class="video-card" style="margin-top:20px"><div class="video-top"><div class="video-title">Leisure Travel Vans</div><span class="pill">Featured</span></div><iframe class="video-frame" loading="lazy" allowfullscreen src="https://www.youtube.com/embed/Sp-_48JKsVU?rel=0" title="Call of the Open Road"></iframe></div><div style="text-align:center;margin-top:20px"><a class="btn btn-primary" href="https://www.youtube.com/watch?v=HpyMcQ46x0s" target="_blank">Watch Coachmen Nova C 2026 Van Tour</a></div></section><section><div class="section-title">9 Breathtaking USA Places</div><div class="section-copy">A bucket-list route across mountains, deserts, coastlines, national parks, and unforgettable small towns. Never read one — more so we have the good stuff.</div><div class="destinations">'+destHtml+'</div></section><section><div class="section-title">Road Trip Tools</div><div class="section-copy">The simple stack for planning routes, finding stays, saving money, and making the trip easier.</div><div class="tools">'+toolsHtml+'</div><div style="text-align:center;margin-top:30px"><a class="btn btn-primary" href="https://maps.roadtrippers.com/?a3=t!32155199&lat=33.61281&lng=-98.46705&utm_campaign=trip&utm_medium=share&utm_source=copy&z=3.86627" target="_blank">Open Full Road Trip Map</a></div></section>';
+  var html = '<div class="road-hero"><div class="content"><div class="eyebrow">Road Trip • Work Anywhere • Live Fully</div><h1 style="font-size:3.2rem;margin:20px 0;color:white">The Open Road <span style="background:linear-gradient(90deg,#00f5ff,#39ff88);-webkit-background-clip:text;color:transparent">Freedom Planner</span></h1><div class="subhead" style="font-size:1.1rem;max-width:700px">A lifestyle hub for road trips, van life, bucket-list destinations, and the bigger idea: design a life where work, travel, freedom, and family fit in the same suitcase.</div><a class="btn btn-primary" href="https://maps.roadtrippers.com?lat=37.54699&lng=-96.20190&z=4.58424&a4=t%2132155199?utm_source=copy&utm_campaign=trip&utm_medium=share" target="_blank" style="margin-top:20px">Plan Your Adventure</a></div></div><section><div class="section-title">Call of the Open Road</div><div class="section-copy">Featured inspiration video plus your favorite Class B van tour.</div><div class="video-card" style="margin-top:20px"><div class="video-top"><div class="video-title">Leisure Travel Vans</div><span class="pill">Featured</span></div><iframe class="video-frame" loading="lazy" allowfullscreen src="https://www.youtube.com/embed/Sp-_48JKsVU?rel=0" title="Call of the Open Road"></iframe></div><div style="text-align:center;margin-top:20px"><a class="btn btn-primary" href="https://www.youtube.com/watch?v=HpyMcQ46x0s" target="_blank">Watch Coachmen Nova C 2026 Van Tour</a></div></section><section><div class="section-title">9 Breathtaking USA Places</div><div class="section-copy">A bucket-list route across mountains, deserts, coastlines, national parks, and unforgettable small towns. </div><div class="destinations">'+destHtml+'</div></section><section><div class="section-title">Road Trip Tools</div><div class="section-copy">The simple stack for planning routes, finding stays, saving money, and making the trip easier.</div><div class="tools">'+toolsHtml+'</div><div style="text-align:center;margin-top:30px"><a class="btn btn-primary" href="https://maps.roadtrippers.com/?a3=t!32155199&lat=33.61281&lng=-98.46705&utm_campaign=trip&utm_medium=share&utm_source=copy&z=3.86627" target="_blank">Open Full Road Trip Map</a></div></section>';
   elem.innerHTML = html;
 }
 </script>
 
   <!-- DBR FOOTER / MATCHES THE BLUEPRINT SYSTEM -->
-  <div data-dbr-ecosystem></div>
-<footer class="dbr-footer" id="dbr-footer">
+  <footer id="dbr-footer">
+    <div data-dbr-ecosystem></div>
     <div class="dbr-footer-inner">
       <div class="dbr-footer-brand-row">
         <a class="dbr-footer-brand-lockup" href="#dream" onclick="selectRailTab('dream');return false;" aria-label="Renewals for Lifestyle home">
@@ -1905,6 +1043,19 @@ function renderRoadTrip(){
     </div>
   </footer>
 
-<script src="hero-carousel.js"></script>
+
+<dialog id="gallery" aria-label="Lifestyle gallery">
+    <button aria-label="Close gallery" class="gallery-close" autofocus>×</button>
+    <div aria-live="polite"><figure hidden><img loading="lazy" src="images/hero/waterfall-cabin.webp" alt="Modern forest cabin overlooking a dramatic mountain waterfall"><figcaption><strong>Untamed Freedom</strong><p>A private waterfall. A cabin designed around the life you want.</p></figcaption></figure><figure hidden><img loading="lazy" src="images/hero/river-retreat.webp" alt="Warm riverside lodge beside a clear mountain river"><figcaption><strong>River Retreat</strong><p>Quiet water, open mornings, and time that belongs to you.</p></figcaption></figure><figure hidden><img loading="lazy" src="images/hero/campfire-stars.webp" alt="Lakeside campfire and cabin beneath the Milky Way"><figcaption><strong>Moments That Matter</strong><p>A sky full of stars. A life with room to breathe.</p></figcaption></figure><figure hidden><img loading="lazy" src="images/hero/luxury-beach-house.webp" alt="Luxury beach house and pool beside turquoise water"><figcaption><strong>Follow the Sun</strong><p>Own the calendar. Choose the view. Live fully.</p></figcaption></figure><figure hidden><img loading="lazy" src="images/hero/tuscany-italy.webp" alt="Tuscan villa at sunset overlooking vineyards and rolling hills"><figcaption><strong>Tuscany, Italy</strong><p>Live richly, stay rooted, and let the world become your backyard.</p></figcaption></figure><figure hidden><img loading="lazy" src="images/hero/new-zealand-alpine-lodge.webp" alt="Alpine lodge overlooking a vivid blue New Zealand lake"><figcaption><strong>New Zealand</strong><p>Work from anywhere. Belong everywhere.</p></figcaption></figure><figure hidden><img loading="lazy" src="images/hero/world-of-possibilities.webp" alt="Coastal travel retreat overlooking the ocean at sunset"><figcaption><strong>A World of Possibilities</strong><p>Recurring income turns someday into a plan.</p></figcaption></figure></div>
+    <div class="gallery-keys"><button aria-label="Previous picture">←</button><output></output><button aria-label="Next picture">→</button></div>
+  </dialog>
+<div id="dream-video" class="dream-video-modal" role="dialog" aria-modal="true" aria-label="Design Your Dream Life video">
+    <div class="dream-video-panel">
+      <div class="dream-video-panel-head"><div><span>Renewals for Lifestyle</span><strong>Design Your Dream Life</strong></div><a class="dream-video-close" href="#dream" aria-label="Close video">×</a></div>
+      <video controls playsinline preload="none"><source src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663540400260/YDoZGcJzpNucKvAY.mp4" type="video/mp4">Your browser does not support the video tag.</video>
+    </div>
+  </div>
+
+  
 </body>
 </html>

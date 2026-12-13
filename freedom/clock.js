@@ -253,9 +253,10 @@
   });
   let opener;
   function showFilm(link){
-    opener=link;
+    opener=menu.contains(link)?open:link;
+    toggleMenu(false);
     film.classList.add('fc-visible');
-    for (const el of all('body > :not(.outer,script),.page > :not(#tab-dream),#tab-dream > :not(#dream-video)')) {
+    for (const el of all('body > :not(#dream-video,script)')) {
       if (!el.inert) {el.inert=true;el.dataset.filmInert=''}
     }
     document.body.classList.add('fc-film');

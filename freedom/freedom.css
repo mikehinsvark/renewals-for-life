@@ -122,13 +122,6 @@ html[data-lifestyle-page=home] #dream-video{z-index:10000}
 html[data-lifestyle-page=home] body.fc-film .page,html[data-lifestyle-page=home] body.fc-film .outer{z-index:9999}
 #freedom-number{scroll-margin-top:52px}
 #freedom-number input[type=range]{min-height:25px}
-#gallery,#dream-life{scroll-margin-top:52px}
-html[data-lifestyle-page=home] .hdr{padding:clamp(18px,2.2vw,38px) 3%}
-html[data-lifestyle-page=home] #dream-life>div:first-child,html[data-lifestyle-page=home] #freedom-number>div:first-child>div:first-child{font-size:clamp(27px,3vw,44px)!important;font-weight:600;line-height:1.08}
-html[data-lifestyle-page=home] #dream-life>div:nth-child(2),html[data-lifestyle-page=home] #freedom-number>div:first-child>div:nth-child(2){font-size:16px!important;max-width:660px!important}
-html[data-lifestyle-page=home] #dream-life>div:nth-child(3)>div>div:last-child{padding:16px!important}
-html[data-lifestyle-page=home] #dream-life>div:nth-child(3)>div>div:last-child>div:first-child{font-size:1.3rem!important}
-html[data-lifestyle-page=home] #dream-life>div:nth-child(3)>div>div:last-child>div:last-child,html[data-lifestyle-page=home] #freedom-number :is(#calc-sliders,#calc-biz-sliders)>div>div>div:first-child{font-size:.94rem!important}
 #fc-metal canvas[hidden]{display:none}
 .fc.fc-idle *{animation-play-state:paused!important}
 @media(min-width:1700px){.fc-copy{top:15cqh}}
@@ -203,8 +196,6 @@ html[data-lifestyle-page=home] #dream-life>div:nth-child(3)>div>div:last-child>d
   html[data-theme=light] .fc-actions a:last-child{padding-inline:7px}
   .fc-actions a{min-height:44px}
   #fc-reel .fc-photo{background-position:75% 51%}
-  html[data-lifestyle-page=home] #freedom-number>div:nth-child(2)>div:first-child,html[data-lifestyle-page=home] #dream-life>div:nth-child(3){grid-template-columns:1fr!important}
-  #freedom-number>div{padding-inline:14px!important}
 }
 @media(max-width:370px){
   .fc-actions{gap:6px;font-size:12px}
@@ -222,7 +213,6 @@ html[data-lifestyle-page=home] #dream-life>div:nth-child(3)>div>div:last-child>d
 #fc-reel button{container-type:size}
 #fc-reel .fc-photo{width:max(100cqw,193cqh);min-width:100%;left:50%;right:auto;translate:-50% 0}
 
-#dream-life img[height],#dream-agency-img,#dream-wealth-img{height:auto}
 html[data-lifestyle-page=home] #fc-menu[hidden],html[data-lifestyle-page=home] #dream[hidden]{display:none!important}
 
 /* Keep the legacy ecosystem's generic body/section spacing out of the full-bleed clock. */
@@ -297,19 +287,8 @@ html[data-lifestyle-page=home] #dream{padding:0!important;margin:0!important;max
 
 
 /* The original masthead becomes an editorial caption beneath the new opening. */
-html[data-lifestyle-page=home] .hdr{padding:18px 2.3%;gap:16px}
-.hdr .site-brand-logo,.hdr .logo-main{display:none}
-.hdr .logo-sub{font:500 clamp(11px,.98vw,14px)/1.4 'Jost',sans-serif;letter-spacing:.23em;color:var(--teal)}
-.hdr .hdr-q{font-size:clamp(16px,1.55vw,23px);font-weight:600;line-height:1.1}
-.hdr .hdr-q br{display:none}
-.hdr .hdr-q span{margin-right:.24em}
 html[data-lifestyle-page=home] #main-nav{display:flex;align-items:stretch}
-html[data-lifestyle-page=home] #main-nav .nb{font-size:clamp(11px,.76vw,13px);flex:1 0 auto;min-height:44px}
 @media(max-width:768px){
- html[data-lifestyle-page=home] .hdr{align-items:center;flex-direction:column;gap:7px}
- .hdr .hdr-q{text-align:center}
- .hdr .logo-sub{font-size:10px}
- .hdr .site-brand-lockup{display:flex;justify-content:center}
  .fc-actions a:last-child{flex-shrink:0}
 }
 @media(max-width:370px){
@@ -317,14 +296,8 @@ html[data-lifestyle-page=home] #main-nav .nb{font-size:clamp(11px,.76vw,13px);fl
  #fc-switch{margin:0}
 }
 
-html[data-lifestyle-page=home] #gallery h2{font:600 clamp(44px,5.5vw,82px)/1 'Cormorant Garamond',Georgia,serif;letter-spacing:-.04em;color:inherit;margin:14px 0;text-wrap:balance}
 html[data-lifestyle-page=home] .lb{z-index:12000}
 .lb button{position:absolute;top:15px;right:15px;display:grid;place-items:center;width:46px;height:46px;background:#001b23ec;border:1px solid #83f8e6;border-radius:50%;color:white;font-size:28px;cursor:pointer}
-#gallery .lifestyle-hero-meta{align-items:center}
-#gallery .lifestyle-slide-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(19px,1.7vw,27px);line-height:1.12}
-@media(max-width:620px){
- html[data-lifestyle-page=home] #gallery h2{font-size:43px}
- #gallery .lifestyle-hero-meta{align-items:start}
-}
+
 
 @media(max-width:610px){.fc-copy{padding-bottom:10px}.fc-dock{margin-top:3px}}
