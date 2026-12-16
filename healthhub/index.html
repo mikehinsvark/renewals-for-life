@@ -1,23 +1,46 @@
-<!-- Clinical Observatory: editorial health education with high contrast and quiet, credible typography. -->
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
-<script src="/lifestyle-theme.js?v=20261212c"></script>
-
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Health Answers Hub | Questions Worth Bringing Forward</title>
-    <meta name="description" content="A health-information reading room for exploring longevity, hormone-health, and cancer-research questions with care and context." />
-    <link rel="icon" href="/healthhub/assets/health-answers-mark_acb0ee42.png" />
-    <script type="module" crossorigin src="/healthhub/assets/index-BgNgLYUa.js"></script>
-    <link rel="stylesheet" crossorigin href="/healthhub/assets/index-SRly0l57.css">
-  <link rel="stylesheet" href="/lifestyle-theme.css?v=20261212c">
-
-<link rel="stylesheet" href="/dbr-ecosystem/dbr-ecosystem.css?v=20261212c">
-<script defer src="/dbr-ecosystem/dbr-ecosystem.js?v=20261212c"></script>
-</head>
+    <meta
+      name="description"
+      content="A calmer health-information reading room for exploring longevity, hormone health, preventive screening, and cancer-research questions with care, context, and evidence guardrails."
+    />
+    <link rel="canonical" href="https://renewalsforlifestyle.com/healthhub/" />
+    <meta property="og:title" content="Health Answers Hub | Questions Worth Bringing Forward" />
+    <meta
+      property="og:description"
+      content="Explore two full-color field magazines, verified 2026 CDC/NCI/USPSTF preventive context, interactive clinician question prep, and curated health resources."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://renewalsforlifestyle.com/healthhub/" />
+    <link rel="icon" type="image/webp" href="./media/health-mark.webp?v=20261216" />
+    <link rel="apple-touch-icon" href="./assets/health-answers-mark_acb0ee42.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/dbr-ecosystem/dbr-ecosystem.css?v=20261212c" />
+    <script defer src="/dbr-ecosystem/dbr-ecosystem.js?v=20261212c"></script>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('healthhub-theme');
+          if (saved === 'light' || saved === 'dark') {
+            document.documentElement.setAttribute('data-theme', saved);
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-DjxocMEC.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/vendor-CSqHkYfB.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-C6iiiTFt.css">
+  </head>
   <body>
-
     <div id="root"></div>
     <div data-dbr-ecosystem></div>
   </body>
