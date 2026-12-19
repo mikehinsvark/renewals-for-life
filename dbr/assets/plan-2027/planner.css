@@ -117,6 +117,10 @@ main>.studio{padding:26px 0 44px;min-height:64vh}
 .studio :is(input:not([type=checkbox]),select,textarea){width:100%;padding:11px 12px;font:inherit;font-size:14px;font-weight:450;color:var(--ink);background:var(--tint);border:1px solid var(--edge);border-radius:8px;line-height:1.35}
 .studio :is(input,textarea)::placeholder{color:var(--sub);opacity:.8}
 .studio textarea{resize:vertical;min-height:96px}
+.studio textarea[data-key=mission]{field-sizing:content}
+@media(max-width:480px){
+  @supports not (field-sizing:content){.studio textarea[data-key=mission]{min-height:calc(6lh + 24px)}}
+}
 .studio input[type=number]{appearance:textfield;-moz-appearance:textfield;font-variant-numeric:tabular-nums}
 .studio input::-webkit-inner-spin-button,.studio input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .studio .tick{width:18px;height:18px;accent-color:#008676;flex:none;cursor:pointer;margin:0}

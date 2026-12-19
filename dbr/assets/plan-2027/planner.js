@@ -87,6 +87,8 @@ function read(){
   try{
     const old=localStorage.getItem(KEY);
     if(old!==null)data=verify(JSON.parse(old));
+    // Refresh only the previous starter text. Preserve personal edits and intentionally blank fields.
+    if(data.edition==='starter'&&data.mission==='I help local employers find savings and take better care of their teams. I keep Friday afternoons free for my family.')data.mission=book.starterMission;
     const noGoal=!inc.stored('goal');
     untouched=old===null;
     if(untouched){week=thisWeek;data=Object.assign(blank(),suggested())}
@@ -180,7 +182,7 @@ function plan(){
   const tabs=Object.entries(tabNames).map(([id,name])=>link(name,id==='mission'?'plan':id,'tab '+(id===sub?'chosen':''))).join('');
   let body='';
   if(sub==='mission')body=`<div class="two"><article class="box"><div class="kicker">01 / Direction</div><h2>Who am I building this for?</h2>
-  ${lab('My mission',field('mission','My mission','I help business owners find savings so that…',200,'','area'))}
+  ${lab('My mission',field('mission','My mission','How do I lead, who do I serve, and what do I protect?',200,'','area'))}
   ${lab('My core values',field('values','My core values','Integrity, courage, discipline…',96))}
   ${lab('What would an ordinary Tuesday look like if my plan worked?',field('life','Ideal Tuesday','Describe where you are, who is there and how you spend the day.',180,'','area'))}
   </article><article class="box"><div class="kicker">02 / Commitment</div><h2>What will I give in return?</h2>

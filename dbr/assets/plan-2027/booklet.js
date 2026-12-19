@@ -106,9 +106,15 @@ function weekPlan(w,meetings=paceFor(sampleGoal()).weekly){
   });
   return d;
 }
+const missionLines=[
+  'I lead from the front and set the pace through action.',
+  'I help employers keep more of what they earn.',
+  'And I build it all without ever trading my family, faith, or health for the hustle.'
+];
+const starterMission=missionLines.join(' ');
 function starter(w=1,meetings=paceFor(sampleGoal()).weekly,opening=0){
   const d={
-    edition:'starter',agentName:'DREAMS Agent',mission:'I help local employers find savings and take better care of their teams. I keep Friday afternoons free for my family.',
+    edition:'starter',agentName:'DREAMS Agent',mission:starterMission,
     values:'Listen first. Explain the choices clearly. Keep every promise.',
     life:'On Tuesday I meet an owner and a referral partner before lunch. I send both recaps by three and make it home for dinner.',
     effort:'I will protect my first hour for outreach and end each conversation with a date for the next step.',
@@ -298,7 +304,10 @@ function paint(model,art,n,scale=1.75,pdf=false){
    rect(0,232,612,60,'#ecf7fa');
    tag('My mission',36,265,teal,78,8.4);
    line(116,247,116,277,'#79c5c1',1);
-   para(v('mission',placeholder),130,239,446,46,11.5,ink,'r',1.24,'left',true);
+   const personal=v('mission',placeholder);
+   if(personal===starterMission){
+     missionLines.forEach((s,i)=>text(s,130,251+i*14.6,11.5,ink,i===0?'b':'r',446));
+   }else para(personal,130,239,446,46,11.5,ink,'r',1.24,'left',true);
    text(m.title,306,326,27,navy,'s',548,'center');
    line(36,342,128,342,'#d9ad52');line(484,342,576,342,'#d9ad52');
    text(m.prompt,306,347,15,teal,'i',343,'center');
@@ -532,5 +541,5 @@ const serial=async(model,art)=>{
  emit(`trailer\n<< /Size ${objects.length} /Root ${catalog} 0 R /Info ${info} 0 R >>\nstartxref\n${start}\n%%EOF\n`);
  return new Blob(parts,{type:'application/pdf'})
 };
-window.DreamsBook={starter,example,weekPlan,loadArt,paint,serial,pages,places,url,paceFor,terms,sampleGoal,checkpoints,repMission};
+window.DreamsBook={starter,example,weekPlan,loadArt,paint,serial,pages,places,url,paceFor,terms,sampleGoal,checkpoints,repMission,starterMission};
 })();
