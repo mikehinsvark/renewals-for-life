@@ -161,11 +161,52 @@ function progressCard(){
   return `<article class="box"><div class="row between"><h2>${n===5?'Plan in motion':'Get started'}</h2><span class="count27">${n} / 5</span></div>${bar(n*20)}
    <div class="steps27">${tasks.map(([href,label,ok],i)=>link(`<b class="${ok?'ready':''}">${ok?ic('check',16):i+1}</b>${label}${ic('next',17)}`,href,'step27')).join('')}</div></article>`;
 }
+function agentEntry(id){
+  return `<form class="agentEntry" novalidate>
+    <label for="${id}">Enter your agent code</label>
+    <div class="agentControls">
+      <input type="text" class="codeInput" id="${id}" value="${rep}" placeholder="AA0233" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" aria-describedby="${id}Hint ${id}Error">
+      <button type="submit" class="primary">Use code ${ic('arrow',17)}</button>
+    </div>
+    <small id="${id}Hint">Enter four digits with or without AA.</small>
+    <span id="${id}Error" class="codeError" role="alert" hidden></span>
+  </form>`;
+}
+function agentNumber(value){
+  const match=value.trim().match(/^#?\s*(?:AA[ -]?)?(\d{4})$/i);
+  return match?'AA'+match[1]:'';
+}
+function changeAgent(form){
+  const input=form.querySelector('.codeInput'),error=form.querySelector('.codeError');
+  const next=agentNumber(input.value);
+  if(!next){
+    error.textContent='Use four digits, for example 0233 or AA0233.';
+    error.hidden=false;input.setAttribute('aria-invalid','true');input.focus();input.select();return;
+  }
+  if(next===rep){
+    input.value=rep;
+    if($('settings').open)$('settings').close();
+    if(demo)changeDemo();else toast(rep+' is already active.');
+    return;
+  }
+  if(demo&&!confirm('Leave the walkthrough and discard temporary changes to open '+next+'?'))return;
+  if((!$('warning').hidden||$('storageStatus').classList.contains('storage-warning'))&&
+     !confirm('Some entries may be unsaved. Cancel to back up your plan, or continue to '+next+'?'))return;
+  // Reopen through the shared page so all data, links and print views use the same code.
+  const dest=location.protocol==='file:'?new URL(location.href):new URL('/dbr/',location.origin);
+  dest.searchParams.set('refid',next);
+  dest.hash=location.hash;
+  location.assign(dest.href);
+}
 function overview(){
   const appts=range(15).filter(i=>v(W('at'+day+'_'+i)).trim());
   const links=btn(ic('book',18)+(demo?' View example':' View my plan'),'edition','primary')+link(ic('calendar')+' Weekly planner','week','glass');
   const sample=demo?'':btn(ic('play',15)+' Try a walkthrough','demo','demoBtn');
-  return window.plannerArt.home(links,sample,text('mission'))+`  ${metrics()}
+  const entry=`<section class="agentBar" aria-label="Agent code and page link">
+    ${agentEntry('agentCode')}
+    <div class="agentShare"><span>renewalsforlifestyle.com/<b>${rep}</b>/</span>${btn(ic('copy',16)+' Copy link','link','secondary','Copy page link for '+rep)}</div>
+  </section>`;
+  return entry+window.plannerArt.home(links,sample,text('mission'))+`  ${metrics()}
   ${planShelf()}
   <div class="homeGrid">
   <article class="box"><div class="row between"><div><div class="kicker">${weekLabel(week)}</div><h2>My week</h2></div>${weekBar()}</div>
@@ -586,7 +627,8 @@ function dialog(title,content){
   $('settings').showModal();
 }
 function settings(){
-  dialog('Agent '+rep,`<p>Your income, goals and planner stay in this browser for this rep code. Use a backup to move them to another browser. A rep code is a public label. Keep sensitive client details out of your plan.</p>
+  dialog('Agent tools',`${agentEntry('toolsCode')}
+  <p>Current code <strong>${rep}</strong>. Each code has a separate plan in this browser. Switching codes leaves your saved entries here.</p>
   <div class="col">
   ${btn(ic('book')+' View 2027 plan','edition','primary')}
   ${btn(ic('save')+' Download sample PDF','samplePDF')}
@@ -595,7 +637,8 @@ function settings(){
   ${btn('Import backup','import')}
   ${btn(ic('copy')+' Copy agent page link','link')}
   ${btn(ic('play')+(demo?' Return to my plan':' Explore an example'),'demo')}
-  </div><p>Links include your rep code only. Backup files contain your private entries and should be stored securely.</p>${location.protocol==='file:'?'<p>Private preview. The copied URL opens the current public site. This version has not been published.</p>':''}`);
+  </div><p>Your code is public. A shared link includes only the code. Use a private backup to move your entries to another browser.</p>${location.protocol==='file:'?'<p>Private preview. The copied URL opens the current public site. This version has not been published.</p>':''}`);
+  $('toolsCode').focus({preventScroll:true});$('toolsCode').select();$('settings').scrollTop=0;
 }
 function backup(){
   const obj={format:'DREAMS-planner-2027',version:2,rep,example:demo,exportedAt:new Date().toISOString(),planner:data,...inc.models};
@@ -900,6 +943,26 @@ document.addEventListener('click',e=>{
   }
 });
 $('repTools').onclick=settings;
+document.addEventListener('submit',e=>{
+  if(!e.target.matches('.agentEntry'))return;
+  e.preventDefault();changeAgent(e.target);
+});
+document.addEventListener('focusin',e=>{if(e.target.matches('.codeInput'))e.target.select()});
+document.addEventListener('input',e=>{
+  if(!e.target.matches('.codeInput'))return;
+  e.target.removeAttribute('aria-invalid');
+  e.target.form.querySelector('.codeError').hidden=true;
+  // Don't let an agent copy the previous page link while entering a new code.
+  const copy=e.target.form.parentElement.querySelector('[data-do="link"]');
+  if(copy)copy.disabled=agentNumber(e.target.value)!==rep;
+});
+window.addEventListener('pageshow',e=>{
+  if(!e.persisted)return;
+  if($('settings').open)$('settings').close();
+  all('.agentEntry').forEach(form=>{
+    form.reset();form.querySelector('.codeInput').dispatchEvent(new Event('input',{bubbles:true}));
+  });
+});
 $('saveBackup').onclick=backup;$('importBackup').onclick=()=>act('import');$('backupFile').onchange=restore;
 $('printBtn').onclick=doPrint;$('leaveDemo').onclick=changeDemo;
 $('theme').onclick=()=>{theme=theme==='dark'?'light':'dark';try{localStorage.setItem('dbr-planner-theme',theme);}catch{}style();};
