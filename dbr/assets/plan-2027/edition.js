@@ -40,6 +40,7 @@ function chrome(s){
        ${action('zoom','Zoom in','textlink zoomEdition')}
      </div>
      <div id="editionStage" tabindex="0" aria-label="Plan preview. Use left and right arrow keys to turn the page."></div>
+      <button type="button" data-do="readMission" class="coverReading" aria-haspopup="dialog">${ic('sun',17)} Read morning mission</button>
    </div>
    <div class="editionMobile">${action('switch',sample?(inDemo()?'Walkthrough':'My plan'):'View sample','textlink')}${action('edit','Personalize','secondary editEdition')}</div>
    <span id="editionNotice" role="status"></span>
@@ -53,6 +54,7 @@ function chrome(s){
 function page(n){
  if(!session||n<0||n>=B.pages.length)return;
  const s=session;s.n=n;
+ V.querySelector('.coverReading').hidden=n!==0;
  get('editionSelect').value=String(n);
  V.querySelector('[data-ed=prev]').disabled=n===0;V.querySelector('[data-ed=next]').disabled=n===5;
  V.querySelectorAll('.partBtn').forEach((b,i)=>i===n?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));

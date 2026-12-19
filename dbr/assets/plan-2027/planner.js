@@ -630,6 +630,29 @@ async function restore(e){
   }catch(err){toast('Import failed. '+err.message);}finally{e.target.value='';}
 }
 
+function readMission(){
+  const m=book.repMission,view=$('morningReading');
+  if(!view.firstElementChild){
+    view.innerHTML=`<div class="readingCover">
+      <img src="${book.url}" alt="">
+      <div><h2 id="morningTitle">${esc(m.title)}</h2><p>${esc(m.prompt)}</p></div>
+      <button type="button" aria-label="Close morning mission" class="iconBtn" autofocus>${ic('cross',21)}</button>
+    </div>
+    <div class="readingBody" tabindex="0" role="region" aria-labelledby="morningTitle">
+      ${m.parts.map(p=>`<section>
+        <h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${p.symbol}"/></svg>${esc(p.heading)}</h3>
+        <p>${esc(p.body)}</p>
+      </section>`).join('')}
+      <div class="readingPledge">
+        <h3>${esc(m.declaration)}</h3><p>${esc(m.promise)}</p>
+        <strong>${m.refrain.map(line=>`<span>${esc(line)}</span>`).join(' ')}</strong>
+      </div>
+    </div>`;
+    view.querySelector('button').onclick=()=>view.close();
+  }
+  view.showModal();
+  view.querySelector('.readingBody').scrollTop=0;
+}
 function planShelf(inPlan=false){
   const edit=inPlan?lab('Name on the cover',field('agentName','Name on the cover','DREAMS Agent',65)):link(ic('edit',16)+' Personalize','plan','secondary');
   const fresh=untouched&&!demo;
@@ -637,7 +660,12 @@ function planShelf(inPlan=false){
   const info=demo?'Edits here are temporary. Return to your own plan to save changes.':v('edition')==='starter'?'Edit the suggested goals and schedule. Record your own results as you go.':'Your entries stay in this browser. Add starter ideas from My mission.';
   return `<section class="planShelf" aria-label="Business plan library">
     <button class="bookThumb" data-do="edition" aria-label="Preview your full-color plan"><img src="${book.url}" alt=""><span>2027<small>Business Plan</small></span></button>
-    <div class="shelfCopy"><div class="shelfLabel">2027 &nbsp; / &nbsp; Six-page plan</div><h3>${title}</h3><p>${info}${fresh?' '+btn('Start blank','blankEdition','inlineEdition'):''}</p></div>
+    <div class="shelfCopy">
+      <div class="shelfLead"><div class="shelfLabel">2027 &nbsp; / &nbsp; Six-page plan</div>
+        <button type="button" class="morningLink" data-do="readMission" aria-haspopup="dialog">${ic('sun',16)} Read morning mission</button>
+      </div>
+      <h3>${title}</h3><p>${info}${fresh?' '+btn('Start blank','blankEdition','inlineEdition'):''}</p>
+    </div>
     <div class="shelfActs">${edit}
     <div class="shelfSample">${btn(ic('book',16)+' View sample','viewSample','secondary')}${btn(ic('save',16)+' Sample PDF','samplePDF','primary','Download the generic sample PDF')}</div>
     ${inPlan&&!demo&&!fresh?btn('Fill open fields with starter ideas','useStarter','textlink'):''}
@@ -774,6 +802,7 @@ function render(){
   $('rise').disabled=window.scrollY<=2;
 }
 function navigate(){
+  if($('morningReading').open)$('morningReading').close();
   if($('bookView').open)$('bookView').close();
   render();
   const id=location.hash.slice(1);
@@ -788,6 +817,7 @@ function act(key){
   if(menu.open&&what!=='place'&&what!=='copyReport')menu.close();
   switch(what){
    case 'edition':window.PlanEdition.open(false);break;
+   case 'readMission':readMission();break;
    case 'printOutline':outlineOnly=true;doPrint();break;
    case 'viewSample':window.PlanEdition.open(true);break;
    case 'samplePDF':window.PlanEdition.download(true);break;

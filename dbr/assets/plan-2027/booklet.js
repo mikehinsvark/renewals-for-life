@@ -2,6 +2,36 @@
 (() => {
 'use strict';
 const inc=window.incomes, money=inc.format;
+// Keep the spoken reading, print preview and exported plan in sync.
+const repMission={
+  title:"The DREAMS Rep Mission Statement",
+  prompt:"Read this out loud every morning before your first call.",
+  parts:[
+    {
+      heading:"Who I'm Becoming",
+      symbol:"M2 18h20M6 21h12M6 15a6 6 0 0 1 12 0M12 2v3M2 6l2 2M22 6l-2 2M1 13h1M22 13h1",
+      body:"My thoughts drive my actions, and my actions build my reality. I lock my mind on the person I am becoming, and I hold that vision until I grow into it."
+    },
+    {
+      heading:"What I Stand On",
+      symbol:"M12 2 3.5 5.5V11c0 5 4.5 9 8.5 11 4-2 8.5-6 8.5-11V5.5ZM8 12l2.7 2.7L16 9",
+      body:"I stand on Integrity, Honesty, Courage, Determination, and Discipline. I tell the truth and treat people right—even when it costs me the sale. I guard my character with the people I choose and the habits I keep."
+    },
+    {
+      heading:"How I Lead",
+      symbol:"M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM2 21c0-9 16-9 16 0m-1-17q6 4 0 8m2 3q3 1 3 6",
+      body:"I lead from the front. I am a Do-It-First Leader. I never ask my team to do what I haven't done myself. I believe in people before they believe in themselves—and that's why they trust me. I serve first, I help others win, and I build leaders. I am a Hero Maker."
+    },
+    {
+      heading:"How I Work",
+      symbol:"M21.5 12A9.5 9.5 0 1 1 12 2.5M17 12a5 5 0 1 1-5-5M12 12l6-6m0 0V3l3-2v2h2l-2 3Z",
+      body:"I prospect and invite every single day. Rejection is just data. Objections are just questions. Procrastination is the only real enemy. I bring relentless passion, emotional drive, and razor-sharp focus to everything I do. I am the best producer & recruiter I know—and I'm still getting better."
+    }
+  ],
+  declaration:"My Declaration",
+  promise:"Quitting is not an option. I don't wait for success—I earn it through daily action.",
+  refrain:["I DESERVE success.","I EARN success.","I WILL HAVE success!"]
+};
 const pages=['Cover','My direction','Income goals','12-week cycles','A week in focus','Reasons & leadership'];
 const places=['plan','goals','goal','cycle','week','leadership'];
 const seq=n=>Array.from({length:n},(_,i)=>i);
@@ -248,21 +278,65 @@ function paint(model,art,n,scale=1.75,pdf=false){
  }
  rect(0,0,612,792,white);
  if(n===0){
-   photo(art[0],0,0,612,792);
-   const logo=art[1];c.save();c.globalCompositeOperation='screen';c.filter='contrast(1.32)';c.drawImage(logo,0,0,362,132,226,17,160,58.34);c.restore();
-   line(111,120,198,120,'#d2aa59',.8);line(414,120,501,120,'#d2aa59',.8);
-   text('2027',306,141,60,grad(0,90,0,141,[[0,'#fff8cf'],[.6,'#ffda80'],[1,'#efad44']]),'x',212,'center',1);
-   text('Business Plan',306,209,70,white,'s',526,'center',-.9);
-   text(sample?'S A M P L E    E D I T I O N':'D R E A M S    B U S I N E S S    R E S O U R C E S',306,240,9.2,mint,'b',470,'center',.8);
-   rect(0,532,612,260,grad(0,532,0,792,[[0,'#00112600'],[.5,'#00112673'],[1,'#020d22']]));
-   rect(34,607,544,142,'#041730e8',12,'#4dcad6');
-   tag('Prepared for',53,631,mint,130,7.6);
-   text(name,53,659,23,white,'s',347);
-   line(411,622,411,662,'#387388',.75);
-   tag('Dec 2027 recurring goal',425,631,mint,135,7.1);text(g?money(g)+' / month':'Goal open',425,655,15,sun,'b',135);
-   line(53,674,559,674,'#2d576d');tag('My mission',53,694,sun,120,7.6);
-   para(v('mission',placeholder),53,703,506,33,12.2,'#f4fbff','r',1.22);
-   text(sample?'Fictional example for planning purposes. Results will vary.':'Personal planning copy   /   Goals are estimates. Results will vary.',306,776,8.6,'#d4eaf9','r',535,'center');
+   const m=repMission;
+   // Reframe the existing sunrise, leaving the peak and the hiker in view.
+   rect(0,0,612,232,navy);
+   photo(art[0],153,0,459,232,.5,.508);
+   rect(0,0,612,232,grad(153,0,427,0,[[0,navy],[.32,'#071d38ec'],[.69,'#071d3877'],[1,'#071d3800']]));
+   rect(0,151,612,81,grad(0,151,0,232,[[0,'#03172e00'],[.43,'#03172ecc'],[1,'#03172eee']]));
+   const logo=art[1];c.save();c.globalCompositeOperation='screen';c.filter='contrast(1.32)';c.drawImage(logo,0,0,362,132,27,12,132,48.13);c.restore();
+   if(sample){line(169,26,169,46,'#4b7c91');tag('Sample edition',181,39,mint,118,7.6)}
+   text('2027',33,112,55,grad(0,68,0,112,[[0,'#fff8cf'],[.6,'#ffda80'],[1,'#efad44']]),'x',166);
+   text('Business Plan',33,158,51,white,'s',313,'left',-.7);
+   line(36,173,411,173,'#ffffff59');
+   tag('Prepared for',36,189,mint,165,7.6);
+   para(name,36,191,227,30,19,white,'s',1.04,'left',true);
+   line(274,184,274,216,'#74a8b7');
+   tag('Dec 2027 recurring goal',290,189,mint,168,7.5);
+   text(g?money(g)+' / month':'Goal open',290,213,16,sun,'b',176);
+   rect(0,230,612,2,grad(0,0,612,0,[[0,'#3af5cc'],[.55,'#52ceff'],[1,'#ffc265']]));
+   rect(0,232,612,60,'#ecf7fa');
+   tag('My mission',36,265,teal,78,8.4);
+   line(116,247,116,277,'#79c5c1',1);
+   para(v('mission',placeholder),130,239,446,46,11.5,ink,'r',1.24,'left',true);
+   text(m.title,306,326,27,navy,'s',548,'center');
+   line(36,342,128,342,'#d9ad52');line(484,342,576,342,'#d9ad52');
+   text(m.prompt,306,347,15,teal,'i',343,'center');
+   // Lay out the four readings at the same type size, using the available
+   // white space between them even when a device's font metrics differ.
+   const start=365,end=655,width=498;
+   let f=11.65,parts,spare;
+   do{
+     parts=m.parts.map(p=>wrap(p.body,width,f,'r'));
+     spare=end-start-parts.reduce((h,rows)=>h+19+rows.length*1.24*f,0);
+     if(spare>=30||f<=9.5)break;
+     f-=.15;
+   }while(true);
+   let y=start;
+   parts.forEach((rows,j)=>{
+     const item=m.parts[j];
+     // Keep short stray words from sitting on a line by themselves.
+     if(c.measureText(rows.at(-1)).width<width*.35){
+       for(let w=width-6;w>width*.82;w-=6){
+         const shorter=wrap(item.body,w,f,'r');
+         if(shorter.length!==rows.length)break;
+         rows=shorter;
+         if(c.measureText(rows.at(-1)).width>=width*.6)break;
+       }
+     }
+     rect(34,y,31,31,wash[j],15.5);
+     c.save();c.translate(40,y+6);c.scale(.79,.79);c.strokeStyle=hue[j];c.lineWidth=1.7;c.lineJoin='round';c.lineCap='round';c.stroke(new Path2D(item.symbol));c.restore();
+     text(item.heading,78,y+11.3,13,hue[j],'b',width);
+     rows.forEach((row,i)=>text(row,78,y+19+f*.83+i*f*1.24,f,ink,'r',width));
+     y+=19+rows.length*f*1.24;
+     if(j<3){line(78,y+spare/6-1,576,y+spare/6-1,'#dae5ee',.6);y+=spare/3}
+   });
+   rect(34,666,544,90,grad(34,666,578,756,[[0,navy],[.58,'#0c394c'],[1,navy]]),9);
+   line(127,688,218,688,'#b5a063');line(394,688,485,688,'#b5a063');
+   text(m.declaration,306,694,18.5,sun,'s',166,'center');
+   text(m.promise,306,715,11.7,white,'r',516,'center');
+   text(m.refrain.join(' '),306,740,15,sun,'b',513,'center');
+   text(sample?'Fictional example for planning purposes. Results will vary.':'Personal planning copy   /   Goals are estimates. Results will vary.',306,777,8.6,dim,'r',535,'center');
  }
 
 
@@ -458,5 +532,5 @@ const serial=async(model,art)=>{
  emit(`trailer\n<< /Size ${objects.length} /Root ${catalog} 0 R /Info ${info} 0 R >>\nstartxref\n${start}\n%%EOF\n`);
  return new Blob(parts,{type:'application/pdf'})
 };
-window.DreamsBook={starter,example,weekPlan,loadArt,paint,serial,pages,places,url,paceFor,terms,sampleGoal,checkpoints};
+window.DreamsBook={starter,example,weekPlan,loadArt,paint,serial,pages,places,url,paceFor,terms,sampleGoal,checkpoints,repMission};
 })();
