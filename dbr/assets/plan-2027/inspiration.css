@@ -1,0 +1,240 @@
+/* The panorama is a single continuous scene. Only the photograph and words crossfade. */
+:root{--posterSerif:'DREAMS Cormorant',Georgia,serif;--heroNight:#041b30;--heroSun:#ffda83;--heroMint:#60f4de}
+.inspiration,.miniScene{isolation:isolate;position:relative;overflow:hidden;background:var(--heroNight);color:#fff}
+.inspiration{display:grid;align-items:center;min-height:clamp(386px,30.1vw,438px);padding:clamp(32px,3.1vw,45px) clamp(33px,4.25vw,64px);border-radius:21px 21px 0 0;touch-action:pan-y pinch-zoom}
+.sceneRail,.sceneShot,.inspiration:before,.miniScene:before{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sceneRail{z-index:-2;overflow:hidden}
+.sceneShot{display:block;object-fit:cover;object-position:var(--heroX,75%) 50%;opacity:0;transition:opacity .95s ease}
+.sceneShot.lit{opacity:1}
+.sceneShot.eagle{--heroX:97%}
+.sceneShot.teamwork,.sceneShot.formation{--heroX:88%}
+.sceneShot.momentum{--heroX:81%}
+.sceneShot.courage{--heroX:85%}
+.inspiration:before,.miniScene:before{content:"";z-index:-1}
+.inspiration:before{background:linear-gradient(90deg,#02172dec 0%,#031a31c9 26%,#041829a8 45%,#04182973 53%,#051a2b0d 65%,transparent 83%),linear-gradient(0deg,#000f23a3,transparent 28%)}
+.hero-copy27{min-width:0;max-width:100%;width:100%}
+.studio .inspiration .storyBrand,.studio .miniScene .kicker{display:flex;align-items:center;gap:.62em;font:700 clamp(12px,1vw,14px)/1.3 'DREAMS Inter',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;color:var(--heroMint);margin:0}
+.storyBrand:before,.studio .miniScene .kicker:before{content:"";display:inline-block;height:2px;width:28px;background:var(--heroMint);margin-right:4px}
+.storyBrand em{font-style:normal;color:var(--heroSun)}
+.storyQuotes{display:grid;grid-template-columns:minmax(0,1fr);width:51%;max-width:611px;margin:14px 0 24px}
+.storyWords{grid-area:1/1;align-self:center;visibility:hidden;opacity:0;transform:translateY(4px);transition:visibility 0s .28s,opacity .28s ease,transform .28s ease;pointer-events:none}
+.storyWords[aria-hidden=false]{visibility:visible;opacity:1;transform:none;transition:opacity .5s ease .28s,transform .48s ease .28s,visibility 0s .28s;pointer-events:auto}
+.studio .storyWords h2{font-size:clamp(56px,5.55vw,81px);line-height:1.03;font-weight:760;letter-spacing:-.052em;color:white;margin:0 0 14px}
+.storyWords h2 span,.chapterWords h1 span{color:var(--heroSun)}
+.studio .storyWords blockquote,.chapterWords blockquote{font:550 clamp(24px,2.09vw,30px)/1.19 var(--posterSerif);letter-spacing:-.012em;color:#fff;overflow-wrap:anywhere;text-wrap:balance;text-shadow:0 1px 5px #01112570}
+.storyWords blockquote em,.chapterWords blockquote em{color:var(--heroSun);font-weight:635}
+.studio .storyWords.eagle blockquote{max-width:84%}
+.studio .storyWords.summit blockquote{font-size:clamp(20px,1.63vw,24px);line-height:1.22}
+.inspiration .storyActions{width:fit-content;max-width:61%;gap:11px}
+.inspiration .primary,.inspiration .glass{min-height:46px;padding:11px 18px;font-size:14.5px}
+.inspiration .primary{background:#54ead2;color:#062b35}
+.inspiration .primary:hover{background:#a3ffed}
+.inspiration .demoBtn{min-height:42px;font-size:13px;font-weight:600;gap:8px;padding:8px;border:none;background:transparent;backdrop-filter:none}
+.inspiration .demoBtn svg{color:var(--heroMint)}
+.inspiration .demoBtn:hover{background:#fff2}
+.studio .inspiration .myMission{margin:15px 0 0;font-size:14px;line-height:1.4;color:#f1fbff;overflow-wrap:anywhere;width:55%;max-width:630px}
+.myMission b{color:var(--heroMint);font-weight:690;margin-right:7px}
+.storyControls,.posterMove,.storyMarkers{display:flex;align-items:center;justify-content:center}
+.storyControls{position:absolute;right:clamp(18px,2vw,32px);bottom:clamp(18px,2vw,32px);gap:2px;background:#03172eb8;color:#fff;backdrop-filter:blur(13px);border:1px solid #ffffff40;border-radius:30px;padding:4px 6px;box-shadow:0 2px 14px #0002}
+.studio [data-art],#posterView [data-art]{appearance:none;color:#fff;font:600 12px/1 'DREAMS Inter',system-ui,sans-serif;border:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:35px;height:35px;cursor:pointer;padding:0;border-radius:19px;background:transparent;transition:background .2s ease}
+.studio [data-art]:hover,#posterView [data-art]:hover{background:#fff2}
+[data-art] svg,[data-art] i{pointer-events:none}
+.studio [data-art]:focus-visible,#posterView [data-art]:focus-visible,.inspiration :is(a,button):focus-visible{outline:2px solid var(--heroMint);outline-offset:2px}
+.storyControls [data-art="open"]{padding:0 10px}
+.storyControls [data-art="open"]:before{content:"";width:1px;height:16px;background:#fff6;position:relative;left:-10px}
+.studio .storyMarkers .storyDot{min-width:0;width:17px;border-radius:5px}
+.studio .storyMarkers .storyDot:hover{background:none}
+.storyDot i{display:block;width:6px;height:6px;border-radius:5px;background:#fffa;transition:background .23s,width .3s}
+.storyDot[aria-current=true] i{background:var(--heroMint);width:15px}
+.storyDot:hover i{background:white}
+.storyCount{display:none;font:550 11px 'DREAMS Inter',system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.07em}
+.storyControls [data-art=pause] svg{width:15px;height:15px}
+/* Chapter banners leave the same route-specific actions directly below each image. */
+.miniScene{--photo:71%;display:flex;align-items:center;min-height:clamp(165px,14.1vw,200px);border-radius:var(--curve);padding:24px clamp(26px,3.25vw,48px);box-shadow:var(--thin)}
+.miniScene.momentum{--photo:52%;--crop:19%}
+.miniScene.eagle{--photo:56%;--crop:20%}
+.miniScene.summit{--photo:62%;--crop:33%}
+.miniScene.possibility{--photo:66%;--crop:42%}
+.miniScene .chapterShot{display:block;position:absolute;z-index:-2;right:0;top:0;height:100%;width:var(--photo);object-fit:cover;object-position:79% var(--crop,50%);user-select:none}
+.miniScene:before{background:linear-gradient(90deg,var(--heroNight) calc(100% - var(--photo) + 1px),#041b30dd calc(100% - var(--photo) + 7%),#041b3077 58%,transparent 74%)}
+.chapterWords{max-width:58%}
+.studio .miniScene .kicker{font-size:11px;letter-spacing:.17em}
+.studio .miniScene h1{font-size:clamp(36px,3.27vw,47px);letter-spacing:-.043em;font-weight:750;line-height:1.1;margin:8px 0 10px;color:white}
+.studio .miniScene blockquote{font-size:clamp(20px,1.67vw,25px);max-width:630px;line-height:1.15}
+.studio .miniScene [data-art]{position:absolute;right:13px;bottom:13px;border:1px solid #fff6;background:#00162b94;backdrop-filter:blur(8px)}
+.studio .miniScene [data-art]:hover{background:#05213c}
+.chapterTools,.weekTools{margin:16px 0;gap:12px}
+.chapterTools .subnav,.chapterTools .weekTools{margin:0}
+.chapterTools .weekTools{gap:8px}
+.chapterTools .weekTools .secondary{font-size:13px;padding-inline:12px}
+.chapterTools .weekTools .textlink{margin-inline:4px}
+#visionHead .chapterTools{margin-bottom:0}
+#incomeHead .chapterTools{justify-content:flex-start}
+body[data-view=week] .chapterTools>.weekSelect{order:0}
+@media(min-width:691px) and (max-width:1230px){
+  .chapterTools .weekTools{order:3;width:100%}
+}
+@media(min-width:691px) and (max-width:1100px){
+  .inspiration{min-height:358px;padding:30px 32px}
+  .inspiration .storyActions{max-width:62%;gap:9px}
+  .inspiration .primary,.inspiration .glass{font-size:13.5px;padding-inline:13px}
+  .inspiration .demoBtn{position:absolute;right:20px;top:17px;padding:7px 12px;min-height:34px;font-size:12px;border-radius:20px;border:1px solid #fff5;background:#03192da6;backdrop-filter:blur(8px)}
+  .storyQuotes{width:56%;margin:15px 0 20px}
+  .studio .storyWords h2{font-size:clamp(52px,6.1vw,65px);margin-bottom:12px}
+  .studio .storyWords blockquote{font-size:clamp(21px,2.45vw,26px)}
+  .inspiration:before{background:linear-gradient(90deg,#03172de8,#051931c9 33%,#05193177 50%,transparent 74%),linear-gradient(0deg,#04172a88,transparent 30%)}
+  .sceneShot{object-position:74% 50%}
+  .sceneShot.eagle{height:auto;aspect-ratio:3;max-height:100%;object-fit:cover;object-position:100% center;mask-image:linear-gradient(to bottom,black 0 78%, transparent 100%);}
+  .sceneShot.formation{object-position:83% 50%}
+  .studio .storyWords.eagle blockquote{max-width:90%}
+  .sceneShot.momentum{object-position:72% 50%}
+  .inspiration .demoBtn{top:auto;right:auto;position:relative;padding:8px 5px;min-height:34px;border:none;background:none;backdrop-filter:none}
+  .inspiration .storyActions{width:fit-content;max-width:56%}
+  .inspiration .storyControls{bottom:27px}
+  .miniScene{padding:22px 26px}
+  .storyControls{bottom:25px;right:20px}
+  .storyControls [data-art="open"] span{display:none}
+}
+@media(min-width:691px) and (max-width:870px){
+  .studio .storyWords h2{font-size:clamp(44px,6vw,52px)}
+  .studio .storyWords.summit blockquote{font-size:18px}
+  .storyMarkers{display:none}
+  .storyCount{display:block}
+  .inspiration .primary,.inspiration .glass{font-size:13px;padding:9px 12px;gap:6px;min-height:43px}
+  .inspiration .storyBrand{letter-spacing:.1em}
+  .chapterTools .subnav{width:100%;order:2}
+  .miniScene .chapterShot{object-position:76% 50%}
+  .miniScene.momentum,.miniScene.eagle{--photo:65%}
+  .miniScene.eagle .chapterShot{object-position:99% 50%}
+  .studio .miniScene h1{font-size:34px}
+  .studio .miniScene blockquote{font-size:19px}
+}
+@media(max-width:690px){
+  .inspiration{--photoH:clamp(181px,55vw,306px);padding:calc(var(--photoH) - 21px) 20px 12px;min-height:0;border-radius:15px 15px 0 0;gap:17px;grid-template-columns:minmax(0,1fr)}
+  .sceneRail{height:var(--photoH)}
+  .inspiration:before{background:linear-gradient(transparent 64%,#041b30bb 86%,#041b30 99%);height:var(--photoH)}
+  .sceneShot.eagle{object-position:100% center}
+  .sceneShot.momentum{object-position:87% center}
+  .sceneShot.possibility{object-position:93% center}
+  .sceneShot.ripple{object-position:100% center}
+  .sceneShot.courage{object-position:88% center}
+  .sceneShot.summit{object-position:95% center}
+  .studio .inspiration .storyBrand{font-size:11px;letter-spacing:.13em}
+  .storyBrand:before,.studio .miniScene .kicker:before{width:20px}
+  .studio .storyWords.eagle blockquote{max-width:100%}
+  .storyQuotes{width:100%;margin:11px 0 15px}
+  .studio .storyWords h2{font-size:clamp(42px,11vw,58px);margin:0 0 10px}
+  .studio .storyWords blockquote{font-size:clamp(21px,4.95vw,25px);line-height:1.16}
+  .studio .storyWords.summit blockquote{font-size:clamp(17px,4.22vw,21px);line-height:1.13}
+  .inspiration .storyActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:none;gap:9px}
+  .inspiration .primary,.inspiration .glass{min-height:44px;font-size:13px;padding:8px 4px;gap:6px;line-height:1.1}
+  .inspiration .primary svg,.inspiration .glass svg{flex:none;width:16px;height:16px}
+  .inspiration .demoBtn{position:absolute;top:11px;left:11px;min-height:32px;font-size:11.5px;padding:5px 10px;background:#03172eb8;border:1px solid #ffffff40;border-radius:24px;backdrop-filter:blur(8px);gap:5px}
+  .studio .inspiration .myMission{width:100%;font-size:13px}
+  .storyControls{position:static;justify-content:space-between;box-shadow:none;background:none;border:0;border-top:1px solid #7ac4d930;gap:0;border-radius:0;backdrop-filter:none;padding:8px 0 0;margin:0 -3px}
+  .studio .storyControls [data-art=open]{padding:0 2px 0 7px}
+  .storyControls [data-art=open]::before{display:none}
+  .studio .storyMarkers .storyDot{width:clamp(16px,4.3vw,23px)}
+  .studio .storyControls [data-art]:not(.storyDot){height:39px;min-width:31px}
+  .miniScene{--top:clamp(130px,31vw,167px);display:block;min-height:0;padding:calc(var(--top) - 43px) 20px 19px}
+  .miniScene .chapterShot{width:100%;height:var(--top);object-position:var(--mobileX,82%) center}
+  .miniScene:before{background:linear-gradient(0deg,var(--heroNight) 0,#041b3075 36%,transparent 72%),linear-gradient(83deg,#041b30a6,transparent 67%);height:calc(var(--top) + 1px)}
+  .miniScene.momentum,.miniScene.eagle{--mobileX:90%}
+  .studio .miniScene [data-art]{top:9px;left:9px;right:auto;bottom:auto;min-width:32px;height:32px}
+  .chapterWords{max-width:100%}
+  .studio .miniScene .kicker{font-size:9.5px;letter-spacing:.115em}
+  .studio .miniScene .chapterWords h1{margin:6px 0 8px;font-size:clamp(28px,7.6vw,37px)}
+  .studio .miniScene blockquote{font-size:20px;line-height:1.13}
+  .chapterTools{margin:12px 0 14px;gap:9px}
+  .chapterTools .subnav{order:2;width:100%;gap:5px}
+  .chapterTools .group{width:100%}
+  .chapterTools .weekTools{gap:7px;order:3}
+  .chapterTools .weekTools .secondary{padding:8px 10px;font-size:12.5px}
+  .chapterTools .weekTools .textlink{margin-inline:0}
+  .chapterTools .weekSelect{width:100%}
+  body[data-view=week] .chapterTools{display:grid;grid-template-columns:minmax(0,1fr) auto}
+  body[data-view=week] .chapterTools .weekTools{grid-column:1/-1}
+  #visionHead .chapterTools .group{width:auto}
+  .chapterTools .yearGuide{width:100%}
+  body[data-view=cycle] .chapterTools>.group{display:grid;grid-template-columns:minmax(0,1fr) auto}
+}
+@media(max-width:540px){
+  .storyControls [data-art=open] span{display:none}
+  .studio .storyMarkers .storyDot{width:clamp(16px,5vw,22px)}
+  body[data-view=week] .chapterTools>button svg,body[data-view=cycle] .chapterTools>.group>button svg{display:none}
+  .chapterTools .picker{gap:5px;font-size:12px;padding:0 4px}
+  .chapterTools .weekSelect .iconBtn{width:26px}
+  .chapterTools .weekSelect{gap:0}
+  #visionHead .chapterTools .group{width:100%}
+  .studio .chapterTools .group>.secondary,.studio .chapterTools>.secondary{padding-inline:10px;font-size:12.5px}
+}
+@media(max-width:392px){
+  .inspiration{padding-inline:15px}
+  .studio .inspiration .storyBrand{font-size:10px}
+  .studio .storyWords h2{font-size:clamp(38px,10.5vw,42px)}
+  .studio .storyWords blockquote{font-size:20px}
+  .studio .storyWords.summit blockquote{font-size:18px}
+  .inspiration .storyActions{gap:6px}
+  .inspiration .storyActions :is(.glass,.primary){font-size:12px;letter-spacing:-.15px;gap:4px}
+  .studio .storyMarkers .storyDot{width:clamp(15px,4.65vw,18px)}
+  .chapterTools .picker>svg:first-child{display:none}
+  .studio .chapterTools .group>.secondary,.studio .chapterTools>.secondary{font-size:12px;padding-inline:8px}
+}
+@media(max-width:349px){
+  .storyMarkers{display:none}
+  .storyCount{display:block;font-size:12px}
+  .storyControls [data-art=open] span{display:block}
+  .inspiration .storyActions :is(.glass,.primary) svg{display:none}
+  .chapterTools .picker{font-size:11px;gap:2px}
+  .chapterTools .weekSelect .iconBtn{width:23px}
+}
+@media(prefers-reduced-motion:reduce){
+  .sceneShot,.storyWords,.storyWords[aria-hidden=false],.storyDot i{transition:none!important;transform:none}
+}
+/* Enlarged poster and one-page print view. */
+#posterView{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(1220px,95vw);max-width:95vw;max-height:94dvh;background:#041528;padding:0;border:1px solid #426079;border-radius:16px;color:#fff;box-shadow:0 24px 85px #020b1688;overscroll-behavior:contain;touch-action:pan-y pinch-zoom}
+#posterView::backdrop{background:#010c19e3;backdrop-filter:blur(8px)}
+body:has(#posterView[open]){overflow:hidden}
+.posterNav{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 14px;background:#06182a;position:sticky;top:0;z-index:2;border-bottom:1px solid #fff2}
+.posterMove{gap:9px}
+#posterNo{font:600 13px 'DREAMS Inter',system-ui,sans-serif;letter-spacing:.09em;font-variant-numeric:tabular-nums}
+#posterView .posterMove button{border:1px solid #ffffff40;border-radius:9px;min-width:37px;height:36px}
+#posterView [data-art=printPoster]{padding:0 13px;background:var(--heroMint);color:#031933}
+#posterView [data-art=printPoster]:hover{background:#adffeb}
+.posterPaper{padding:9px;background:#041528;text-align:center}
+#posterImage,.printArt{width:100%;height:auto;aspect-ratio:3;object-position:77% center;object-fit:cover;display:block;border:1px solid #ac914b}
+.posterBody{text-align:center;display:grid;justify-items:center;align-content:center;min-width:0;background:radial-gradient(ellipse at top,#102f48 0,transparent 69%),#041528;color:white;padding:clamp(18px,2.1vw,31px) 6% 16px}
+.posterBody h2{margin:0 0 13px;font:570 clamp(29px,3.2vw,45px)/1 var(--posterSerif);color:var(--heroSun);text-transform:uppercase;letter-spacing:.14em;text-indent:.14em}
+.posterBody blockquote{margin:0;max-width:890px;font:italic 500 clamp(23px,2.1vw,31px)/1.19 var(--posterSerif);color:#fff;text-wrap:balance}
+.longQuote .posterBody blockquote{font-size:clamp(20px,1.65vw,25px);line-height:1.22}
+.posterSignature{color:#84ded9;font:640 10px/1.3 'DREAMS Inter',system-ui,sans-serif;letter-spacing:.19em;text-transform:uppercase;margin-top:23px}
+.posterSignature span{margin:0 .6em;color:var(--heroSun)}
+@media(max-width:690px){
+ #posterView{border-radius:12px}
+ .posterNav{padding:9px;gap:5px}
+ #posterView .posterMove{gap:6px}
+ #posterView [data-art=printPoster]{padding-inline:9px}
+ #posterNo{font-size:11px}
+ #posterView .posterPaper{padding:5px}
+ #posterImage{aspect-ratio:1.77;object-position:91% center}
+ #posterImage.eagle{object-position:right center}
+ .posterBody{padding:22px 12px 18px}
+ .posterBody h2{font-size:clamp(24px,6.5vw,34px);letter-spacing:.07em;text-indent:.07em}
+ .posterBody blockquote{font-size:clamp(20px,5.3vw,24px);line-height:1.2}
+ .longQuote .posterBody blockquote{font-size:19px}
+ .posterSignature{font-size:8px;letter-spacing:.12em}
+}
+@media(max-width:370px){
+ #posterView .posterMove button{min-width:32px;height:33px}
+ #posterView .posterMove{gap:4px}
+ #posterView [data-art=printPoster]{padding:0 6px;font-size:11px}
+ #posterNo{font-size:10px}
+}
+#paper .printPoster{width:10.32in;height:7.8in;margin:0 auto;padding:.17in;background:#041528;color:#fff;display:flex;flex-direction:column;align-items:stretch;box-sizing:border-box;break-inside:avoid}
+#paper .printArt{flex-shrink:0;height:3.8in;object-fit:cover;object-position:100% 50%}
+#paper .printPoster .posterBody{padding:10px 32px;flex:1}
+#paper .posterBody h2{font-size:42px;margin-bottom:18px}
+#paper .posterBody blockquote{font-size:29px;line-height:1.22}
+#paper .longQuote .posterBody blockquote{font-size:25px;line-height:1.2}
+#paper .posterSignature{font-size:11px;margin-top:29px}
+@media print{#posterView[open],#posterView::backdrop{display:none!important}body:has(#posterView[open]){overflow:visible!important}}

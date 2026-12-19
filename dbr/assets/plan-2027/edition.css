@@ -1,0 +1,170 @@
+/* Annual milestones and the separate month-by-month record. */
+.studio .yearPath{margin-bottom:var(--g)}
+.studio .yearPath .pathStart{display:grid;align-items:center;grid-template-columns:minmax(210px,24%) 1fr;gap:32px;margin:8px 0 22px}
+.studio .yearPath .pathStart .textlink{font-size:13px;white-space:normal;text-align:left}
+.studio .yearPath .pathStart p{max-width:64ch;margin:0 0 12px}
+.paceKey{display:flex;flex-wrap:wrap;gap:9px 22px;color:var(--sky-ink);font-size:13px;font-weight:700}
+.paceKey span{display:flex;align-items:center;gap:7px}
+.paceKey span:before{content:"";background:var(--sky);border-radius:50%;width:10px;height:10px}
+.paceKey span+span{color:var(--water-ink)}
+.paceKey span+span:before{background:var(--water)}
+.paceMonths{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px 0}
+.paceMonth{text-align:center;min-width:0;font-variant-numeric:tabular-nums;font-size:clamp(12px,1vw,15px);overflow-wrap:anywhere}
+.paceMonth b{color:var(--sky-ink)}
+.paceMonth span{display:block;color:var(--water-ink);font-weight:650}
+.paceMonth strong{display:block;color:var(--ink);font-size:13px;margin:7px 0 4px}
+.paceColumns{display:flex;align-items:flex-end;justify-content:center;gap:3px;margin:8px 0 0;height:100px;background:repeating-linear-gradient(0deg,var(--edge) 0 1px,transparent 1px 25%);border-bottom:1px solid var(--edge)}
+.paceColumns i{width:27%;max-width:30px;border-radius:4px 4px 0 0;background:linear-gradient(0deg,color-mix(in srgb,var(--sky) 55%,var(--card)),var(--sky))}
+.paceColumns i+i{background:linear-gradient(0deg,color-mix(in srgb,var(--water) 56%,var(--card)),var(--water))}
+@media(max-width:1070px){.paceMonths{grid-template-columns:repeat(6,minmax(0,1fr))}.paceColumns{height:80px}}
+@media(max-width:690px){.studio .yearPath .pathStart{grid-template-columns:1fr;gap:6px}.paceMonths{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:415px){.paceMonths{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Family Legacy opens independently. The book reader keeps print and screen separate. */
+.site-header .legacy27 {color:#ffda89;gap:5px}
+.legacy27 span {font-size:.85em}
+@media(min-width:971px) and (max-width:1260px){
+ .desktop-nav {gap:clamp(9px,1.34vw,17px)}
+ .desktop-nav a {font-size:12.8px}
+ .site-header .header-inner {gap:10px}
+}
+@media(min-width:971px) and (max-width:1030px){
+ .site-header .brand-logo-only {width:128px;flex-basis:128px}
+ .site-header .brand-logo-image {height:47px}
+ .desktop-nav {gap:10px}
+ .desktop-nav a {font-size:12px}
+ #topTools {gap:5px}
+}
+@media(max-width:970px){
+ .mobile-nav .legacy27 {width:calc(93% + 8px);background:#2b3140;color:#ffdf93}
+}
+.studio .planShelf {
+ display:flex;gap:21px;align-items:center;padding:15px 22px;margin-top:var(--g);
+ border-radius:var(--curve);border:1px solid #235f81;border-top-color:#39d9dc;color:white;
+ background:radial-gradient(ellipse at 100% 0,#1260718c,transparent 56%),linear-gradient(110deg,#06152c,#0d3350);
+ box-shadow:var(--thin)
+}
+body[data-view=plan] .studio .planShelf {margin:0 0 var(--g)}
+.studio .planShelf .bookThumb {
+ width:69px;height:89px;flex:none;padding:0;position:relative;overflow:hidden;border:1px solid #92c1ce85;
+ background:#081931;border-radius:2px 5px 5px 2px;box-shadow:2px 2px #a6d0d9,4px 4px #68879c,0 6px 16px #0005
+}
+.bookThumb img {object-fit:cover;width:100%;height:100%;display:block}
+.bookThumb>span {position:absolute;top:6px;left:0;width:100%;font:800 10px 'DREAMS Inter',sans-serif;color:#ffda83}
+.studio .bookThumb>span small {display:block;font:600 9px 'DREAMS Cormorant',serif;color:white}
+.shelfCopy {flex:1}
+.shelfLabel,.editionMark {font:730 10px/1.3 'DREAMS Inter',sans-serif;text-transform:uppercase;color:#6ef3dc;letter-spacing:1.5px}
+.studio .shelfCopy h3 {display:block;font:600 clamp(24px,2.1vw,30px)/1.06 'DREAMS Cormorant',Georgia,serif;margin-top:5px;color:white;letter-spacing:-.02em}
+.studio .shelfCopy p {color:#d5e6f3;font-size:13.5px;margin:6px 0 0;line-height:1.42}
+.studio .planShelf .inlineEdition {display:inline;color:#ffdc8e;background:transparent;font-size:13px;text-decoration:underline;text-underline-offset:3px;padding:0 2px;border:none}
+.shelfActs,.shelfSample {display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.shelfActs {justify-content:flex-end}
+.studio .shelfActs .field {color:#ecf8ff;margin:0;font-size:12.5px;gap:4px}
+.studio .shelfActs input[type=text] {background:#061a32;color:white;border-color:#5b879f;width:216px;font-size:14px;padding:9px}
+.studio .shelfActs input::placeholder {color:#bdd4e9}
+.studio .shelfActs .textlink {color:#6df6e0}
+.studio .shelfActs .secondary,.studio .shelfActs .primary,.studio .editionHeading .primary,.studio .editionHeading .secondary {
+ min-height:40px;padding:10px 13px;font-size:13px;
+}
+.studio .shelfActs .secondary,.studio .editionHeading .secondary,.studio .editionHeading .iconBtn {
+ color:white;background:#092944;border-color:#5d88a2;
+}
+.studio .shelfActs svg,.studio .editionHeading .secondary svg {color:#7ff4e5}
+.studio .shelfActs .primary,.studio .editionHeading .primary {
+ color:#031d30;background:linear-gradient(120deg,#71f6d8,#43daff);
+}
+.studio .shelfActs .primary svg {color:inherit}
+.studio .shelfActs .secondary:hover,.studio .editionHeading button.secondary:hover {color:white;background:#124c60}
+.studio .planShelf :focus-visible,.studio .editionHeading :focus-visible {outline-color:#75ffe1}
+body[data-view=plan] .shelfActs {max-width:535px}
+body[data-view=plan] .shelfSample {align-self:end}
+body[data-view=plan] .shelfActs .textlink {min-height:19px;flex-basis:100%;justify-content:flex-start;font-size:12px}
+@media(max-width:1080px){
+ .studio .planShelf {display:grid;grid-template-columns:auto 1fr;gap:12px 19px}
+ .studio .shelfActs {grid-column:1/-1;justify-content:flex-start;max-width:100%}
+ .studio .planShelf .bookThumb {width:55px;height:72px}
+}
+@media(max-width:620px){
+ .studio .planShelf {padding:14px;gap:15px}
+ .studio .shelfCopy h3 {font-size:22px}
+ .studio .shelfCopy p {font-size:12px}
+ .studio .shelfActs {align-items:stretch;gap:8px}
+ .studio .shelfActs>*,.studio .shelfActs input[type=text] {width:100%}
+ .studio .shelfSample {display:grid;grid-template-columns:1fr 1fr;gap:7px}
+ .studio .shelfActs .secondary,.studio .shelfActs .primary {padding:8px 5px;gap:5px;font-size:12.6px}
+}
+@media(max-width:375px){
+ .studio .shelfSample svg {display:none}
+ .studio .planShelf {padding:11px}
+ .shelfLabel {font-size:9px}
+}
+#bookView {
+ padding:0;width:min(1160px,96vw);max-width:none;height:min(1120px,94vh);height:min(1120px,94dvh);
+ max-height:none;margin:auto;overflow:hidden;background:var(--card);color:var(--ink);
+ border:1px solid #287695;border-radius:18px;box-shadow:0 24px 110px #0007;overscroll-behavior:contain;
+}
+#bookView::backdrop {background:#011124dc;backdrop-filter:blur(6px)}
+@media screen{body:has(#bookView[open]){overflow:hidden}}
+.editionLayout {display:grid;grid-template-columns:262px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:100%}
+.editionHeading {grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding:16px 22px;gap:12px;
+ color:white;background:linear-gradient(116deg,#04172f,#0a3453);box-shadow:inset 0 -1px #3187a3}
+.studio .editionHeading h2 {color:white;font-size:23px;letter-spacing:-.025em;margin-top:3px}
+.editionMark {display:block;font-size:9px}
+.editionTools,.editionBar,.editionTabs {display:flex;align-items:center;gap:9px}
+.editionTools {flex:none}
+.editionContents {padding:22px 16px;overflow:auto;border-right:1px solid var(--edge)}
+.editionTabs {border:1px solid var(--edge);padding:4px;gap:3px;border-radius:10px;background:var(--tint)}
+.studio .editionTabs .tab {flex:1;padding-inline:7px;font-size:13px}
+.studio .editionContents p {font-size:13px;margin:14px 5px 18px}
+.editionContents nav {padding:10px 0;border-block:1px solid var(--edge)}
+.studio .editionContents .partBtn {
+ display:flex;width:100%;align-items:center;gap:13px;padding:12px 9px;background:none;color:var(--ink);
+ font-size:13.5px;font-weight:620;text-align:left;border:1px solid transparent;border-radius:8px;
+}
+.partBtn span {color:var(--sub);font-size:11px;font-variant-numeric:tabular-nums}
+.studio .partBtn:hover {background:var(--tint)}
+.studio .partBtn[aria-current=page] {background:var(--soft);color:var(--accent);border-color:var(--water)}
+.partBtn[aria-current=page] span {color:inherit}
+.editionHelp {margin-top:20px;display:grid;gap:10px}
+.editionHelp small {line-height:1.4;padding:0 4px}
+.editionReader {min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);background:var(--paper)}
+.editionBar {padding:8px 14px;justify-content:center;border-bottom:1px solid var(--edge);background:var(--tint)}
+.studio .editionBar select {width:236px;font-size:13px;font-weight:620;padding:9px 10px}
+.studio .editionBar .textlink {min-width:68px}
+#editionStage {min-height:0;overflow:auto;display:flex;padding:15px;container-type:size;overscroll-behavior:contain;
+ background:radial-gradient(ellipse at center,#60aad636,transparent 85%)}
+#editionStage canvas {display:block;flex:none;width:min(100%,calc(100cqh * 17 / 22));height:auto;aspect-ratio:17/22;
+ align-self:flex-start;margin:auto;box-shadow:0 3px 16px #02172c40,0 0 1px #03243f}
+#editionStage.zoomPage canvas {width:max(100%,816px)}
+#editionStage:focus-visible {outline:2px solid var(--focus);outline-offset:-2px}
+#editionNotice {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.editionMobile {display:none}
+@media(max-width:835px){
+ #bookView {width:100vw;height:100dvh;border:0;border-radius:0}
+ .editionLayout {grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr) auto}
+ .editionContents {display:none}
+ .editionHeading {padding:14px;gap:9px}
+ .studio .editionHeading h2 {font-size:17px}
+ .editionMark {font-size:8px}
+ .editionMobile {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--edge)}
+ .studio .editionMobile button {font-size:13px}
+ .editionBar {padding:8px;gap:5px}
+ .editionBar label {flex:0 1 220px}
+ .studio .editionBar select {width:100%;font-size:12px;padding:9px 4px}
+ .studio .editionBar .textlink {font-size:12px;min-width:51px}
+ #editionStage {padding:8px}
+ .studio .editionHeading .secondary span {display:none}
+}
+@media(max-width:555px){
+ .editionHeading {display:grid;grid-template-columns:1fr auto;padding:12px}
+ .editionHeading>div:first-child {padding-right:40px}
+ .editionTools {grid-column:span 2;gap:8px}
+ .editionTools .iconBtn {position:absolute;right:13px;top:10px}
+ .studio .editionHeading .primary,.studio .editionHeading .secondary {padding:8px 12px;font-size:12.5px;min-height:36px}
+ .studio .editionHeading .secondary span {display:inline}
+ .studio .editionHeading .primary {flex:1}
+ .studio .editionHeading .secondary {flex:0 1 28%}
+}
+#paper .editionSheet {width:8.5in;height:11in;margin:0;overflow:hidden;break-inside:avoid;break-after:page}
+#paper .editionSheet:last-child {break-after:auto}
+#paper .editionSheet canvas {width:100%;height:100%;display:block}
+@media print{#bookView[open],#bookView::backdrop {display:none!important} body:has(#bookView[open]) {overflow:visible!important}}

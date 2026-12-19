@@ -1,0 +1,110 @@
+/* Same type families as Fast Start, served locally. The font licenses travel with the page. */
+@font-face{font-family:'DREAMS Cormorant';src:url('/dbr/assets/plan-2027/cormorant.woff') format('woff');font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:'DREAMS Cormorant';src:url('/dbr/assets/plan-2027/cormorant-italic.woff') format('woff');font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:'DREAMS Inter';src:url('/dbr/assets/plan-2027/inter.woff') format('woff');font-weight:100 900;font-style:normal;font-display:swap}
+.ecosystem-footer{--serif:'DREAMS Cormorant',Georgia,serif;--sans:'DREAMS Inter',system-ui,sans-serif;margin-top:10px;padding-bottom:12px}
+.ecosystem-footer .wrap{width:var(--measure)}
+.ecosystem-footer :where(a){color:inherit;text-decoration:none}
+.ecosystem-footer .eco-intro h2{font-size:clamp(34px,3.15vw,48px)}
+.ecosystem-footer .eco-intro h2 em{font-family:inherit;font-style:italic}
+.ecosystem-footer .eco-kicker,.eco-label,.eco-link-column h3{font-size:10px}
+.ecosystem-footer .eco-card-kicker{font-size:8.5px;font-weight:680;letter-spacing:1.25px}
+.ecosystem-footer .eco-destination strong{font-size:clamp(20px,1.6vw,23px);line-height:1.11}
+.ecosystem-footer .eco-destination small,.eco-person,.eco-products,.eco-training{font-size:12px}
+.ecosystem-footer .eco-link-column a,.eco-person strong{font-size:13.5px;min-height:36px}
+.ecosystem-footer .eco-person strong{min-height:0}
+.ecosystem-footer .eco-contact-button{font-size:13px}
+.ecosystem-footer .eco-contact>p:not(.eco-label){font-size:12px}
+.eco-note,.eco-workspace,.eco-bottom,.eco-bottom a{font-size:11px}
+.eco-products>span,.eco-training>span,.eco-signoff,.eco-intro blockquote>span{font-size:9px}
+.eco-note{max-width:none}
+.eco-note.eco-planning{margin-top:10px}
+.eco-training a:hover,.eco-products a:hover,.eco-bottom a:hover,.eco-person a:hover{text-decoration:underline;text-underline-offset:4px}
+.ecosystem-footer :is(.eco-directory,.eco-featured)>*{min-width:0}
+.ecosystem-footer .eco-destination{min-height:171px}
+body:is([data-view="home"],[data-view="cycle"]) #planner{padding-bottom:0}
+main>#goalScience{padding-top:22px;min-height:0}
+.goalLabTop{margin-bottom:23px}
+.goalLabTop h2{font-size:clamp(23px,2.12vw,31px);text-wrap:balance}
+.goalLabBody{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(24px,3vw,46px);align-items:start}
+.goalLabBody>*,.practiceRow>div,.practiceRow .field{min-width:0}
+#studyGraphic{display:block;width:100%;padding:0;border:none;background:#082440;color:#edfbff;border-radius:12px;overflow:hidden;cursor:zoom-in;box-shadow:0 3px 11px #00182916}
+#studyGraphic img{width:100%;height:auto;display:block}
+#studyGraphic>span{display:flex;gap:9px;align-items:center;justify-content:center;min-height:40px;font-size:13px;font-weight:680}
+#studyGraphic>span span{color:#64f3e0;font-size:18px}
+#studyGraphic:hover>span{background:#0b3657}
+#studyCaution{font-size:13px;line-height:1.5;margin:13px 0}
+.goalStudies{border-top:1px solid var(--edge);padding:12px 0 0}
+.goalStudies summary,.goalStudies a{cursor:pointer;color:var(--accent);font-weight:650;font-size:14px}
+.goalStudies a{text-decoration:underline;text-underline-offset:3px;font-size:inherit;white-space:normal}
+.goalStudies strong{color:var(--ink)}
+.goalStudies p{font-size:14px;line-height:1.6}
+#workSteps{display:grid;gap:17px}
+#workSteps .kicker{margin:0;padding-top:2px}
+.practiceRow{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;position:relative}
+.practiceRow:not(:last-child)::after{content:'';position:absolute;top:36px;bottom:-13px;left:15px;width:2px;background:var(--edge)}
+.practiceRow>b{width:32px;height:32px;display:grid;place-items:center;background:var(--soft);color:var(--accent);font-size:15px;border-radius:50%;line-height:1}
+.practiceRow:last-child>b{background:#00776e;color:white}
+.practiceRow h3{min-height:30px;margin:0 0 6px;font-size:18px}
+.practiceRow .ifThen{display:grid;grid-template-columns:1fr 1.1fr;gap:12px}
+.practiceRow .field{margin:0;gap:4px;font-size:13px;color:var(--sub)}
+#practiceScore{font-size:14px;margin:0 0 10px}
+#settings .draftNote,#draftStatus{font-size:13px}
+#draftStatus:empty{display:none}
+#weeklyDraft{line-height:1.55}
+#imageViewer.show-study :is(#prevSlide,#nextSlide){display:none}
+#imageViewer.show-study{width:min(1690px,95vw)}
+#imageViewer.show-study #viewerCaption{color:#fff1c4}
+#imageViewer.show-study.is-zoomed #viewerImage{min-width:160%}
+#imageViewer.show-study:not(.is-zoomed) #viewerImage{max-width:100%;width:auto;max-height:calc(87vh - 85px)}
+@media(max-width:1024px){
+  .goalLabBody{grid-template-columns:1fr 1fr}
+  .practiceRow .ifThen{grid-template-columns:minmax(0,1fr);gap:7px}
+  .ecosystem-footer .eco-card-kicker{font-size:8px}
+}
+@media(max-width:840px){
+  .goalLabBody{grid-template-columns:minmax(0,1fr);gap:24px}
+  .goalLabTop{gap:16px;margin-bottom:18px}
+  .practiceRow .ifThen{grid-template-columns:1fr 1fr}
+  .ecosystem-footer .eco-link-column a{min-height:42px}
+  .eco-bottom{flex-wrap:wrap}
+  .ecosystem-footer .eco-products>span{width:100%}
+}
+@media(max-width:680px){
+  .eco-intro blockquote br{display:none}
+  .ecosystem-footer .eco-intro blockquote{max-width:none}
+  .ecosystem-footer .eco-intro blockquote>span{font-size:8px}
+  .eco-person{grid-template-columns:auto 1fr}
+  .eco-intro blockquote>span{margin-top:9px}
+  .ecosystem-footer .eco-destination{padding:14px 12px;min-height:170px}
+  .ecosystem-footer .eco-destination small{font-size:11px}
+  .ecosystem-footer .eco-directory .eco-link-column a{font-size:12.5px}
+  .ecosystem-footer .eco-link-column h3{font-size:9px}
+  .ecosystem-footer .eco-bottom{row-gap:7px}
+  .eco-signoff{display:none}
+  .ecosystem-footer .eco-note{font-size:11px}
+  #imageViewer.show-study:not(.is-zoomed) #viewerImage{max-height:calc(86vh - 133px)}
+}
+@media(max-width:570px){
+  .practiceRow .ifThen{grid-template-columns:minmax(0,1fr);gap:7px}
+  .practiceRow{grid-template-columns:26px minmax(0,1fr);gap:9px}
+  .practiceRow>b{height:26px;width:26px;font-size:13px}
+  .practiceRow:not(:last-child)::after{left:12px;top:30px}
+  .practiceRow h3{min-height:26px}
+  .practiceRow .group{gap:6px 16px}
+  #workSteps{gap:16px}
+  #goalGuide,#goalGuide a{width:100%}
+  .practiceRow .secondary{padding-inline:12px;font-size:13px}
+}
+@media(max-width:540px){
+  .ecosystem-footer .eco-destination:last-child{padding-left:62px;min-height:135px}
+  .ecosystem-footer .eco-destination:last-child .eco-card-top{left:17px;right:13px}
+}
+@media(max-width:370px){
+  .ecosystem-footer .eco-destination strong{font-size:18px;overflow-wrap:anywhere}
+  .ecosystem-footer .eco-card-kicker{font-size:7px;letter-spacing:.9px}
+  .ecosystem-footer .eco-directory .eco-link-column a{font-size:12px}
+  .ecosystem-footer .eco-intro h2{font-size:31px}
+  .ecosystem-footer .eco-contact h3{font-size:25px}
+  .eco-person{grid-template-columns:1fr}
+}

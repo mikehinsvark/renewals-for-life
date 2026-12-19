@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#041020">
-  <meta name="description" content="An interactive financial freedom dashboard for DREAMS Business Resources. Track recurring and one-time income, compare annual cash flow and 5% income-equivalent capital, and visualize income continuity.">
-  <title>DREAMS Business Resources | Recurring Income Asset Builder</title>
+  <meta name="description" content="Build your 2027 DREAMS business plan, compare actual and target income, and turn each 12-week goal into a printable weekly schedule.">
+  <title>DREAMS | 2027 Business Planner</title>
   <link rel="icon" type="image/png" sizes="32x32" href="/dbr/assets/site/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/dbr/assets/site/apple-touch-icon.png">
 
@@ -15,17 +15,22 @@
   <link rel="stylesheet" href="/dbr/assets/refinements.css">
   <link rel="canonical" href="https://renewalsforlifestyle.com/AA0233/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="DREAMS Business Resources — Build the Income. Live the Dream.">
+  <meta property="og:title" content="DREAMS Business Resources | 2027 Business Planner">
   <meta property="og:description" content="Explore your recurring income, compare cash flow, and design the lifestyle that matters to you. A private, browser-based planning tool.">
   <meta property="og:url" content="https://renewalsforlifestyle.com/AA0233/">
-  <meta property="og:image" content="https://renewalsforlifestyle.com/dbr/assets/hero-v2/santorini.webp">
-  <meta property="og:image:alt" content="A sea-view terrace in Santorini, Greece">
+  <meta property="og:image" content="https://renewalsforlifestyle.com/dbr/assets/plan-2027/eagle.webp">
+  <meta property="og:image:alt" content="A bald eagle glides over a glacial fjord at sunrise">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/dbr/assets/dbr.css">
   <link rel="stylesheet" href="/dbr/assets/page-frame.css?v=20261101-boxed">
-  <script src="/dbr/assets/referral.js" defer></script>
-  <script src="/dbr/assets/site-ui.js" defer></script>
-  <script src="/dbr/assets/page-nav.js?v=20261101-boxed" defer></script>
+  <link rel="stylesheet" href="/dbr/assets/plan-2027/planner.css">
+  <link rel="stylesheet" href="/dbr/assets/plan-2027/ecosystem.css">
+  <link rel="stylesheet" href="/dbr/assets/plan-2027/goals.css">
+  <link rel="stylesheet" href="/dbr/assets/plan-2027/inspiration.css">
+  <link rel="stylesheet" href="/dbr/assets/plan-2027/contrast.css">
+  <link rel="stylesheet" href="/dbr/assets/plan-2027/edition.css">
+  <link rel="stylesheet" href="/dbr/assets/plan-2027/showcase.css">
+  <style id="paperSize"></style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -36,18 +41,23 @@
       <a class="brand brand-logo-only" href="#home" aria-label="DREAMS Business Resources home">
         <img decoding="async" class="brand-logo-image" width="1008" height="132" src="/dbr/assets/site/dreams-brand-logos.png" alt="DREAMS Business Resources logo">
       </a>
-      <nav class="desktop-nav" aria-label="Main navigation">
-        <a href="#calculator">Calculator</a><a href="#compare">Compare</a><a href="#lifestyle">Lifestyle</a><a href="#ecosystem">DREAMS Ecosystem</a>
-      </nav>
-      <a href="#calculator" class="nav-cta">Start Building <span aria-hidden="true">↗</span></a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-controls="mobileNav" aria-expanded="false">☰</button>
+      <nav class="desktop-nav" aria-label="Main navigation"><a href="#home">Overview</a><a href="#plan">Business plan</a><a href="#calculator">Income</a><a href="#cycle">12 weeks</a><a href="#week">Weekly planner</a><a href="#ecosystem">Vision</a><a class="legacy27" href="https://familylegacy.pro/" target="_blank" rel="noopener noreferrer" title="Open Family Legacy in a new tab">Family Legacy <span aria-hidden="true">↗</span></a></nav>
+      <div id="topTools">
+        <button type="button" class="iconBtn" id="theme" aria-label="Switch theme"></button>
+        <button type="button" id="repTools" aria-label="Agent tools and backups" aria-haspopup="dialog"><span data-rep-code>AA0233</span><b>⌄</b></button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-controls="mobileNav" aria-expanded="false">☰</button>
+      </div>
     </div>
-    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" hidden>
-      <a href="#calculator">Calculator</a><a href="#compare">Compare</a><a href="#lifestyle">Lifestyle</a><a href="#ecosystem">DREAMS Ecosystem</a>
-    </nav>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" hidden><a href="#home">Overview</a><a href="#plan">Business plan</a><a href="#calculator">Income</a><a href="#cycle">12 weeks</a><a href="#week">Weekly planner</a><a href="#ecosystem">Vision</a><a class="legacy27" href="https://familylegacy.pro/" target="_blank" rel="noopener noreferrer" title="Open Family Legacy in a new tab">Family Legacy <span aria-hidden="true">↗</span></a></nav>
   </header>
 
+  <div id="demoLine" hidden>Temporary example · Fictional figures <button id="leaveDemo">Use my own plan →</button></div>
+  <div id="warning" role="alert" hidden></div>
   <main id="main-content" tabindex="-1">
+    <div id="planner" class="studio"></div>
+    <div id="incomeHead" class="studio" hidden></div>
+    <div id="visionHead" class="studio" hidden></div>
+
     <section class="mm-hero" id="dream-carousel" aria-roledescription="carousel" aria-label="Dream destinations" tabindex="0">
       <div class="mm-hero-photo" aria-hidden="true">
         <div class="mm-slide mm-active" data-destination="santorini"><img width="1440" height="1050" src="/dbr/assets/hero-v2/santorini.webp" alt="" fetchpriority="high" decoding="async" /></div>
@@ -87,11 +97,10 @@
     </section>
 
     <section class="container" id="calculator" aria-labelledby="calcTitle">
-      <div class="section-topline"><span></span><p>THE NUMBERS BEHIND YOUR FREEDOM</p><span></span></div>
       <div class="calculator-shell">
         <div class="section-head dashboard-head">
-          <div><div class="overline">◈ LIVE INCOME DASHBOARD <span class="rep-badge">REP <span data-rep-code>AA0233</span></span></div><h2 id="calcTitle">Your Income. <span class="text-lime">Your Future.</span></h2><p>Enter your monthly income below. Your totals update instantly and stay in this browser.</p></div>
-          <div class="tools"><button type="button" id="copyPageLink" title="Copy this representative’s page link">↗ Copy page link</button><button type="button" id="saveBackup" title="Download a backup of your numbers">↓ Save backup</button><button type="button" id="importBackup" title="Import a saved backup">↑ Import</button><input id="backupFile" type="file" accept="application/json,.json" hidden><button type="button" id="resetBtn" title="Reset all amounts to the original defaults">↺ Reset</button></div>
+          <div><div class="overline">◈ LIVE INCOME DASHBOARD <span class="rep-badge">REP <span data-rep-code>AA0233</span></span></div><h2 id="calcTitle">Actual income</h2><p id="calcExplanation">Enter your monthly income below. Your totals update instantly and stay in this browser.</p></div>
+          <div class="tools"><button type="button" id="copyPageLink" title="Copy this representative’s page link">↗ Copy page link</button><button type="button" id="saveBackup" title="Back up your plan and all three income views">↓ Back up all</button><button type="button" id="importBackup" title="Import a saved backup">↑ Import</button><input id="backupFile" type="file" accept="application/json,.json" hidden><button type="button" id="resetBtn" title="Reset all amounts to the original defaults">↺ Reset view</button></div>
         </div>
         <p class="storage-note" id="storageStatus" role="status">Your entries are saved in this browser.</p>
         <div class="hero-financials">
@@ -124,7 +133,7 @@
 
     <section class="container comparison-section" id="compare" aria-labelledby="compareTitle">
       <div class="section-topline"><span></span><p>THE REAL DIFFERENCE</p><span></span></div>
-      <div class="compare-head"><div><div class="overline">THE STOP-SELLING TEST</div><h2 id="compareTitle">What happens when <em>new sales stop?</em></h2><p>Model how existing recurring cash flow could continue while one-time income depends on new transactions.</p></div><div class="comparison-switch"><label class="switch"><input type="checkbox" id="stopToggle" checked><span class="track"></span><span class="switch-copy">Stop new sales</span></label></div></div>
+      <div class="compare-head"><div><div class="overline">THE STOP-SELLING TEST</div><h2 id="compareTitle">What happens when <em>new sales stop?</em><small id="whichView"></small></h2><p>Model how existing recurring cash flow could continue while one-time income depends on new transactions.</p></div><div class="comparison-switch"><label class="switch"><input type="checkbox" id="stopToggle" checked><span class="track"></span><span class="switch-copy">Stop new sales</span></label></div></div>
       <div class="compare-grid"><div class="chart-card"><div class="chart-top"><div><div class="overline">5-YEAR CASH FLOW ILLUSTRATION</div><h3>Monthly cash flow illustration</h3></div><div class="legend"><span><i class="dot green"></i> Existing recurring</span><span><i class="dot red"></i> New one-time sales</span></div></div><p class="chart-empty" id="chartEmpty">Start with one income amount to bring this comparison to life. <a href="#calculator">Enter your numbers ↗</a></p><div class="chart-canvas" id="chart" role="img" aria-label="Five-year cash flow comparison chart"></div><div class="chart-controls"><label for="retention">Annual recurring income retention</label><div class="retention-group"><input id="retention" type="range" min="50" max="100" step="1" value="100"><output id="retentionOutput" for="retention">100%</output></div></div><details class="cashflow-details"><summary>View the year-by-year numbers</summary><div class="table-scroll"><table class="cashflow-table"><caption class="mm-sr-only">Illustrative monthly cash flow by year</caption><thead><tr><th scope="col">Year</th><th scope="col">Recurring / month</th><th scope="col">One-time / month</th></tr></thead><tbody id="cashflowTable"></tbody></table></div></details><div class="chart-note">Illustration only. Retention applies to recurring income each year; no future new groups are assumed. When new sales are on, one-time income assumes the entered monthly level is repeated through new transactions.</div></div>
       <div class="insights-column"><div class="insight-card green-insight"><span class="insight-icon">↻</span><div class="overline">IF YOU STOP SELLING TODAY</div><h3><span id="stopRec">$0</span> <small>/month</small></h3><p>Current recurring income before potential attrition or other changes.</p></div><div class="insight-card red-insight"><span class="insight-icon">⊘</span><div class="overline">NEW ONE-TIME SALES INCOME</div><h3><span id="stopLinear">$0</span> <small>/month</small></h3><p id="stopLinearText">No new transactions modeled after stopping sales.</p></div><div class="insight-card gold-insight"><span class="insight-icon">♛</span><div class="overline">ANNUITY INCOME EQUIVALENT</div><h3 id="stopCapital">$0</h3><p>A comparison of annual recurring cash flow with hypothetical yield—not the book's sale price.</p></div></div></div>
     </section>
@@ -133,27 +142,110 @@
 
     <section class="lifestyle-section" id="lifestyle" aria-labelledby="lifestyleTitle"><div class="container"><div class="section-topline"><span></span><p>THE WHY BEHIND THE NUMBERS</p><span></span></div><h2 id="lifestyleTitle" class="center-title">LIVE THE LIFESTYLE <span class="text-lime">YOU'RE BUILDING.</span></h2><p class="center-subtitle">More freedom. More experiences. More of the moments that matter.</p><div class="lifestyle-grid"><figure class="life-tile tile-wide"><img decoding="async" width="1600" height="860" loading="lazy" src="/dbr/assets/site/lifestyle-mountain-office.webp" alt="Mountain office with panoramic Alpine views"><figcaption>Freedom to work from anywhere</figcaption></figure><figure class="life-tile"><img decoding="async" width="708" height="400" loading="lazy" src="/dbr/assets/site/lifestyle-slow-mornings.webp" alt="Morning coffee at sunrise"><figcaption>Slow mornings</figcaption></figure><figure class="life-tile"><img decoding="async" width="550" height="387" loading="lazy" src="/dbr/assets/site/lifestyle-experiences.webp" alt="Oceanfront dining with glasses raised"><figcaption>Unforgettable experiences</figcaption></figure><figure class="life-tile"><img decoding="async" width="589" height="408" loading="lazy" src="/dbr/assets/site/lifestyle-together.webp" alt="Couple enjoying a snowy mountain getaway"><figcaption>Time together</figcaption></figure><figure class="life-tile"><img decoding="async" width="589" height="413" loading="lazy" src="/dbr/assets/site/lifestyle-horizons.webp" alt="Couple viewing a pristine mountain lake"><figcaption>New horizons</figcaption></figure></div></div></section>
 
-    <section class="container ecosystem-section" id="ecosystem" aria-labelledby="ecoTitle"><div class="section-topline"><span></span><p>THE DREAMS BUSINESS RESOURCES VISION</p><span></span></div><h2 id="ecoTitle" class="center-title">ONE RELATIONSHIP. <span class="text-lime">MORE POSSIBILITIES.</span></h2><p class="center-subtitle">The DREAMS ecosystem connects ideas, solutions and new income opportunities.</p><div class="ecosystem-grid"><div class="eco-main"><a class="infographic-link" href="/dbr/assets/site/dreams-ecosystem.webp" data-image-viewer aria-label="View DREAMS Business Resources ecosystem and partner solutions infographic full size"><img width="1250" height="697" loading="lazy" decoding="async" src="/dbr/assets/site/dreams-ecosystem.webp" alt="DREAMS Business Resources ecosystem and partner solutions infographic"><span class="view-image-label">View full size <span aria-hidden="true">↗</span></span></a></div><div class="eco-cards"><a class="infographic-link" href="/dbr/assets/site/dreams-vision.webp" data-image-viewer aria-label="View DREAMS 2026 vision infographic full size"><img width="1250" height="703" loading="lazy" decoding="async" src="/dbr/assets/site/dreams-vision.webp" alt="DREAMS 2026 vision infographic"><span class="view-image-label">View full size <span aria-hidden="true">↗</span></span></a><a class="infographic-link" href="/dbr/assets/site/dreams-income-model.webp" data-image-viewer aria-label="View DREAMS recurring versus traditional one-time sales model infographic full size"><img width="1250" height="704" loading="lazy" decoding="async" src="/dbr/assets/site/dreams-income-model.webp" alt="DREAMS recurring versus traditional one-time sales model infographic"><span class="view-image-label">View full size <span aria-hidden="true">↗</span></span></a></div></div><div class="ecosystem-links"><a href="https://dreamsfaststart.com/dbrproducts?refid=AA0233#income-lifestyle" data-rep-link target="_blank" rel="noopener noreferrer">Explore the DREAMS Products Portfolio ↗</a><a href="https://renewalsforlife.info/?refid=AA0233" data-rep-link target="_blank" rel="noopener noreferrer">Explore Renewals for Life ↗</a><a href="https://renewalsforlifestyle.com/" target="_blank" rel="noopener noreferrer">Explore Renewals for Lifestyle ↗</a><a href="https://aigeniedatabase.com/gold/#home" target="_blank" rel="noopener noreferrer">Explore DREAMS Gold ↗</a></div></section>
-  </main>
-  <footer class="site-footer" id="page-footer"><div class="container footer-grid"><div class="footer-brand"><span class="footer-brandmark">↗</span><div><strong>DREAMS <em>BUSINESS</em> RESOURCES</strong><p>Your Income &amp; Lifestyle Builder</p></div></div><div class="footer-center">RECURRING INCOME. <span>LIFESTYLE FREEDOM.</span> BUILT WITH PURPOSE.</div><a href="#home" class="back-top">Back to top ↑</a></div><div class="container legal-notes">Personal illustrative planning tool. It is not tax, legal or investment advice. Income streams may end or change; some are not transferable assets. The income-equivalent figure uses a simplified annual-income ÷ hypothetical-yield calculation and does not represent a guaranteed return or actual investment/asset value. This public calculator starts at zero. Your entries are saved only in this browser. Download a backup to keep a separate copy.</div></footer>
-  </div>
-  <nav class="page-nav" id="page-nav" aria-label="Page sections and scrolling" hidden>
-    <button class="page-nav-arrow" type="button" data-page-scroll="up" aria-label="Scroll up the page" title="Scroll up the page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg></button>
-    <button class="page-nav-toggle" type="button" aria-expanded="false" aria-controls="page-nav-stops"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h14"/></svg>Sections</button>
-    <div class="page-nav-stops" id="page-nav-stops">
-      <a href="#home" aria-label="Go to the top"><span>Top</span></a>
-      <a href="#calculator" aria-label="Go to income dashboard"><span>Income dashboard</span></a>
-      <a href="#income-streams" aria-label="Go to income streams"><span>Income streams</span></a>
-      <a href="#compare" aria-label="Go to income comparison"><span>Income comparison</span></a>
-      <a href="#mindset" aria-label="Go to the DREAMS mindset"><span>DREAMS mindset</span></a>
-      <a href="#lifestyle" aria-label="Go to lifestyle"><span>Lifestyle</span></a>
-      <a href="#ecosystem" aria-label="Go to the DREAMS ecosystem"><span>DREAMS ecosystem</span></a>
-      <a href="#page-footer" aria-label="Go to the bottom"><span>Bottom</span></a>
+    <section class="container ecosystem-section" id="ecosystem" aria-labelledby="ecoTitle"><div class="section-topline"><span></span><p>THE DREAMS BUSINESS RESOURCES VISION</p><span></span></div><h2 id="ecoTitle" class="center-title">ONE RELATIONSHIP. <span class="text-lime">MORE POSSIBILITIES.</span></h2><p class="center-subtitle">The DREAMS ecosystem connects ideas, solutions and new income opportunities.</p><div class="gallery27"><a class="infographic-link" href="/dbr/assets/plan-2027/vision-2027.webp" data-image-viewer aria-label="View The DREAMS 2027 plan full size"><img width="1600" height="900" decoding="async" src="/dbr/assets/plan-2027/vision-2027.webp" alt="The DREAMS 2027 plan"><span class="view-image-label">The DREAMS 2027 plan ↗</span></a><a class="infographic-link" href="/dbr/assets/plan-2027/lead-2027.webp" data-image-viewer aria-label="View Lead by example full size"><img width="1600" height="900" decoding="async" src="/dbr/assets/plan-2027/lead-2027.webp" alt="Lead by example"><span class="view-image-label">Lead by example ↗</span></a><a class="infographic-link" href="/dbr/assets/site/dreams-ecosystem.webp" data-image-viewer aria-label="View DREAMS Business Resources ecosystem and partner solutions infographic full size"><img width="1250" height="697" loading="lazy" decoding="async" src="/dbr/assets/site/dreams-ecosystem.webp" alt="DREAMS Business Resources ecosystem and partner solutions infographic"><span class="view-image-label">View full size <span aria-hidden="true">↗</span></span></a><a class="infographic-link" href="/dbr/assets/site/dreams-vision.webp" data-image-viewer aria-label="View DREAMS 2026 vision infographic full size"><img width="1250" height="703" loading="lazy" decoding="async" src="/dbr/assets/site/dreams-vision.webp" alt="DREAMS 2026 vision infographic"><span class="view-image-label">View full size <span aria-hidden="true">↗</span></span></a><a class="infographic-link" href="/dbr/assets/site/dreams-income-model.webp" data-image-viewer aria-label="View DREAMS recurring versus traditional one-time sales model infographic full size"><img width="1250" height="704" loading="lazy" decoding="async" src="/dbr/assets/site/dreams-income-model.webp" alt="DREAMS recurring versus traditional one-time sales model infographic"><span class="view-image-label">View full size <span aria-hidden="true">↗</span></span></a></div><div class="ecosystem-links"><a href="https://dreamsfaststart.com/dbrproducts?refid=AA0233#income-lifestyle" data-rep-link target="_blank" rel="noopener noreferrer">Explore the DREAMS Products Portfolio ↗</a><a href="https://renewalsforlife.info/?refid=AA0233" data-rep-link target="_blank" rel="noopener noreferrer">Explore Renewals for Life ↗</a><a href="https://renewalsforlifestyle.com/" data-rep-link target="_blank" rel="noopener noreferrer">Explore Renewals for Lifestyle ↗</a><a href="https://aigeniedatabase.com/gold/#home" target="_blank" rel="noopener noreferrer">Explore DREAMS Gold ↗</a></div></section>
+  <section class="studio" id="goalScience" aria-labelledby="goalScienceTitle" hidden>
+  <div class="box goalLab">
+    <div class="row between goalLabTop">
+      <div>
+        <div class="kicker">DREAMS field guide</div>
+        <h2 id="goalScienceTitle">The science of written goals &amp; accountability</h2>
+      </div>
+      <div id="goalGuide"></div>
     </div>
-    <button class="page-nav-arrow" type="button" data-page-scroll="down" aria-label="Scroll down the page" title="Scroll down the page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 10 6 6 6-6"/></svg></button>
-  </nav>
-  <dialog class="image-viewer" id="imageViewer" aria-label="Infographic viewer"><div class="viewer-toolbar"><p id="viewerCaption"></p><div class="viewer-actions"><button type="button" id="zoomViewer" aria-pressed="false">Zoom in</button><button type="button" id="closeViewer" aria-label="Close full-size image">Close ×</button></div></div><div class="viewer-image-wrap"><img id="viewerImage" alt=""></div></dialog>
+    <div class="goalLabBody">
+      <div class="goalEvidence">
+        <button type="button" id="studyGraphic" aria-label="Enlarge the written goals and accountability graphic" aria-describedby="studyCaution" aria-haspopup="dialog">
+          <img src="/dbr/assets/plan-2027/goals-science.png" width="1672" height="941" alt="Written goals and accountability. The graphic’s percentages are unverified." decoding="async">
+          <span>View full graphic <span aria-hidden="true">↗</span></span>
+        </button>
+        <p id="studyCaution">Use the graphic as a guide to the four steps. The studies below don’t establish the success rates it shows, including 95%.</p>
+        <details class="goalStudies">
+          <summary>What the research found</summary>
+          <p><strong>Written goals.</strong> Of 267 people recruited for Gail Matthews’ four-week study, 149 finished. More than 70% of those who sent a friend weekly updates reported getting past halfway or finishing their goal. The figure was 35% for those who only thought about it. <a href="https://www.dominican.edu/sites/default/files/2020-02/gailmatthews-harvard-goals-researchsummary.pdf" target="_blank" rel="noopener noreferrer">Study design ↗</a> · <a href="https://media.dominican.edu/uploads/LIBR/News-Archives-2016/News-01-2016-GoalSettingResearch.pdf" target="_blank" rel="noopener noreferrer">Dominican University results ↗</a></p>
+          <p><strong>If–then plans.</strong> In 94 tests, people were more likely to reach a goal when they chose a specific situation in advance and decided what they would do when it occurred. <a href="https://www.decisionskills.com/uploads/5/1/6/0/5160560/2006_gollwitzersheeran_implementation_intentions.pdf" target="_blank" rel="noopener noreferrer">Gollwitzer &amp; Sheeran, 2006 ↗</a></p>
+          <p><strong>Progress reports.</strong> A review of 138 studies found that tracking progress helped people reach goals. The benefits were greater when people wrote down results or reported them to others. <a href="https://pubmed.ncbi.nlm.nih.gov/26479070/" target="_blank" rel="noopener noreferrer">Harkin et al., 2016 ↗</a></p>
+        </details>
+      </div>
+      <div id="workSteps"></div>
+    </div>
+  </div>
+</section>
+  </main>
+  <footer class="ecosystem-footer" id="ecosystem-footer" aria-labelledby="ecosystem-heading">
+  <div class="eco-horizon" aria-hidden="true"></div>
+  <div class="wrap eco-inner">
+    <div class="eco-intro">
+      <div><p class="eco-kicker"><span aria-hidden="true"></span>THE DREAMS ECOSYSTEM</p><h2 id="ecosystem-heading">One connection.<br><em>More possibilities.</em></h2></div>
+      <blockquote>“You are in business for yourself,<br> but not by yourself.”<span>PEOPLE. PURPOSE. A BRIGHTER TOMORROW.</span></blockquote>
+    </div>
+    <div class="eco-brands" aria-label="The Dreams family of brands">
+      <a href="https://dreams.tax/index.html" target="_blank" rel="noopener noreferrer" aria-label="Explore Dreams Business Resources" data-rep-link><img class="eco-dbr" src="/dbr/assets/plan-2027/dreams-business-resources-emblem.webp" width="2172" height="724" loading="lazy" alt="Dreams Business Resources — One relationship. Multiple revenue streams."></a>
+      <a href="https://research.taxprepadvocates.com/dbr/" target="_blank" rel="noopener noreferrer" aria-label="Explore Tax Prep Advocates" data-rep-link><img class="eco-tax" src="/dbr/assets/plan-2027/tax-prep-advocates.webp" width="1672" height="941" loading="lazy" alt="Tax Prep Advocates"></a>
+      <a href="https://trumark.health/index.html" aria-label="Explore Trumark Health benefits" target="_blank" rel="noopener noreferrer" data-rep-link><img class="eco-trumark" src="/dbr/assets/plan-2027/trumark-health-hero.webp" width="1921" height="819" loading="lazy" alt="Trumark Health"></a>
+    </div>
+    <nav class="eco-featured" aria-label="Featured Dreams destinations"><a class="eco-destination fs-card eco-genie" href="https://aigeniedatabase.com/gold" target="_blank" rel="noopener noreferrer"><div class="eco-card-top"><span class="eco-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 2.7 6.7L21 11l-6.3 2.3L12 20l-2.7-6.7L3 11l6.3-2.3L12 2Z"/><path d="m20 2 .7 1.7L22 4l-1.3.5L20 6l-.7-1.5L18 4l1.3-.3L20 2Z"/></svg></span><span aria-hidden="true">↗</span></div><span class="eco-card-kicker">AI &amp; PRODUCTIVITY</span><strong>AI Genie Gold</strong><small>Put your AI team to work.</small></a>
+      <a class="eco-destination fs-card eco-lifestyle" href="https://renewalsforlifestyle.com/" target="_blank" rel="noopener noreferrer" data-rep-link><div class="eco-card-top"><span class="eco-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18M5 21h14M4 14a8 8 0 0 1 16 0M12 2v3M3 5l2 2M21 5l-2 2M1 12h3M20 12h3"/></svg></span><span aria-hidden="true">↗</span></div><span class="eco-card-kicker">LIFESTYLE &amp; POSSIBILITY</span><strong>Renewals for Lifestyle</strong><small>Picture your next chapter.</small></a>
+      <a class="eco-destination fs-card eco-renewals" href="https://renewalsforlife.info/" target="_blank" rel="noopener noreferrer" data-rep-link><div class="eco-card-top"><span class="eco-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12c-2-4-3-5-5.5-5a5 5 0 0 0 0 10C9 17 10 16 12 12Zm0 0c2-4 3-5 5.5-5a5 5 0 0 1 0 10C15 17 14 16 12 12Z"/></svg></span><span aria-hidden="true">↗</span></div><span class="eco-card-kicker">RELATIONSHIPS &amp; RENEWALS</span><strong>Renewals for Life</strong><small>Explore the renewal model.</small></a>
+      <a class="eco-destination fs-card eco-money" href="https://showmethemoney.pro/dreams/" target="_blank" rel="noopener noreferrer"><div class="eco-card-top"><span class="eco-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10m5 10V6m5 14v-6m5 6V3M2 20h20M3 6l5-4 6 6 6-6"/></svg></span><span aria-hidden="true">↗</span></div><span class="eco-card-kicker">THE BUSINESS CONVERSATION</span><strong>Show Me the Money</strong><small>See the opportunity.</small></a>
+      <a class="eco-destination fs-card eco-vantage" href="https://dreamsvantage.com/" target="_blank" rel="noopener noreferrer"><div class="eco-card-top"><span class="eco-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 8 4v6c0 5-8 10-8 10S4 17 4 12V6l8-4Z"/><path d="m8 12 3 3 5-6"/></svg></span><span aria-hidden="true">↗</span></div><span class="eco-card-kicker">LIFE, ANNUITY &amp; BENEFITS</span><strong>Dreams &amp; Vantage</strong><small>Discover the partnership.</small></a></nav>
+    <div class="eco-directory">
+      <div class="eco-contact"><p class="eco-label">YOUR DREAMS CONNECTION</p><h3>Let’s build what’s next.</h3><p>One relationship. Multiple solutions.<br>A real person to help you connect the dots.</p><a class="eco-contact-button" href="mailto:mikeceo@gmail.com">Connect with Mike<span aria-hidden="true">↗</span></a><div class="eco-person"><strong>Mike Hinsvark</strong><a href="tel:+16199870113">619-987-0113</a>
+      <a href="mailto:mikeceo@gmail.com">mikeceo@gmail.com</a>
+      <a class="eco-save-contact" href="https://lcardapp.com/lcard/mikeceo-82581" target="_blank" rel="noopener noreferrer">Save my contact <span aria-hidden="true">↗</span></a></div></div>
+      <nav class="eco-link-column" aria-label="Ecosystem exploration"><h3>Explore</h3><ul><li><a href="https://dreamsfaststart.com/ecosystem.html" target="_blank" rel="noopener noreferrer" data-rep-link>Ecosystem Map<span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://dreamsfaststart.com/portfolio.html" target="_blank" rel="noopener noreferrer" data-rep-link>Business Portfolio<span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://dreamsfaststart.com/dbrproducts.html" target="_blank" rel="noopener noreferrer" data-rep-link>DBR Products<span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://dreamsfaststart.com/livetrainings/" target="_blank" rel="noopener noreferrer" data-rep-link>Live Training Hub<span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://showmethemoney.pro/dreams/" target="_blank" rel="noopener noreferrer">Show Me the Money<span aria-hidden="true">↗</span></a></li></ul></nav>
+      <nav class="eco-link-column" aria-label="Learning and AI resources"><h3>Build momentum</h3><ul><li><a href="https://dreamsfaststart.com/" target="_blank" rel="noopener noreferrer" data-rep-link>DBR Fast Start<span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://dreamsfaststart.com/brian-moran-12-week-year.html" target="_blank" rel="noopener noreferrer" data-rep-link>The 12 Week Year<span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://aileveragelab.pro/" target="_blank" rel="noopener noreferrer">AI Leverage Lab<span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://aigeniedatabase.com/gold" target="_blank" rel="noopener noreferrer">AI Genie Gold<span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://voice-20-sales-agent.mikeceo1840.chatgpt.site/#top" target="_blank" rel="noopener noreferrer">Voice 2.0<span aria-hidden="true">↗</span></a></li></ul></nav>
+      <nav class="eco-link-column" aria-label="Business opportunity ecosystem"><h3>Business ecosystem</h3><ul><li><a href="https://renewalsforlife.info/" target="_blank" rel="noopener noreferrer" data-rep-link>Renewals for Life<span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://renewalsforlifestyle.com/" target="_blank" rel="noopener noreferrer" data-rep-link>Renewals for Lifestyle<span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://dreamsvantage.com/" target="_blank" rel="noopener noreferrer">Dreams &amp; Vantage<span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://dreamsscores.com/" target="_blank" rel="noopener noreferrer" data-rep-link>Dreams Score<span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://strategicpartners.pro/" target="_blank" rel="noopener noreferrer">Partner Program<span aria-hidden="true">↗</span></a></li></ul></nav>
+    </div>
+    <nav class="eco-training" aria-label="Fast Start shortcuts"><span>FAST START &amp; BUSINESS TOOLS</span><a href="https://dreamsfaststart.com/#week-1" target="_blank" rel="noopener noreferrer" data-rep-link>Welcome – Foundations</a>
+      <a href="https://dreamsfaststart.com/21days/" target="_blank" rel="noopener noreferrer" data-rep-link>The 21-Day Plan</a>
+      <a href="https://dbrlibrary.com/" target="_blank" rel="noopener noreferrer">DBR Library</a>
+      <a href="https://dreamsfaststart.com/#marketing" target="_blank" rel="noopener noreferrer" data-rep-link>Marketing Systems</a>
+      <a href="https://dreamsfaststart.com/#prospecting" target="_blank" rel="noopener noreferrer" data-rep-link>Prospecting</a>
+      <a href="https://dreamsfaststart.com/#comp-plan" target="_blank" rel="noopener noreferrer" data-rep-link>Comp Plan</a>
+      <a href="https://dreamsfaststart.com/#growth-plan" target="_blank" rel="noopener noreferrer" data-rep-link>Growth Plan</a>
+      <a href="https://dreamsscores.com/" target="_blank" rel="noopener noreferrer" data-rep-link>Get Your Score</a>
+      <a href="https://showmethemoney.pro" target="_blank" rel="noopener noreferrer">Show Me The Money</a>
+      <a href="https://renewalsforlife.com" target="_blank" rel="noopener noreferrer" data-rep-link>Renewals For Life</a>
+      <a href="https://aileveragelab.pro" target="_blank" rel="noopener noreferrer">AI Training</a>
+      <a href="https://dreams.poweredagency.com" target="_blank" rel="noopener noreferrer">Back Office</a></nav>
+    <nav class="eco-products" aria-label="Explore all products"><span>EXPLORE OUR SOLUTIONS</span><a href="https://dreams-connected-care.mikeceo1840.chatgpt.site/" target="_blank" rel="noopener noreferrer">Connected Care</a>
+      <a href="https://dreams-connected-care.mikeceo1840.chatgpt.site/quantum.html" target="_blank" rel="noopener noreferrer">Quantum Health Benefits</a>
+      <a href="https://dreams-connected-care.mikeceo1840.chatgpt.site/lifex.html" target="_blank" rel="noopener noreferrer">LifeX</a>
+      <a href="https://dreams-connected-care.mikeceo1840.chatgpt.site/crc-benefits.html" target="_blank" rel="noopener noreferrer">CRC Benefits</a>
+      <a href="https://dreams-connected-care.mikeceo1840.chatgpt.site/dreams-insurance.html" target="_blank" rel="noopener noreferrer">Dreams Insurance Solutions</a></nav>
+    <div class="eco-bottom"><span>© 2026 Dreams Business Resources &amp; Dreams Insurance Solutions</span><span class="eco-signoff">RELATIONSHIPS. RENEWALS. POSSIBILITIES.</span><a href="#main-content" data-to-top>Back to top <span aria-hidden="true">↑</span></a></div>
+    <div class="eco-workspace"><span>DREAMS FAST START <b aria-hidden="true">✦</b> One relationship. Multiple solutions. Built to help businesses save, grow, and move smarter.</span></div>
+    <p class="eco-note">© 2026 Dreams Business Resources. All rights reserved. Income results vary. This training material is for educational purposes only.</p>
+    <p class="eco-note eco-planning" id="page-footer">This tool illustrates personal planning scenarios. Income can change or end. The income equivalent divides annual recurring income by a hypothetical rate. It does not represent a guaranteed return, an asset value or tax, legal or investment advice. This browser stores your plan under your public agent code. Anyone with access to this browser may be able to see it. Keep backups private.</p>
+  </div>
+</footer>
+
+  </div>
+  <aside id="rail" aria-label="Page controls"><button id="rise" aria-label="Scroll up" title="Scroll up">↑</button><button id="fall" aria-label="Scroll down" title="Scroll down">↓</button></aside>
+  <dialog id="settings" class="studio"></dialog>
+  <dialog id="posterView" aria-labelledby="posterTitle"></dialog>
+  <dialog id="bookView" aria-labelledby="bookName" class="studio"></dialog>
+  <div id="paper"></div>
+  <dialog class="image-viewer" id="imageViewer" aria-label="Infographic viewer"><div class="viewer-toolbar"><p id="viewerCaption"></p><div class="viewer-actions"><button type="button" id="prevSlide" aria-label="Previous slide">←</button><button type="button" id="nextSlide" aria-label="Next slide">→</button><button type="button" id="zoomViewer" aria-pressed="false">Zoom in</button><button type="button" id="closeViewer" aria-label="Close full-size image">Close ×</button></div></div><div class="viewer-image-wrap"><img id="viewerImage" alt=""></div></dialog>
   <div class="toast" id="toast" aria-live="polite" role="status"></div>
-  <script src="/dbr/assets/calculator.js" defer></script>
+  <script src="/dbr/assets/plan-2027/rep.js" defer></script>
+<script src="/dbr/assets/plan-2027/media.js" defer></script>
+<script src="/dbr/assets/plan-2027/income.js" defer></script>
+<script src="/dbr/assets/plan-2027/inspiration.js" defer></script>
+<script src="/dbr/assets/plan-2027/booklet.js" defer></script>
+<script src="/dbr/assets/plan-2027/edition.js" defer></script>
+<script src="/dbr/assets/plan-2027/planner.js" defer></script>
 </body>
 </html>
