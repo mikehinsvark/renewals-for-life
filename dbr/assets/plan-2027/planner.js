@@ -206,8 +206,9 @@ function overview(){
     ${agentEntry('agentCode')}
     <div class="agentShare"><span>renewalsforlifestyle.com/<b>${rep}</b>/</span>${btn(ic('copy',16)+' Copy link','link','secondary','Copy page link for '+rep)}</div>
   </section>`;
-  return entry+window.plannerArt.home(links,sample,text('mission'))+`  ${metrics()}
+  return window.plannerArt.home(links,sample,text('mission'))+`  ${metrics()}
   ${planShelf()}
+  ${entry}
   <div class="homeGrid">
   <article class="box"><div class="row between"><div><div class="kicker">${weekLabel(week)}</div><h2>My week</h2></div>${weekBar()}</div>
     ${dateStrip()}<div class="row between"><h3>${days[day]}’s priorities</h3>${link('Open planner '+ic('arrow',16),'week')}</div>

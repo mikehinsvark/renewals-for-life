@@ -237,7 +237,7 @@ body .site-frame>.site-footer{border-radius:0;color:#eff8ff;margin-top:0}
 #settings::backdrop{background:#02182bb0;backdrop-filter:blur(4px)}
 #settings h3{margin-top:22px;overflow-wrap:anywhere}
 .studio .agentBar,.studio .agentEntry,.agentControls,.agentShare{display:flex;align-items:center;gap:12px}
-.studio .agentBar{justify-content:space-between;padding:12px 18px;border:1px solid var(--edge);border-left:4px solid #12bfae;border-radius:13px;background:var(--card);box-shadow:var(--thin);margin:0 0 16px}
+.studio .agentBar{justify-content:space-between;padding:12px 18px;border:1px solid var(--edge);border-left:4px solid #12bfae;border-radius:13px;background:var(--card);box-shadow:var(--thin);margin-top:var(--g)}
 .agentEntry{margin:0;flex-wrap:wrap}
 .agentEntry label{font-weight:700;color:var(--ink);font-size:15px;cursor:text}
 .agentControls{gap:8px}
@@ -256,7 +256,7 @@ body .site-frame>.site-footer{border-radius:0;color:#eff8ff;margin-top:0}
 @media(max-width:1230px){.agentBar .agentShare span{display:none}}
 @media(max-width:900px){.agentBar .agentEntry small{display:none}}
 @media(max-width:690px){
- .studio .agentBar{padding:11px 13px;margin-bottom:12px;gap:7px;display:block}
+ .studio .agentBar{padding:11px 13px;gap:7px;display:block}
  .agentBar .agentEntry{display:grid;gap:7px}
  .agentBar .agentEntry label{font-size:14px}
  .agentBar .agentControls input.codeInput{flex:1;width:100%}
